@@ -23,6 +23,7 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
 
     private static boolean sideChecked;
     private static boolean clientSide;
+    private static String sideName = "unknown";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -44,29 +45,44 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
             }
         }
         if (BLOCK_STONE_MIXIN.equals(mixinClassName)) {
+            if (isClientSide()) {
+                return true;
+            }
             // The guarded icon method is client-only and is stripped from the
             // dedicated server class. Applying the mixin there has no target.
-            return isClientSide();
+            System.err.println("[tfcpfix] Skipping " + BLOCK_STONE_MIXIN
+                    + " on physical side " + sideName
+                    + "; the guarded icon method is client-only.");
+            return false;
         }
         return true;
     }
 
     /**
-     * Reads the physical side through FML lazily. Reflection keeps this class
-     * free of compile-time Minecraft and FML references; it is only called when
-     * the block stone mixin is considered, after the game has started.
+     * Reads the physical side from FML's launch handler. This runs during
+     * launch/config preparation, before the target class is transformed, so it
+     * uses the already configured launch handler rather than the game-side
+     * handler that is still initializing. A failed check must be reported
+     * instead of silently disabling the client-side guard. Reflection keeps
+     * this class free of compile-time Minecraft and FML references.
      */
     private static boolean isClientSide() {
         if (!sideChecked) {
             sideChecked = true;
             try {
-                Class<?> handler = Class.forName("cpw.mods.fml.common.FMLCommonHandler");
-                Object instance = handler.getMethod("instance").invoke(null);
-                Object side = handler.getMethod("getSide").invoke(instance);
-                clientSide = "CLIENT".equals(String.valueOf(side));
-            } catch (Throwable ignored) {
-                // Without a reliable side answer, skip the client-only guard.
+                Class<?> launchHandler = Class.forName("cpw.mods.fml.relauncher.FMLLaunchHandler");
+                Object side = launchHandler.getMethod("side").invoke(null);
+                if (side == null) {
+                    throw new IllegalStateException("FMLLaunchHandler.side() returned null");
+                }
+                sideName = String.valueOf(side);
+                clientSide = "CLIENT".equals(sideName);
+            } catch (Throwable t) {
+                sideName = "unknown";
                 clientSide = false;
+                System.err.println("[tfcpfix] Could not determine the physical side; "
+                        + BLOCK_STONE_MIXIN + " will be skipped: " + t);
+                t.printStackTrace(System.err);
             }
         }
         return clientSide;
