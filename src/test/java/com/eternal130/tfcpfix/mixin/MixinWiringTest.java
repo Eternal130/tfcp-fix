@@ -49,6 +49,7 @@ public class MixinWiringTest {
         REQUIRED.put("crash.MixinTFCChunkProviderGenerate", Arrays.asList("TFCChunkProviderGenerate", "getPossibleCreatures"));
         REQUIRED.put("crash.MixinTEFoodPrep", Arrays.asList("TEFoodPrep", "updateEntity"));
         REQUIRED.put("crash.MixinItemAlcohol", Arrays.asList("ItemAlcohol", "drinking", "fullDrink"));
+        REQUIRED.put("crash.client.MixinMinecraftPickBlock", Arrays.asList("Minecraft", "func_147112_ai", "PickBlockHandler"));
     }
 
     @Test

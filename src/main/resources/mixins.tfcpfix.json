@@ -32,6 +32,7 @@
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
+    "crash.client.MixinMinecraftPickBlock",
     "crash.client.MixinRenderBlocksWithRotation",
     "crash.client.MixinRenderRoof",
     "crash.client.MixinTFC_CoreRender"
