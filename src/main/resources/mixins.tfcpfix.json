@@ -8,6 +8,7 @@
   "compatibilityLevel": "JAVA_8",
   "mixins": [
     "crash.MixinBlockDetailed",
+    "crash.MixinBlockGrass",
     "crash.MixinBlockLogPile",
     "crash.MixinBlockMangroveRoot",
     "crash.MixinBlockPartial",

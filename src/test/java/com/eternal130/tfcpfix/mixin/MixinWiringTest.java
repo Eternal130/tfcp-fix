@@ -52,6 +52,7 @@ public class MixinWiringTest {
         REQUIRED.put("crash.client.MixinMinecraftPickBlock", Arrays.asList("Minecraft", "func_147112_ai", "PickBlockHandler"));
         REQUIRED.put("crash.client.MixinTFC_CoreRenderShaders", Arrays.asList("TFC_CoreRender", "renderBlockStairs", "ShadersCompat"));
         REQUIRED.put("crash.client.MixinRenderDetailedShaders", Arrays.asList("RenderDetailed", "renderBlockDetailed", "ShadersCompat"));
+        REQUIRED.put("crash.MixinBlockGrass", Arrays.asList("BlockGrass", "canGrassLive", "getHeightAdjustedTemp"));
     }
 
     @Test
