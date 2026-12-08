@@ -1,0 +1,5 @@
+dependencies {
+    devOnlyNonPublishable(rfg.deobf("curse.maven:terrafirmacraftplus-287053:3779225"))
+    compileOnly("com.github.GTNewHorizons:Angelica:2.2.50:api") { transitive = false }
+    testImplementation("junit:junit:4.13.2")
+}

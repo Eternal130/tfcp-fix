@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.3-GTNH",
+  "package": "com.eternal130.tfcpfix.mixin",
+  "plugin": "com.eternal130.tfcpfix.mixin.MixinConfigPlugin",
+  "refmap": "mixins.tfcpfix.refmap.json",
+  "target": "@env(DEFAULT)",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1,
+    "maxShiftBy": 2
+  }
+}

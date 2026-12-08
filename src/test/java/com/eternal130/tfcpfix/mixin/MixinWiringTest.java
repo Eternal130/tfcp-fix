@@ -1,0 +1,38 @@
+package com.eternal130.tfcpfix.mixin;
+
+import org.junit.Assert;
+import org.junit.Test;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class MixinWiringTest {
+    /** mixin config entry -> strings that must appear in the mixin source */
+    private static final Map<String, List<String>> REQUIRED = new LinkedHashMap<String, List<String>>();
+
+    static {
+        // Each batch-1 task adds one entry here before its mixin exists.
+    }
+
+    @Test
+    public void declaredMixinsExistAndMentionTheirTargets() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        for (Map.Entry<String, List<String>> entry : REQUIRED.entrySet()) {
+            Assert.assertTrue(entry.getKey() + " missing from mixin config", json.contains("\"" + entry.getKey() + "\""));
+            Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/mixin/"
+                    + entry.getKey().replace('.', '/') + ".java");
+            Assert.assertTrue(source + " is missing", Files.exists(source));
+            String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+            for (String needle : entry.getValue()) {
+                Assert.assertTrue(source + " does not mention " + needle, text.contains(needle));
+            }
+        }
+    }
+}
