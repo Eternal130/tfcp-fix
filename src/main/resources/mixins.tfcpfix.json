@@ -12,6 +12,7 @@
     "crash.MixinBlockPartial",
     "crash.MixinBlockStair",
     "crash.MixinBlockStone",
+    "crash.MixinChiselMode_DetailedStairs",
     "crash.MixinChiselMode_Slab",
     "crash.MixinChiselMode_Stair",
     "crash.MixinItemCreateEntity",

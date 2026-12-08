@@ -38,6 +38,8 @@ public class MixinWiringTest {
         REQUIRED.put("crash.client.MixinTFC_CoreRender", Arrays.asList("TFC_CoreRender", "renderBlockStairs"));
         REQUIRED.put("crash.MixinTEDetailed", Arrays.asList("TEDetailed", "handleDataPacket", "DetailedSelection"));
         REQUIRED.put("crash.MixinBlockDetailed", Arrays.asList("BlockDetailed", "collisionRayTrace", "onBlockActivatedServer"));
+        REQUIRED.put("crash.MixinChiselMode_DetailedStairs",
+                Arrays.asList("ChiselMode_Detailed", "onUsedHandler", "StairShape"));
     }
 
     @Test
