@@ -1,56 +1,48 @@
 # TFCP Fix
 
+Crash, stability and data-loss fixes for TerraFirmaCraft+ 0.89.1.
+
 ## Fixes
 
-Crash, stability and data-loss fixes for TerraFirmaCraft+ 0.89.1. The full
-list is filled in as each batch is completed.
+- Dropped item stacks no longer create ghost copies on the client, so death drops and mob drops appear once.
+- Moving clothing out of a clothing slot now clears the slot on the server, so the item no longer reappears after relogging.
+- Lighting a beehive kiln with fewer than 16 logs, or digging out the block under a lit kiln, no longer causes unbounded recursion and a crash.
+- Railcraft hidden heat blocks are accepted by beehive kilns when Railcraft is installed.
+- Stone under a roof no longer crashes the client renderer, and the stone shows its correct icon.
+- Stairs with a missing or wrong tile entity no longer cause class-cast or null-pointer errors in collision, fire, spawning and rendering checks.
+- Detailed-block carving uses the selection stored on the tile entity, so the carved voxel matches the clicked voxel even when nearby entities update blocks.
+- Detailed chisel mode can convert stairs into detailed blocks with the same shape, without using durability.
+- Right-clicking a road while holding straw now opens the knapping GUI instead of an empty window.
+- Knapping and special-crafting GUIs no longer fail when no crafting type is set.
+- Axe harvesting a mangrove root no longer throws a null-pointer exception when the root has no stored structure.
+- The bio-temperature cache is safe to read from multiple threads, preventing rare null-pointer crashes.
+- Breaking a support beam now drops the same wood type that was placed.
+- Hostile mobs spawn normally again in valid spawn areas.
+- Zero-weight or negative-size items in food-preparation slots are cleared instead of blocking the slot and duplicating bowls.
+- A sip of a strong spirit no longer applies the whole bottle's alcohol, so a single sip cannot kill the player.
+- Creative middle-click pick block now selects the correct hotbar slot, so the picked block can be placed immediately.
+- Detailed blocks and stairs render normally when a shader pack is active instead of appearing black.
+- Grass under leaf litter no longer flips between grass and dirt, and dry grass stays dry while the temperature is at or below freezing.
 
 ## Performance
 
-Later batches add the rendering optimizations. None are included yet.
+Later batches add the rendering optimizations. None are included in this version.
 
 ## Requirements
 
 - Minecraft 1.7.10
 - Forge 10.13.4.1614
 - TerraFirmaCraft+ 0.89.1
-- UniMixins
-- Install on both the client and the dedicated server
+- UniMixins 0.3.1
+- Java 8
+- Install the addon on both the client and the dedicated server
 
 ## Save notes
 
-Old saves are not migrated. Existing data may change when the addon is
-installed:
+Old saves are not migrated. Batch 1 changes saved data only in these cases:
 
-- **Hot-full metal molds:** TFC+ 0.89.1 has no `TFC_HotFull` flag. Molds that
-  were already on the hot-full row before installation are treated as cold 99;
-  they may display 1u short or stay at 99 after cooling. Refill them to
-  restore normal behavior; no item is deleted.
-- **Partially consumed drinks:** 0.89.1 uses `WaterConsumed`. Drinks that were
-  partly consumed before installation are not migrated to the new
-  `SipsConsumed` record, so the remaining sips may be recalculated from item
-  damage or treated as a full bottle. No item is deleted.
-- **Ceramic bucket damage:** Ceramic buckets with damage 1 from firing or milk
-  before installation are reset to 0 on their first `onUpdate` and stack with
-  normal empty buckets again. No item is deleted.
-- **Milk in barrels and large vessels:** Milk stored before installation
-  without weight or freshness uses default values when read. Transferring or
-  refilling restores normal values; no liquid is deleted.
-- **Fuel flavor profiles:** Fuel profiles 33-38 written by other fix versions
-  before installation may fall back to the default flavor in this addon.
-  Profiles 0-32 from 0.89.1 are unaffected.
-- **Stacked slings:** Slings that were already stacked before installation are
-  not split automatically; newly crafted slings no longer stack. Split them
-  manually.
-- **Crop growth timing:** Crop temperature now uses absolute days. Crops in old
-  saves may grow or freeze differently in the same season; no crops are
-  deleted.
-- **Grass, dry grass and snow layers:** After the update logic changes, grass,
-  dry grass and snow layers in old saves may convert or drop on their first
-  random tick or neighbor update. No blocks or items are deleted.
-- **Detailed block selection:** `selX`/`selY`/`selZ` are runtime state and are
-  not written to saves. They reset when the world is re-entered, so there is
-  no save impact.
-- **Sewing and clothing:** Only recipes, GUIs and material return values
-  change. Existing clothing items and NBT are unchanged. Old canvases that
-  reference TFC+ art still display it.
+- **Food preparation:** Food stacks whose weight is zero or no more than their decay, and other stacks with a non-positive size, are cleared on the next update instead of blocking the slot. This includes ingredients that were already spoiled when the addon was installed. No other slots are touched.
+- **Grass and dry grass:** The updated growth and freeze rules can convert grass or dry grass in old saves on the first random tick or neighbor update. No blocks or items are deleted.
+- **Detailed-block selection:** The selected voxel is runtime state stored on the tile entity and is not written to saves. It resets when the world is re-entered, so there is no save impact.
+
+No other Batch 1 fix changes saved data. Later batches will add their own save notes.

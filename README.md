@@ -7,13 +7,32 @@ Crash, stability and data-loss fixes for TerraFirmaCraft+ 0.89.1.
 - Minecraft 1.7.10
 - Forge 10.13.4.1614
 - TerraFirmaCraft+ 0.89.1
-- UniMixins
+- UniMixins 0.3.1
+- Java 8
 
-Install the addon on both the client and the dedicated server.
+Only TerraFirmaCraft+ 0.89.1 is supported. Other TFC+ versions may load but
+are not tested.
 
 ## Installation
 
-Place the `tfcpfix` jar in the `mods` directory of the client and the server.
+1. Install Minecraft 1.7.10 with Forge 10.13.4.1614.
+2. Install TerraFirmaCraft+ 0.89.1 and UniMixins 0.3.1.
+3. Place the `tfcpfix-*.jar` file in the `mods` directory.
+4. Install the addon on both the client and the dedicated server. Both sides
+   must run the same version of the addon.
+
+The addon does not replace TerraFirmaCraft+. Forge will refuse to start if
+TerraFirmaCraft+ is missing or disabled.
+
+## Optional mods
+
+- **Angelica:** Optional. Shader packs through Angelica/Iris are detected, and
+  detailed blocks and stairs use a compatible render fallback.
+- **Railcraft:** Optional. When present, Railcraft hidden heat blocks are
+  accepted by beehive kilns. Without Railcraft the check is skipped.
+
+OptiFine and ShadersMod are also detected on a best-effort basis for the
+detailed-block and stair fallback.
 
 ## Configuration
 
@@ -27,7 +46,8 @@ assets=true
 ```
 
 Every category is enabled by default. Set a category to `false` before starting
-the game to skip its mixins.
+the game to skip its mixins. In this version all included mixins belong to the
+`crash` category; the other categories are reserved for later batches.
 
 ## Notes
 
