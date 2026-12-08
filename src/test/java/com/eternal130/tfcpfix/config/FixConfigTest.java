@@ -119,4 +119,37 @@ public class FixConfigTest {
         FixConfig.load(dir);
         Assert.assertTrue(FixConfig.isFeatureEnabled("crash.notAFeature"));
     }
+
+    @Test
+    public void missingFileIsGeneratedWithEveryKey() throws IOException {
+        FixConfig.load(dir);
+        File file = new File(dir, "tfcpfix.properties");
+        Assert.assertTrue(file.isFile());
+        String text = read(file);
+        Assert.assertTrue(text.contains("crash=true"));
+        Assert.assertTrue(text.contains("crash.roofStone=true"));
+        for (Feature feature : ToggleRegistry.all()) {
+            Assert.assertTrue(feature.key() + " missing from generated config",
+                    text.contains(feature.key() + "="));
+        }
+    }
+
+    @Test
+    public void existingFileGetsMissingKeysWithoutOverwriting() throws IOException {
+        write("crash.roofStone=false\n");
+        FixConfig.load(dir);
+        String text = read(new File(dir, "tfcpfix.properties"));
+        Assert.assertTrue(text.contains("crash.roofStone=false"));
+        Assert.assertTrue(text.contains("crash.deathDrops=true"));
+        Assert.assertFalse(FixConfig.isFeatureEnabled("crash.roofStone"));
+    }
+
+    @Test
+    public void loadingTwiceDoesNotDuplicateKeys() throws IOException {
+        FixConfig.load(dir);
+        File file = new File(dir, FixConfig.FILE_NAME);
+        String first = read(file);
+        FixConfig.load(dir);
+        Assert.assertEquals(first, read(file));
+    }
 }
