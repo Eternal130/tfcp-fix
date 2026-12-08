@@ -6,7 +6,9 @@
   "refmap": "mixins.tfcpfix.refmap.json",
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_8",
-  "mixins": [],
+  "mixins": [
+    "crash.MixinItemCreateEntity"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1,

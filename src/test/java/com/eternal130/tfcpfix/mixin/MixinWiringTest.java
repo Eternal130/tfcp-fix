@@ -18,6 +18,11 @@ public class MixinWiringTest {
 
     static {
         // Each batch-1 task adds one entry here before its mixin exists.
+        REQUIRED.put("crash.MixinItemCreateEntity", Arrays.asList(
+                "ItemFoodTFC", "ItemLargeVessel", "ItemTerraBlock", "ItemTerra",
+                "ItemPotteryBase", "ItemCustomAxe", "ItemCustomBow",
+                "ItemCustomFishingRod", "ItemCustomHoe", "ItemCustomPickaxe",
+                "ItemFlintSteel", "ItemTerraTool", "ItemWeapon"));
     }
 
     @Test
