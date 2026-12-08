@@ -48,6 +48,7 @@ public class MixinWiringTest {
         REQUIRED.put("crash.MixinBlockWoodSupport", Arrays.asList("BlockWoodSupport", "harvestBlock"));
         REQUIRED.put("crash.MixinTFCChunkProviderGenerate", Arrays.asList("TFCChunkProviderGenerate", "getPossibleCreatures"));
         REQUIRED.put("crash.MixinTEFoodPrep", Arrays.asList("TEFoodPrep", "updateEntity"));
+        REQUIRED.put("crash.MixinItemAlcohol", Arrays.asList("ItemAlcohol", "drinking", "fullDrink"));
     }
 
     @Test

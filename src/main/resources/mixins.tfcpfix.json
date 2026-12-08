@@ -21,6 +21,8 @@
     "crash.MixinContainerSpecialCrafting",
     "crash.MixinItemCreateEntity",
     "crash.MixinInventoryPlayerTFC",
+    "crash.MixinItemAlcohol",
+    "crash.MixinItemDrinkAccess",
     "crash.MixinTEDetailed",
     "crash.MixinTEFoodPrep",
     "crash.MixinTFC_Climate",
