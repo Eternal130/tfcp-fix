@@ -21,6 +21,7 @@
     "crash.MixinItemCreateEntity",
     "crash.MixinInventoryPlayerTFC",
     "crash.MixinTEDetailed",
+    "crash.MixinTFC_Climate",
     "crash.MixinTFC_Core",
     "crash.MixinTELogPile"
   ],
