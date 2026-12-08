@@ -22,6 +22,7 @@
     "crash.MixinItemCreateEntity",
     "crash.MixinInventoryPlayerTFC",
     "crash.MixinTEDetailed",
+    "crash.MixinTEFoodPrep",
     "crash.MixinTFC_Climate",
     "crash.MixinTFCChunkProviderGenerate",
     "crash.MixinTFC_Core",
