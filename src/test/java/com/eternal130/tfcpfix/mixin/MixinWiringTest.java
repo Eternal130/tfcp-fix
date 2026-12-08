@@ -40,6 +40,10 @@ public class MixinWiringTest {
         REQUIRED.put("crash.MixinBlockDetailed", Arrays.asList("BlockDetailed", "collisionRayTrace", "onBlockActivatedServer"));
         REQUIRED.put("crash.MixinChiselMode_DetailedStairs",
                 Arrays.asList("ChiselMode_Detailed", "onUsedHandler", "StairShape"));
+        REQUIRED.put("crash.MixinBlockRoad", Arrays.asList("BlockRoad", "onBlockActivated", "ItemBlock"));
+        REQUIRED.put("crash.client.MixinGuiKnapping", Arrays.asList("GuiKnapping", "specialCraftingType"));
+        REQUIRED.put("crash.MixinContainerSpecialCrafting", Arrays.asList("ContainerSpecialCrafting", "specialCraftingType"));
+        REQUIRED.put("crash.MixinBlockMangroveRoot", Arrays.asList("BlockMangroveRoot", "getVectorStructureStart"));
     }
 
     @Test

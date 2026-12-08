@@ -9,12 +9,15 @@
   "mixins": [
     "crash.MixinBlockDetailed",
     "crash.MixinBlockLogPile",
+    "crash.MixinBlockMangroveRoot",
     "crash.MixinBlockPartial",
+    "crash.MixinBlockRoad",
     "crash.MixinBlockStair",
     "crash.MixinBlockStone",
     "crash.MixinChiselMode_DetailedStairs",
     "crash.MixinChiselMode_Slab",
     "crash.MixinChiselMode_Stair",
+    "crash.MixinContainerSpecialCrafting",
     "crash.MixinItemCreateEntity",
     "crash.MixinInventoryPlayerTFC",
     "crash.MixinTEDetailed",
@@ -22,6 +25,7 @@
     "crash.MixinTELogPile"
   ],
   "client": [
+    "crash.client.MixinGuiKnapping",
     "crash.client.MixinRenderBlocksWithRotation",
     "crash.client.MixinRenderRoof",
     "crash.client.MixinTFC_CoreRender"
