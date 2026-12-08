@@ -5,8 +5,12 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 
 public class FixConfigTest {
     private final File dir = new File("build/tmp/fixconfig-test");
@@ -17,6 +21,21 @@ public class FixConfigTest {
         File file = new File(dir, "tfcpfix.properties");
         if (file.exists()) file.delete();
         dir.delete();
+    }
+
+    private void write(String text) throws IOException {
+        dir.mkdirs();
+        OutputStreamWriter writer = new OutputStreamWriter(
+                new FileOutputStream(new File(dir, FixConfig.FILE_NAME)), StandardCharsets.UTF_8);
+        try {
+            writer.write(text);
+        } finally {
+            writer.close();
+        }
+    }
+
+    private static String read(File file) throws IOException {
+        return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
     }
 
     @Test
@@ -56,5 +75,48 @@ public class FixConfigTest {
         } finally {
             System.clearProperty(FixConfig.DISABLE_PROPERTY);
         }
+    }
+
+    @Test
+    public void fileCanDisableOneFeature() throws IOException {
+        write("crash.roofStone=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isFeatureEnabled("crash.roofStone"));
+        Assert.assertFalse(FixConfig.isMixinEnabled("com.eternal130.tfcpfix.mixin.crash.MixinBlockStone"));
+        Assert.assertTrue(FixConfig.isMixinEnabled("com.eternal130.tfcpfix.mixin.crash.MixinBlockGrass"));
+    }
+
+    @Test
+    public void categoryWinsOverFeature() throws IOException {
+        write("crash=false\ncrash.roofStone=true\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isMixinEnabled("com.eternal130.tfcpfix.mixin.crash.MixinBlockStone"));
+    }
+
+    @Test
+    public void nonFalseValueStaysEnabled() throws IOException {
+        write("crash.roofStone=no\n");
+        FixConfig.load(dir);
+        Assert.assertTrue(FixConfig.isFeatureEnabled("crash.roofStone"));
+    }
+
+    @Test
+    public void environmentOverrideAcceptsFeatureKeys() throws IOException {
+        write("crash.roofStone=true\n");
+        System.setProperty(FixConfig.DISABLE_PROPERTY, "crash.roofStone,performance");
+        try {
+            FixConfig.load(dir);
+            Assert.assertFalse(FixConfig.isFeatureEnabled("crash.roofStone"));
+            Assert.assertFalse(FixConfig.isEnabled("performance"));
+        } finally {
+            System.clearProperty(FixConfig.DISABLE_PROPERTY);
+        }
+    }
+
+    @Test
+    public void unknownFeatureIsIgnored() throws IOException {
+        write("crash.notAFeature=false\n");
+        FixConfig.load(dir);
+        Assert.assertTrue(FixConfig.isFeatureEnabled("crash.notAFeature"));
     }
 }

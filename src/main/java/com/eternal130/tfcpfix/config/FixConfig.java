@@ -4,11 +4,16 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Properties;
+import java.util.Set;
 
 /**
- * Reads the addon's category switches. This class deliberately uses only the
- * Java standard library so it can be loaded before Minecraft classes exist.
+ * Reads the addon's category and feature switches. This class deliberately
+ * uses only the Java standard library so it can be loaded before Minecraft
+ * classes exist.
  */
 public final class FixConfig {
     public static final String FILE_NAME = "tfcpfix.properties";
@@ -19,6 +24,8 @@ public final class FixConfig {
     public static boolean gameplay = true;
     public static boolean assets = true;
 
+    private static final Map<String, Boolean> FEATURES = new LinkedHashMap<String, Boolean>();
+
     private FixConfig() {}
 
     public static void load(File configDir) {
@@ -27,6 +34,7 @@ public final class FixConfig {
             loadFile(new File(configDir, FILE_NAME));
         }
         applyEnvironmentOverride();
+        resolveRequirements();
     }
 
     public static boolean isEnabled(String category) {
@@ -43,6 +51,32 @@ public final class FixConfig {
             return assets;
         }
         return true;
+    }
+
+    /**
+     * Returns the effective state of a feature after the file, environment and
+     * requirement checks. Unknown keys stay enabled.
+     */
+    public static boolean isFeatureEnabled(String key) {
+        Boolean enabled = FEATURES.get(key);
+        return enabled == null || enabled.booleanValue();
+    }
+
+    /**
+     * Returns whether a Mixin should be applied. A registered Mixin is gated by
+     * its category and feature; an unregistered Mixin falls back to its
+     * category alone so a stale registry entry cannot crash the launch.
+     */
+    public static boolean isMixinEnabled(String fullyQualifiedMixinName) {
+        Feature feature = ToggleRegistry.forMixin(fullyQualifiedMixinName);
+        if (feature != null) {
+            return isEnabled(feature.category()) && isFeatureEnabled(feature.key());
+        }
+        String category = categoryOf(fullyQualifiedMixinName);
+        System.err.println("[tfcpfix] Unregistered mixin " + fullyQualifiedMixinName
+                + "; falling back to the " + (category == null ? "unknown" : category)
+                + " category switch.");
+        return isEnabled(category);
     }
 
     private static void loadFile(File file) {
@@ -69,12 +103,15 @@ public final class FixConfig {
         performance = read(properties, "performance", performance);
         gameplay = read(properties, "gameplay", gameplay);
         assets = read(properties, "assets", assets);
+        for (Feature feature : ToggleRegistry.all()) {
+            FEATURES.put(feature.key(), Boolean.valueOf(read(properties, feature.key(), true)));
+        }
     }
 
     /**
      * Applies the {@code -Dtfcpfix.disable=...} override after the file so a
-     * launch flag can disable a category for one run, even when the file
-     * enables it. Unknown and empty names are ignored.
+     * launch flag can disable a category or a single feature for one run, even
+     * when the file enables it. Unknown and empty names are ignored.
      */
     private static void applyEnvironmentOverride() {
         String override = System.getProperty(DISABLE_PROPERTY);
@@ -82,17 +119,57 @@ public final class FixConfig {
             return;
         }
         for (String name : override.split(",")) {
-            String category = name.trim();
-            if ("crash".equals(category)) {
+            String key = name.trim();
+            if (ToggleRegistry.byKey(key) != null) {
+                FEATURES.put(key, Boolean.FALSE);
+            } else if ("crash".equals(key)) {
                 crash = false;
-            } else if ("performance".equals(category)) {
+            } else if ("performance".equals(key)) {
                 performance = false;
-            } else if ("gameplay".equals(category)) {
+            } else if ("gameplay".equals(key)) {
                 gameplay = false;
-            } else if ("assets".equals(category)) {
+            } else if ("assets".equals(key)) {
                 assets = false;
             }
         }
+    }
+
+    /**
+     * Propagates the {@code requires} graph after the file and environment
+     * overrides. A feature stays effective only when it is enabled itself and
+     * every required feature is effective. The visiting set only keeps a
+     * malformed or cyclic graph from recursing forever.
+     */
+    private static void resolveRequirements() {
+        Set<String> visiting = new HashSet<String>();
+        for (Feature feature : ToggleRegistry.all()) {
+            resolveFeature(feature, visiting);
+        }
+    }
+
+    private static boolean resolveFeature(Feature feature, Set<String> visiting) {
+        if (!isFeatureEnabled(feature.key())) {
+            return false;
+        }
+        if (!visiting.add(feature.key())) {
+            return true;
+        }
+        try {
+            for (String requiredKey : feature.requires()) {
+                Feature required = ToggleRegistry.byKey(requiredKey);
+                // Unknown requirement keys cannot pass registry validation;
+                // treat them as enabled so a bad entry cannot disable a feature.
+                if (required != null && !resolveFeature(required, visiting)) {
+                    FEATURES.put(feature.key(), Boolean.FALSE);
+                    System.err.println("[tfcpfix] Disabled feature: " + feature.key()
+                            + " (requires " + requiredKey + ")");
+                    return false;
+                }
+            }
+        } finally {
+            visiting.remove(feature.key());
+        }
+        return true;
     }
 
     private static void reset() {
@@ -100,6 +177,19 @@ public final class FixConfig {
         performance = true;
         gameplay = true;
         assets = true;
+        FEATURES.clear();
+        for (Feature feature : ToggleRegistry.all()) {
+            FEATURES.put(feature.key(), Boolean.TRUE);
+        }
+    }
+
+    private static String categoryOf(String fullyQualifiedMixinName) {
+        for (String category : ToggleRegistry.categories()) {
+            if (fullyQualifiedMixinName.contains(".mixin." + category + ".")) {
+                return category;
+            }
+        }
+        return null;
     }
 
     private static boolean read(Properties properties, String key, boolean fallback) {
@@ -107,6 +197,6 @@ public final class FixConfig {
         if (value == null) {
             return fallback;
         }
-        return Boolean.parseBoolean(value.trim());
+        return !"false".equalsIgnoreCase(value.trim());
     }
 }
