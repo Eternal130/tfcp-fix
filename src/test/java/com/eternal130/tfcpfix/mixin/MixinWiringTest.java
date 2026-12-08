@@ -45,6 +45,8 @@ public class MixinWiringTest {
         REQUIRED.put("crash.MixinContainerSpecialCrafting", Arrays.asList("ContainerSpecialCrafting", "specialCraftingType"));
         REQUIRED.put("crash.MixinBlockMangroveRoot", Arrays.asList("BlockMangroveRoot", "getVectorStructureStart"));
         REQUIRED.put("crash.MixinTFC_Climate", Arrays.asList("TFC_Climate", "getBioTemperature", "ConcurrentHashMap"));
+        REQUIRED.put("crash.MixinBlockWoodSupport", Arrays.asList("BlockWoodSupport", "harvestBlock"));
+        REQUIRED.put("crash.MixinTFCChunkProviderGenerate", Arrays.asList("TFCChunkProviderGenerate", "getPossibleCreatures"));
     }
 
     @Test
