@@ -34,8 +34,10 @@
     "crash.client.MixinGuiKnapping",
     "crash.client.MixinMinecraftPickBlock",
     "crash.client.MixinRenderBlocksWithRotation",
+    "crash.client.MixinRenderDetailedShaders",
     "crash.client.MixinRenderRoof",
-    "crash.client.MixinTFC_CoreRender"
+    "crash.client.MixinTFC_CoreRender",
+    "crash.client.MixinTFC_CoreRenderShaders"
   ],
   "injectors": {
     "defaultRequire": 1,
