@@ -46,6 +46,10 @@ tags
 
 # Logs #
 *.log*
+logs/
+
+# Local workspace #
+.superpowers/
 
 # Environment #
 ## General ##

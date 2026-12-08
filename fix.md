@@ -41,7 +41,7 @@ Later batches add the rendering optimizations. None are included in this version
 
 Old saves are not migrated. Batch 1 changes saved data only in these cases:
 
-- **Food preparation:** Food stacks whose weight is zero or no more than their decay, and other stacks with a non-positive size, are cleared on the next update instead of blocking the slot. This includes ingredients that were already spoiled when the addon was installed. No other slots are touched.
+- **Food preparation:** Food stacks whose weight is zero or negative, or no more than their decay, and other stacks with a non-positive size, are cleared on the next update instead of blocking the slot. This includes ingredients that were already spoiled when the addon was installed. No other slots are touched.
 - **Grass and dry grass:** The updated growth and freeze rules can convert grass or dry grass in old saves on the first random tick or neighbor update. No blocks or items are deleted.
 - **Detailed-block selection:** The selected voxel is runtime state stored on the tile entity and is not written to saves. It resets when the world is re-entered, so there is no save impact.
 
