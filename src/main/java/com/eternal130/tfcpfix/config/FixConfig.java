@@ -44,21 +44,19 @@ public final class FixConfig {
      */
     public static void load(File configDir) {
         reset();
-        if (configDir == null) {
-            applyEnvironmentOverride();
-            resolveRequirements();
-            return;
-        }
-        File file = new File(configDir, FILE_NAME);
-        if (file.isFile()) {
-            Properties properties = loadFile(file);
-            if (properties != null) {
-                appendMissingKeys(file, properties);
+        if (configDir != null) {
+            File file = new File(configDir, FILE_NAME);
+            if (file.isFile()) {
+                Properties properties = loadFile(file);
+                if (properties != null) {
+                    appendMissingKeys(file, properties);
+                }
+            } else if (writeTemplate(file)) {
+                loadFile(file);
             }
-        } else if (writeTemplate(file)) {
-            loadFile(file);
         }
         applyEnvironmentOverride();
+        logDisabledSwitches();
         resolveRequirements();
     }
 
@@ -110,7 +108,8 @@ public final class FixConfig {
         try {
             input = new FileInputStream(file);
             properties.load(input);
-        } catch (IOException ignored) {
+        } catch (IOException e) {
+            System.err.println("[tfcpfix] Could not read " + file.getName() + ": " + e.getMessage());
             return null;
         } finally {
             if (input != null) {
@@ -289,6 +288,25 @@ public final class FixConfig {
                 gameplay = false;
             } else if ("assets".equals(key)) {
                 assets = false;
+            }
+        }
+    }
+
+    /**
+     * Reports every switch that is explicitly off after the file and the
+     * environment override, so the startup log proves which mixins were
+     * skipped. Features disabled later by {@code resolveRequirements} print
+     * their own line with the requirement suffix and are not repeated here.
+     */
+    private static void logDisabledSwitches() {
+        for (String category : ToggleRegistry.categories()) {
+            if (!isEnabled(category)) {
+                System.err.println("[tfcpfix] Disabled category: " + category);
+            }
+        }
+        for (Feature feature : ToggleRegistry.all()) {
+            if (!isFeatureEnabled(feature.key())) {
+                System.err.println("[tfcpfix] Disabled feature: " + feature.key());
             }
         }
     }

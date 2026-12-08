@@ -36,27 +36,75 @@ detailed-block and stair fallback.
 
 ## Configuration
 
-Category switches live in `config/tfcpfix.properties`:
+The addon has two levels of switches in `config/tfcpfix.properties`:
+
+- **Category switches** (`crash`, `performance`, `gameplay`, `assets`) enable
+  or disable every fix in a category.
+- **Feature switches** (for example `crash.roofStone` and `crash.grassFlip`)
+  enable or disable a single fix.
+
+All switches are enabled by default. The file is generated on the first start.
+It contains a comment for every feature with a description of the fix and the
+fully qualified Mixin classes it controls:
 
 ```properties
+# Category master switches. false disables every feature in the category.
 crash=true
 performance=true
 gameplay=true
 assets=true
+
+# Feature switches. false skips the feature's mixins before transformation.
+# crash.roofStone: Stone under a roof no longer crashes the renderer and shows the correct icon.
+# Mixins: com.eternal130.tfcpfix.mixin.crash.MixinBlockStone, com.eternal130.tfcpfix.mixin.crash.client.MixinRenderRoof, ...
+crash.roofStone=true
 ```
 
-Every category is enabled by default. Set a category to `false` before starting
-the game to skip its mixins. In this version all included mixins belong to the
-`crash` category; the other categories are reserved for later batches.
+This example is abridged; the generated file lists every supported feature.
+In this version all features belong to the `crash` category; later batches add
+`performance.*` keys and fill the other categories.
+
+Set a category to `false` to skip every feature in it. Set a feature to
+`false` to skip only that feature's Mixins:
+
+```properties
+crash.roofStone=false
+crash.grassFlip=false
+```
+
+Missing or invalid values stay enabled: only a value equal to `false`
+(ignoring case and surrounding spaces) disables a switch. Deleting a line, or
+writing `no`, `0`, or a typo, keeps the fix enabled. Existing keys and comments
+are never overwritten; when an update adds switches, their keys and comments
+are appended to the existing file. Changes take effect after a restart.
 
 For a one-off override, pass a comma-separated disable list as a JVM flag:
 
 ```sh
--Dtfcpfix.disable=crash,performance
+-Dtfcpfix.disable=crash.roofStone,performance
 ```
 
-The flag is applied after the file, so it also disables a category that the
-file sets to `true`. Unknown category names are ignored.
+The flag is applied after the file, so it disables the named feature or
+category even when the file sets it to `true`. Unknown and empty names are
+ignored.
+
+### Troubleshooting a conflict
+
+If a crash or another mod points at a TFCP Fix Mixin:
+
+1. Find the fully qualified Mixin class in the crash log, for example
+   `com.eternal130.tfcpfix.mixin.crash.MixinBlockStone`.
+2. Search `config/tfcpfix.properties` for that class in the generated
+   `# Mixins:` comments.
+3. Set the feature's `key=true` line, directly below that comment block, to
+   `false`.
+4. Restart the game or server.
+5. Report the conflict with the crash log and the feature key you disabled.
+
+**Warning:** the `crash` features fix crashes and related broken behaviour in
+TerraFirmaCraft+ 0.89.1. Disabling a crash fix restores the original 0.89.1
+behaviour, including the original crash. Disable a switch only to confirm a
+conflict or to work around it temporarily.
 
 ## License
 

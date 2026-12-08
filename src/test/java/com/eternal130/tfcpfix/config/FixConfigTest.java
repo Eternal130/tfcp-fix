@@ -87,10 +87,39 @@ public class FixConfigTest {
     }
 
     @Test
+    public void featureSwitchGatesClientAndCommonMixins() throws IOException {
+        write("crash.roofStone=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.crash.client.MixinRenderRoof"));
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.crash.MixinBlockStone"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.crash.MixinBlockGrass"));
+    }
+
+    @Test
     public void categoryWinsOverFeature() throws IOException {
         write("crash=false\ncrash.roofStone=true\n");
         FixConfig.load(dir);
         Assert.assertFalse(FixConfig.isMixinEnabled("com.eternal130.tfcpfix.mixin.crash.MixinBlockStone"));
+    }
+
+    @Test
+    public void unregisteredMixinFallsBackToCategoryGate() throws IOException {
+        String unregistered = "com.eternal130.tfcpfix.mixin.crash.MixinNotRegistered";
+
+        FixConfig.load(dir);
+        Assert.assertTrue("an unregistered mixin must stay enabled by default",
+                FixConfig.isMixinEnabled(unregistered));
+
+        write("crash=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isMixinEnabled(unregistered));
+
+        write("crash=true\n");
+        FixConfig.load(dir);
+        Assert.assertTrue(FixConfig.isMixinEnabled(unregistered));
     }
 
     @Test
@@ -132,6 +161,29 @@ public class FixConfigTest {
             Assert.assertTrue(feature.key() + " missing from generated config",
                     text.contains(feature.key() + "="));
         }
+    }
+
+    @Test
+    public void generatedTemplateDocumentsFeaturesAndMixins() throws IOException {
+        FixConfig.load(dir);
+        String text = read(new File(dir, FixConfig.FILE_NAME));
+        Assert.assertTrue("missing category header", text.contains("# Category master switches"));
+        Assert.assertTrue("missing feature header", text.contains("# Feature switches"));
+
+        Feature feature = ToggleRegistry.all().get(0);
+        Assert.assertTrue("missing feature description comment",
+                text.contains("# " + feature.key() + ": " + feature.description()));
+
+        String mixinLine = null;
+        for (String line : text.split("\n")) {
+            if (line.startsWith("# Mixins: ")) {
+                mixinLine = line;
+                break;
+            }
+        }
+        Assert.assertNotNull("missing Mixins comment", mixinLine);
+        Assert.assertTrue("Mixins comment must list a fully qualified class",
+                mixinLine.contains("com.eternal130.tfcpfix.mixin."));
     }
 
     @Test
