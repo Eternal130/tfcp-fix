@@ -8,12 +8,16 @@
   "compatibilityLevel": "JAVA_8",
   "mixins": [
     "crash.MixinBlockLogPile",
+    "crash.MixinBlockStone",
     "crash.MixinItemCreateEntity",
     "crash.MixinInventoryPlayerTFC",
     "crash.MixinTFC_Core",
     "crash.MixinTELogPile"
   ],
-  "client": [],
+  "client": [
+    "crash.client.MixinRenderBlocksWithRotation",
+    "crash.client.MixinRenderRoof"
+  ],
   "injectors": {
     "defaultRequire": 1,
     "maxShiftBy": 2

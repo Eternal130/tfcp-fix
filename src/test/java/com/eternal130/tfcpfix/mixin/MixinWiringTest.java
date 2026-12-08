@@ -28,6 +28,9 @@ public class MixinWiringTest {
         REQUIRED.put("crash.MixinBlockLogPile", Arrays.asList("BlockLogPile", "isFlammable", "updateTick"));
         REQUIRED.put("crash.MixinTFC_Core", Arrays.asList("TFC_Core", "isValidCharcoalPitCover"));
         REQUIRED.put("crash.MixinTELogPile", Arrays.asList("TELogPile", "setOnFire", "extinguishFire"));
+        REQUIRED.put("crash.client.MixinRenderBlocksWithRotation", Arrays.asList("getBlockIcon", "IconSourceRenderer"));
+        REQUIRED.put("crash.client.MixinRenderRoof", Arrays.asList("RenderRoof", "renderStandardBlockWithIconSource"));
+        REQUIRED.put("crash.MixinBlockStone", Arrays.asList("BlockStone", "getIcon"));
     }
 
     @Test

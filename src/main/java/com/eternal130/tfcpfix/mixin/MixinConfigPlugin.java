@@ -18,6 +18,12 @@ import java.util.Set;
 public class MixinConfigPlugin implements IMixinConfigPlugin {
     private static final String[] CATEGORIES = { "crash", "performance", "gameplay", "assets" };
 
+    private static final String BLOCK_STONE_MIXIN =
+            "com.eternal130.tfcpfix.mixin.crash.MixinBlockStone";
+
+    private static boolean sideChecked;
+    private static boolean clientSide;
+
     @Override
     public void onLoad(String mixinPackage) {
         FixConfig.load(new File("config"));
@@ -32,10 +38,38 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         for (String category : CATEGORIES) {
             if (mixinClassName.contains("mixin." + category + ".")) {
-                return FixConfig.isEnabled(category);
+                if (!FixConfig.isEnabled(category)) {
+                    return false;
+                }
             }
         }
+        if (BLOCK_STONE_MIXIN.equals(mixinClassName)) {
+            // The guarded icon method is client-only and is stripped from the
+            // dedicated server class. Applying the mixin there has no target.
+            return isClientSide();
+        }
         return true;
+    }
+
+    /**
+     * Reads the physical side through FML lazily. Reflection keeps this class
+     * free of compile-time Minecraft and FML references; it is only called when
+     * the block stone mixin is considered, after the game has started.
+     */
+    private static boolean isClientSide() {
+        if (!sideChecked) {
+            sideChecked = true;
+            try {
+                Class<?> handler = Class.forName("cpw.mods.fml.common.FMLCommonHandler");
+                Object instance = handler.getMethod("instance").invoke(null);
+                Object side = handler.getMethod("getSide").invoke(instance);
+                clientSide = "CLIENT".equals(String.valueOf(side));
+            } catch (Throwable ignored) {
+                // Without a reliable side answer, skip the client-only guard.
+                clientSide = false;
+            }
+        }
+        return clientSide;
     }
 
     @Override
