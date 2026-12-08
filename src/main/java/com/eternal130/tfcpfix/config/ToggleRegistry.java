@@ -1,0 +1,141 @@
+package com.eternal130.tfcpfix.config;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The addon's fixed feature table. Every Mixin declared in the mixin
+ * configuration belongs to exactly one feature here. The class uses only the
+ * Java standard library so it can be read before Minecraft classes exist.
+ */
+public final class ToggleRegistry {
+    private static final String MIXIN_PACKAGE = "com.eternal130.tfcpfix.mixin.";
+
+    private static final List<String> CATEGORIES = Collections.unmodifiableList(
+            Arrays.asList("crash", "performance", "gameplay", "assets"));
+
+    private static final List<Feature> FEATURES;
+    private static final Map<String, Feature> BY_KEY;
+    private static final Map<String, Feature> BY_MIXIN;
+
+    static {
+        List<Feature> features = new ArrayList<Feature>();
+        features.add(Feature.of("crash.deathDrops", "crash",
+                "Dropped items no longer create ghost copies on the client, so death drops appear once.",
+                mixin("crash.MixinItemCreateEntity")));
+        features.add(Feature.of("crash.clothingSlot", "crash",
+                "Clearing a clothing slot no longer leaves a copy of the clothing on the server.",
+                mixin("crash.MixinInventoryPlayerTFC")));
+        features.add(Feature.of("crash.kilnRecursion", "crash",
+                "Beehive kilns with fewer than 16 logs no longer recurse and crash.",
+                mixin("crash.MixinBlockLogPile"), mixin("crash.MixinTELogPile")));
+        features.add(Feature.of("crash.kilnRailcraft", "crash",
+                "Beehive kilns accept Railcraft hidden heat blocks as fire positions.",
+                mixin("crash.MixinTFC_Core")));
+        features.add(Feature.of("crash.roofStone", "crash",
+                "Stone under a roof no longer crashes the renderer and shows the correct icon.",
+                mixin("crash.MixinBlockStone"), mixin("crash.client.MixinRenderRoof"),
+                mixin("crash.client.MixinRenderBlocksWithRotation")));
+        features.add(Feature.of("crash.stairTileEntity", "crash",
+                "Stairs with a missing or wrong tile entity no longer throw class-cast or null-pointer errors.",
+                mixin("crash.MixinBlockStair"), mixin("crash.client.MixinTFC_CoreRender")));
+        features.add(Feature.of("crash.partialTileEntity", "crash",
+                "Partial blocks with a wrong tile entity no longer throw class-cast errors from fire checks.",
+                mixin("crash.MixinBlockPartial")));
+        features.add(Feature.of("crash.slabChiselTileEntity", "crash",
+                "Slab chisel conversion checks the tile entity type before casting.",
+                mixin("crash.MixinChiselMode_Slab")));
+        features.add(Feature.of("crash.stairChiselTileEntity", "crash",
+                "Stair chisel conversion checks the tile entity type before casting.",
+                mixin("crash.MixinChiselMode_Stair")));
+        features.add(Feature.of("crash.detailedSelection", "crash",
+                "The carved voxel is stored on the detailed block's tile entity instead of a shared global.",
+                mixin("crash.MixinTEDetailed"), mixin("crash.MixinBlockDetailed")));
+        features.add(Feature.of("crash.detailedStairs", "crash",
+                "Detailed chisel mode can convert stairs into detailed blocks with the same shape.",
+                mixin("crash.MixinChiselMode_DetailedStairs")));
+        features.add(Feature.of("crash.roadClick", "crash",
+                "Roads no longer swallow right-clicks with non-block items such as straw.",
+                mixin("crash.MixinBlockRoad")));
+        features.add(Feature.of("crash.knappingWindow", "crash",
+                "Knapping and special-crafting windows no longer crash when no crafting type is set.",
+                mixin("crash.client.MixinGuiKnapping"), mixin("crash.MixinContainerSpecialCrafting")));
+        features.add(Feature.of("crash.mangroveRoot", "crash",
+                "Harvesting a mangrove root with no stored structure no longer throws a null-pointer exception.",
+                mixin("crash.MixinBlockMangroveRoot")));
+        features.add(Feature.of("crash.climateCacheRace", "crash",
+                "The bio-temperature cache is safe to read from rendering and map threads.",
+                mixin("crash.MixinTFC_Climate")));
+        features.add(Feature.of("crash.supportBeamDrop", "crash",
+                "Horizontal support beams drop the same wood type that was placed.",
+                mixin("crash.MixinBlockWoodSupport")));
+        features.add(Feature.of("crash.mobSpawning", "crash",
+                "Hostile mobs spawn normally in valid spawn areas.",
+                mixin("crash.MixinTFCChunkProviderGenerate")));
+        features.add(Feature.of("crash.foodPrep", "crash",
+                "Zero-weight or invalid food-preparation stacks are cleared instead of blocking the slot.",
+                mixin("crash.MixinTEFoodPrep")));
+        features.add(Feature.of("crash.alcoholDeath", "crash",
+                "A sip of a strong spirit no longer applies the whole bottle's alcohol.",
+                mixin("crash.MixinItemAlcohol"), mixin("crash.MixinItemDrinkAccess")));
+        features.add(Feature.of("crash.pickBlock", "crash",
+                "Creative middle-click pick block selects the correct hotbar slot.",
+                mixin("crash.client.MixinMinecraftPickBlock")));
+        features.add(Feature.of("crash.shaderDetailed", "crash",
+                "Detailed blocks and stairs render normally when a shader pack is active.",
+                mixin("crash.client.MixinRenderDetailedShaders"),
+                mixin("crash.client.MixinTFC_CoreRenderShaders")));
+        features.add(Feature.of("crash.grassFlip", "crash",
+                "Grass and dry grass no longer flip permanently under leaf litter or below freezing.",
+                mixin("crash.MixinBlockGrass")));
+        FEATURES = Collections.unmodifiableList(features);
+
+        Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
+        Map<String, Feature> byMixin = new LinkedHashMap<String, Feature>();
+        for (Feature feature : FEATURES) {
+            byKey.put(feature.key(), feature);
+            for (String mixin : feature.mixins()) {
+                byMixin.put(mixin, feature);
+            }
+        }
+        BY_KEY = Collections.unmodifiableMap(byKey);
+        BY_MIXIN = Collections.unmodifiableMap(byMixin);
+    }
+
+    private ToggleRegistry() {}
+
+    /**
+     * All features in registry order: {@code crash}, {@code performance},
+     * {@code gameplay}, then {@code assets}.
+     */
+    public static List<Feature> all() {
+        return FEATURES;
+    }
+
+    /**
+     * Looks up a feature by its key, or returns null when the key is unknown.
+     */
+    public static Feature byKey(String key) {
+        return BY_KEY.get(key);
+    }
+
+    /**
+     * Looks up the feature owning a fully qualified Mixin class name, or
+     * returns null when the Mixin is not registered.
+     */
+    public static Feature forMixin(String fullyQualifiedMixinName) {
+        return BY_MIXIN.get(fullyQualifiedMixinName);
+    }
+
+    public static List<String> categories() {
+        return CATEGORIES;
+    }
+
+    private static String mixin(String relativeName) {
+        return MIXIN_PACKAGE + relativeName;
+    }
+}
