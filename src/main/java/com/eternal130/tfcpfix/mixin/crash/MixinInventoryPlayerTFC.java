@@ -36,7 +36,7 @@ public abstract class MixinInventoryPlayerTFC extends InventoryPlayer {
      * @author TFCP Fix
      * @reason Always clear the target slot, including clothing slots.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public void setInventorySlotContents(int par1, ItemStack par2ItemStack) {
         PlayerManagerTFC manager = PlayerManagerTFC.getInstance();
         if (manager.getPlayerInfoFromName(player.getDisplayName()) != null

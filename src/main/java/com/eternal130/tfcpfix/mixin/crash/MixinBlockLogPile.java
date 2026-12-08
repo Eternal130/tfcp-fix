@@ -147,7 +147,7 @@ public class MixinBlockLogPile {
      * @author TFCP Fix
      * @reason Railcraft hidden heat blocks must count as fire for ignition.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public void updateTick(World world, int x, int y, int z, Random rand) {
         if (!world.isRemote && world.getTileEntity(x, y, z) instanceof TELogPile) {
             TELogPile te = (TELogPile) world.getTileEntity(x, y, z);
