@@ -31,6 +31,11 @@ public class MixinWiringTest {
         REQUIRED.put("crash.client.MixinRenderBlocksWithRotation", Arrays.asList("getBlockIcon", "IconSourceRenderer"));
         REQUIRED.put("crash.client.MixinRenderRoof", Arrays.asList("RenderRoof", "renderStandardBlockWithIconSource"));
         REQUIRED.put("crash.MixinBlockStone", Arrays.asList("BlockStone", "getIcon"));
+        REQUIRED.put("crash.MixinBlockStair", Arrays.asList("BlockStair", "isSideSolid"));
+        REQUIRED.put("crash.MixinBlockPartial", Arrays.asList("BlockPartial", "getFlammability"));
+        REQUIRED.put("crash.MixinChiselMode_Slab", Arrays.asList("ChiselMode_Slab", "TEPartial"));
+        REQUIRED.put("crash.MixinChiselMode_Stair", Arrays.asList("ChiselMode_Stair", "TEPartial"));
+        REQUIRED.put("crash.client.MixinTFC_CoreRender", Arrays.asList("TFC_CoreRender", "renderBlockStairs"));
     }
 
     @Test

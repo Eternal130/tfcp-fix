@@ -8,7 +8,11 @@
   "compatibilityLevel": "JAVA_8",
   "mixins": [
     "crash.MixinBlockLogPile",
+    "crash.MixinBlockPartial",
+    "crash.MixinBlockStair",
     "crash.MixinBlockStone",
+    "crash.MixinChiselMode_Slab",
+    "crash.MixinChiselMode_Stair",
     "crash.MixinItemCreateEntity",
     "crash.MixinInventoryPlayerTFC",
     "crash.MixinTFC_Core",
@@ -16,7 +20,8 @@
   ],
   "client": [
     "crash.client.MixinRenderBlocksWithRotation",
-    "crash.client.MixinRenderRoof"
+    "crash.client.MixinRenderRoof",
+    "crash.client.MixinTFC_CoreRender"
   ],
   "injectors": {
     "defaultRequire": 1,
