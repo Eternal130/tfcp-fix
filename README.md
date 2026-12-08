@@ -58,6 +58,13 @@ For a one-off override, pass a comma-separated disable list as a JVM flag:
 The flag is applied after the file, so it also disables a category that the
 file sets to `true`. Unknown category names are ignored.
 
+## License
+
+TFCP Fix is released under the GNU General Public License v3.0, following
+TerraFirmaCraft+. See [LICENSE](LICENSE).
+
+TerraFirmaCraft+ itself is not bundled; it is a required dependency.
+
 ## Notes
 
 See [fix.md](fix.md) for the list of fixes and the save notes.
