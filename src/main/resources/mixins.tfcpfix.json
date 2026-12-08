@@ -7,6 +7,7 @@
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "crash.MixinBlockDetailed",
     "crash.MixinBlockLogPile",
     "crash.MixinBlockPartial",
     "crash.MixinBlockStair",
@@ -15,6 +16,7 @@
     "crash.MixinChiselMode_Stair",
     "crash.MixinItemCreateEntity",
     "crash.MixinInventoryPlayerTFC",
+    "crash.MixinTEDetailed",
     "crash.MixinTFC_Core",
     "crash.MixinTELogPile"
   ],

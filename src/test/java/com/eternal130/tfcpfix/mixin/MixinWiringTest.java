@@ -36,6 +36,8 @@ public class MixinWiringTest {
         REQUIRED.put("crash.MixinChiselMode_Slab", Arrays.asList("ChiselMode_Slab", "TEPartial"));
         REQUIRED.put("crash.MixinChiselMode_Stair", Arrays.asList("ChiselMode_Stair", "TEPartial"));
         REQUIRED.put("crash.client.MixinTFC_CoreRender", Arrays.asList("TFC_CoreRender", "renderBlockStairs"));
+        REQUIRED.put("crash.MixinTEDetailed", Arrays.asList("TEDetailed", "handleDataPacket", "DetailedSelection"));
+        REQUIRED.put("crash.MixinBlockDetailed", Arrays.asList("BlockDetailed", "collisionRayTrace", "onBlockActivatedServer"));
     }
 
     @Test
