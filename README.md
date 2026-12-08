@@ -49,6 +49,15 @@ Every category is enabled by default. Set a category to `false` before starting
 the game to skip its mixins. In this version all included mixins belong to the
 `crash` category; the other categories are reserved for later batches.
 
+For a one-off override, pass a comma-separated disable list as a JVM flag:
+
+```sh
+-Dtfcpfix.disable=crash,performance
+```
+
+The flag is applied after the file, so it also disables a category that the
+file sets to `true`. Unknown category names are ignored.
+
 ## Notes
 
 See [fix.md](fix.md) for the list of fixes and the save notes.

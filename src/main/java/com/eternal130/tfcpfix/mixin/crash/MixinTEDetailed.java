@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * voxel the client clicked. The selection is runtime state and is not saved.
  */
 @Mixin(value = TEDetailed.class, remap = false)
-@Implements(@Interface(iface = DetailedSelection.class, prefix = "tfcpfix$"))
+@Implements(@Interface(iface = DetailedSelection.class, prefix = "tfcpfix$selection$"))
 public abstract class MixinTEDetailed extends NetworkTileEntity {
     private static final int NO_SELECTION = -10;
 
@@ -46,31 +46,31 @@ public abstract class MixinTEDetailed extends NetworkTileEntity {
     @Unique
     private int tfcpfix$selZ = NO_SELECTION;
 
-    public int tfcpfix$getSelX() {
+    public int tfcpfix$selection$getSelX() {
         return tfcpfix$selX;
     }
 
-    public int tfcpfix$getSelY() {
+    public int tfcpfix$selection$getSelY() {
         return tfcpfix$selY;
     }
 
-    public int tfcpfix$getSelZ() {
+    public int tfcpfix$selection$getSelZ() {
         return tfcpfix$selZ;
     }
 
-    public void tfcpfix$setSelX(int x) {
+    public void tfcpfix$selection$setSelX(int x) {
         tfcpfix$selX = x;
     }
 
-    public void tfcpfix$setSelY(int y) {
+    public void tfcpfix$selection$setSelY(int y) {
         tfcpfix$selY = y;
     }
 
-    public void tfcpfix$setSelZ(int z) {
+    public void tfcpfix$selection$setSelZ(int z) {
         tfcpfix$selZ = z;
     }
 
-    public void tfcpfix$resetSelection() {
+    public void tfcpfix$selection$resetSelection() {
         tfcpfix$selX = NO_SELECTION;
         tfcpfix$selY = NO_SELECTION;
         tfcpfix$selZ = NO_SELECTION;
@@ -81,8 +81,8 @@ public abstract class MixinTEDetailed extends NetworkTileEntity {
      * selection no longer refers to a valid voxel.
      */
     @Inject(method = "handleInitPacket", at = @At("HEAD"))
-    private void tfcpfixResetSelectionOnInit(NBTTagCompound nbt, CallbackInfo ci) {
-        tfcpfix$resetSelection();
+    private void tfcpfix$resetSelectionOnInit(NBTTagCompound nbt, CallbackInfo ci) {
+        tfcpfix$selection$resetSelection();
     }
 
     /**
@@ -100,22 +100,22 @@ public abstract class MixinTEDetailed extends NetworkTileEntity {
         if (packetType == TEDetailed.PACKET_UPDATE) {
             // Earlier removals already marked their octants, so only this
             // voxel's octant can change.
-            tfcpfixRemoveVoxel(nbt.getInteger("index"));
+            tfcpfix$removeVoxel(nbt.getInteger("index"));
             worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
         } else if (packetType == DetailedPackets.PACKET_UPDATE_MANY && worldObj.isRemote) {
             int[] indices = nbt.getIntArray("indices");
             for (int i = 0; i < indices.length; i++) {
-                tfcpfixRemoveVoxel(indices[i]);
+                tfcpfix$removeVoxel(indices[i]);
             }
             worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
         } else if (packetType == TEDetailed.PACKET_ACTIVATE && !worldObj.isRemote) {
             PlayerManagerTFC.getInstance().getPlayerInfoFromPlayer(entityplayer).chiselMode = nbt.getByte("chiselMode");
-            tfcpfix$setSelX(nbt.getInteger("xSelected"));
-            tfcpfix$setSelY(nbt.getInteger("ySelected"));
-            tfcpfix$setSelZ(nbt.getInteger("zSelected"));
+            tfcpfix$selection$setSelX(nbt.getInteger("xSelected"));
+            tfcpfix$selection$setSelY(nbt.getInteger("ySelected"));
+            tfcpfix$selection$setSelZ(nbt.getInteger("zSelected"));
             ((BlockDetailed) TFCBlocks.detailed).onBlockActivatedServer(worldObj, xCoord, yCoord, zCoord, entityplayer,
                     0, 0, 0, 0);
-            tfcpfix$resetSelection();
+            tfcpfix$selection$resetSelection();
         }
     }
 
@@ -124,7 +124,7 @@ public abstract class MixinTEDetailed extends NetworkTileEntity {
      * outside the block is ignored.
      */
     @Unique
-    private void tfcpfixRemoveVoxel(int index) {
+    private void tfcpfix$removeVoxel(int index) {
         if (index < 0 || index >= 512) {
             return;
         }

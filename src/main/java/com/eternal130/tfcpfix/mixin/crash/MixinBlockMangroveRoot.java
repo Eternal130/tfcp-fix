@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * An axe harvest of a mangrove root reads the root path with
  * {@code TEVectorStructure.getVectorStructureStart()} and asks for the list
  * size. The tile entity can return null for that list, which threw a null
- * pointer exception while the block was being removed. The reference change
- * checks the list first and counts zero roots when it is missing, so the
- * normal drop path still runs.
+ * pointer exception while the block was being removed. Checking the list first
+ * and counting zero roots when it is missing keeps the normal drop path
+ * running.
  */
 @Mixin(value = BlockMangroveRoot.class, remap = false)
 public class MixinBlockMangroveRoot {

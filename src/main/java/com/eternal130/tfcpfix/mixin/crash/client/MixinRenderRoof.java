@@ -19,8 +19,11 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public class MixinRenderRoof {
     /**
      * Replaces the supporting-block render call with one that reads the icon
-     * from the supporting block's real y position. When a steep roof sits on
-     * another steep roof, the supporting block is two blocks below the roof.
+     * from the supporting block's real y position. The original attached-block
+     * gate rejects roofs before this call, so the redirected call can only see
+     * a non-roof {@code under} block. The check against the block at
+     * {@code y - 1} is therefore a defensive lookup for the stacked-steep-roof
+     * layout, not a test of {@code under} itself.
      */
     @Redirect(
             method = "renderWorldBlockWithRotation",

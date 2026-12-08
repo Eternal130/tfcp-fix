@@ -56,7 +56,7 @@ public class MixinTFC_Climate {
                 bioMap = fresh;
             }
         }
-        String key = x + "" + z;
+        String key = x + "," + z;
         Float cached = bioMap.get(key);
         if (cached != null) {
             return cached;

@@ -13,9 +13,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * When the knapping GUI is re-initialized, the reload branch reads the item in
  * the player's {@code specialCraftingType}. That field can be null, which threw
  * a null pointer exception from {@code ItemStack.getItem()} before the GUI
- * could open. The reference guard skips the reload-only reset when the field is
- * missing; the original condition skips that reset for flat clay, so a missing
- * stack is treated as flat clay here.
+ * could open. A missing stack is treated as flat clay here, which skips the
+ * reload-only reset in the same way the original condition does for flat clay.
  */
 @Mixin(value = GuiKnapping.class, remap = false)
 public class MixinGuiKnapping {

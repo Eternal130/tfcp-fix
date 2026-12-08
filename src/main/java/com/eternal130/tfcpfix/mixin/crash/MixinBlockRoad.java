@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * A road reports every non-sneaking right click as handled, even when the held
  * stack cannot be placed. That swallows the click before an item such as straw
- * can open its own interface, so knapping never opens on a road. The reference
- * fix only claims the fall-through click when the held stack is a block item.
+ * can open its own interface, so knapping never opens on a road. The
+ * fall-through click is only claimed when the held stack is a block item.
  */
 @Mixin(value = BlockRoad.class, remap = false)
 public class MixinBlockRoad {

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * crafting matrix changes. The field can be null, which threw a null pointer
  * exception before the comparison. Returning null for a missing stack makes
  * both comparisons false, so the method falls through to its normal
- * piece-removed handling, matching the reference null check.
+ * piece-removed handling.
  */
 @Mixin(value = ContainerSpecialCrafting.class, remap = false)
 public class MixinContainerSpecialCrafting {
