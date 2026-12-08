@@ -32,7 +32,7 @@ Later batches add the rendering optimizations. None are included in this version
 
 - Minecraft 1.7.10
 - Forge 10.13.4.1614
-- TerraFirmaCraft+ 0.89.1
+- TerraFirmaCraft+ 0.89.1 (exact version; other versions are rejected)
 - UniMixins 0.3.1
 - Java 8
 - Install the addon on both the client and the dedicated server

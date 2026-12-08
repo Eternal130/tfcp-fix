@@ -6,7 +6,7 @@ Crash, stability and data-loss fixes for TerraFirmaCraft+ 0.89.1.
 
 - Minecraft 1.7.10
 - Forge 10.13.4.1614
-- TerraFirmaCraft+ 0.89.1
+- TerraFirmaCraft+ 0.89.1 (exact version; other versions are rejected)
 - UniMixins 0.3.1
 - Java 8
 
