@@ -23,6 +23,8 @@ public class MixinWiringTest {
                 "ItemPotteryBase", "ItemCustomAxe", "ItemCustomBow",
                 "ItemCustomFishingRod", "ItemCustomHoe", "ItemCustomPickaxe",
                 "ItemFlintSteel", "ItemTerraTool", "ItemWeapon"));
+        REQUIRED.put("crash.MixinInventoryPlayerTFC",
+                Arrays.asList("InventoryPlayerTFC", "setInventorySlotContents"));
     }
 
     @Test
