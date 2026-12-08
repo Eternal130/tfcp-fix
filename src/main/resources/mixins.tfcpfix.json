@@ -7,8 +7,11 @@
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "crash.MixinBlockLogPile",
     "crash.MixinItemCreateEntity",
-    "crash.MixinInventoryPlayerTFC"
+    "crash.MixinInventoryPlayerTFC",
+    "crash.MixinTFC_Core",
+    "crash.MixinTELogPile"
   ],
   "client": [],
   "injectors": {

@@ -25,6 +25,9 @@ public class MixinWiringTest {
                 "ItemFlintSteel", "ItemTerraTool", "ItemWeapon"));
         REQUIRED.put("crash.MixinInventoryPlayerTFC",
                 Arrays.asList("InventoryPlayerTFC", "setInventorySlotContents"));
+        REQUIRED.put("crash.MixinBlockLogPile", Arrays.asList("BlockLogPile", "isFlammable", "updateTick"));
+        REQUIRED.put("crash.MixinTFC_Core", Arrays.asList("TFC_Core", "isValidCharcoalPitCover"));
+        REQUIRED.put("crash.MixinTELogPile", Arrays.asList("TELogPile", "setOnFire", "extinguishFire"));
     }
 
     @Test
