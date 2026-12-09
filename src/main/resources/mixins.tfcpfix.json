@@ -69,7 +69,9 @@
     "performance.client.MixinRenderBranchBake",
     "performance.client.MixinClientProxyDetailedRenderers",
     "performance.client.MixinBlockWoodConstructRendering",
-    "performance.client.MixinClientProxyWoodConstruct"
+    "performance.client.MixinClientProxyWoodConstruct",
+    "performance.client.MixinBlockStackedLogHoriz",
+    "performance.client.MixinClientProxyLogPile"
   ],
   "injectors": {
     "defaultRequire": 1,

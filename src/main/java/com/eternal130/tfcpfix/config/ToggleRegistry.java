@@ -149,6 +149,10 @@ public final class ToggleRegistry {
                 mixin("performance.MixinBlockWoodConstructCollision"),
                 mixin("performance.client.MixinBlockWoodConstructRendering"),
                 mixin("performance.client.MixinClientProxyWoodConstruct")));
+        features.add(Feature.of("performance.logPile", "performance",
+                "Log piles show the correct wood type, cull hidden faces and do not write block metadata while rendering.",
+                mixin("performance.client.MixinBlockStackedLogHoriz"),
+                mixin("performance.client.MixinClientProxyLogPile")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

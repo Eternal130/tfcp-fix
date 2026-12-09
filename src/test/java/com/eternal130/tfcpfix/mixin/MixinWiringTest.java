@@ -130,12 +130,22 @@ public class MixinWiringTest {
         REQUIRED.put("performance.client.MixinClientProxyWoodConstruct",
                 Arrays.asList("ClientProxy", "registerRenderInformation", "WoodConstructRenderer",
                         "TFCBlocks.woodConstructRenderId", "registerBlockHandler"));
+        REQUIRED.put("performance.client.MixinBlockStackedLogHoriz",
+                Arrays.asList("BlockStackedLogHoriz", "extends BlockLogHoriz", "@Override",
+                        "shouldSideBeRendered", "LogPileFaces.faceMask",
+                        "super.shouldSideBeRendered"));
+        REQUIRED.put("performance.client.MixinClientProxyLogPile",
+                Arrays.asList("ClientProxy", "registerRenderInformation",
+                        "RotationState.isAvailable()", "ThreadSafeLogPileRenderer",
+                        "LogPileRenderer", "TFCBlocks.logPileRenderId",
+                        "registerBlockHandler(TFCBlocks.logPileRenderId"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
     private static final List<String> THREAD_SAFE_HANDLERS = Arrays.asList(
             "ThreadSafeBlockRenderHandler", "ThreadSafeRenderBranch",
-            "ThreadSafeRenderLeafLitter", "ThreadSafeRenderUndergrowth");
+            "ThreadSafeRenderLeafLitter", "ThreadSafeRenderUndergrowth",
+            "ThreadSafeLogPileRenderer");
 
     @Test
     public void declaredMixinsExistAndMentionTheirTargets() throws Exception {
@@ -262,6 +272,106 @@ public class MixinWiringTest {
         String mixin = new String(Files.readAllBytes(registration), StandardCharsets.UTF_8);
         Assert.assertFalse("slabs must stay on the original handler while block access is not a World",
                 mixin.contains("TFCBlocks.slabRenderId"));
+    }
+
+    @Test
+    public void logPileHelpersAndRendererKeepThePinnedBehavior() throws Exception {
+        String faces = readCore("LogPileFaces");
+        Assert.assertFalse("LogPileFaces must not depend on Minecraft",
+                faces.contains("import net.minecraft"));
+        Assert.assertTrue("the face mask is not per thread",
+                faces.contains("ThreadLocal<int[]>"));
+        Assert.assertTrue("the quarter voxel bit is not x + 4z + 16y",
+                faces.contains("x + 4 * z + 16 * y"));
+        for (String name : Arrays.asList("THICK_LOG", "THICK_ROW_LOG", "ROW_LOG",
+                "public static int[] box(", "public static long fill(",
+                "public static int faceMask(", "setFaceMask(", "clearFaceMask(")) {
+            Assert.assertTrue("LogPileFaces does not declare " + name, faces.contains(name));
+        }
+
+        String blocks = readClient("RenderBlocksLogPile");
+        Assert.assertTrue("the pile renderer does not extend the rotated renderer",
+                blocks.contains("extends RenderBlocksWithRotation"));
+        Assert.assertTrue("the icon metadata is not held on the renderer instance",
+                blocks.contains("private int iconMeta"));
+        Assert.assertTrue("the icons do not come from the log's own metadata",
+                blocks.contains("block.getIcon(side, iconMeta)"));
+        Assert.assertTrue("the fallback icon lookup is not the inherited one",
+                blocks.contains("super.getBlockIcon(block, world, x, y, z, side)"));
+        Assert.assertFalse("the icon metadata must not be static",
+                blocks.contains(" static "));
+
+        String renderer = readClient("LogPileRenderer");
+        Assert.assertFalse("the renderer must not write block metadata",
+                renderer.contains("setBlockMetadataWithNotify"));
+        Assert.assertFalse("the renderer must not place blocks",
+                renderer.contains("setBlock("));
+        Assert.assertFalse("the renderer must not read the client world singleton",
+                renderer.contains("Minecraft.getMinecraft"));
+        Assert.assertFalse("the renderer must not hide a world reference",
+                renderer.contains("theWorld"));
+        Assert.assertFalse("the renderer must not force every face",
+                renderer.contains("renderAllFaces"));
+        Assert.assertTrue("the pile metadata must be read from the given world",
+                renderer.contains("int oldMeta = world.getBlockMetadata(x, y, z);"));
+        Assert.assertTrue("the opaque neighbours must come from the given world",
+                renderer.contains("world.getBlock(x + direction.offsetX"));
+        Assert.assertTrue("the tile entity storage must be read once",
+                renderer.contains("storage = ((TELogPile) te).storage"));
+        Assert.assertTrue("the boxes are not collected before drawing",
+                renderer.contains("draw(false, 0, null,"));
+        Assert.assertTrue("the draw pass does not use a fresh rotated renderer",
+                renderer.contains("draw(true, occupied, new RenderBlocksLogPile(renderer),"));
+        Assert.assertEquals("each log family must register its boxes once",
+                3, count(renderer, "occupied = LogPileFaces.fill(occupied, "));
+        Assert.assertEquals("the logs must be drawn in one place only",
+                1, count(renderer, "renderer.renderStandardBlock(block, x, y, z);"));
+        Assert.assertTrue("the draw does not set the face mask",
+                renderer.contains("LogPileFaces.setFaceMask(faces);"));
+        Assert.assertTrue("the draw does not clear the face mask",
+                renderer.contains("LogPileFaces.clearFaceMask();"));
+        Assert.assertTrue("the draw does not set the icon metadata per log",
+                renderer.contains("renderer.setIconMeta(iconMeta);"));
+        Assert.assertTrue("the draw does not clear the icon metadata",
+                renderer.contains("renderer.setIconMeta(-1);"));
+    }
+
+    @Test
+    public void logPileRegistrationGatesTheThreadSafeRendererWithoutARequirement() throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/mixin/performance/client/"
+                + "MixinClientProxyLogPile.java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+        Assert.assertTrue("the registration is not a client-proxy TAIL injection",
+                text.contains("@Mixin(value = ClientProxy.class, remap = false)")
+                        && text.contains("@Inject(method = \"registerRenderInformation")
+                        && text.contains("at = @At(\"TAIL\")"));
+        Assert.assertTrue("the thread-safe renderer is not gated by the rotation state",
+                text.contains("RotationState.isAvailable()"));
+        Assert.assertTrue("the thread-safe renderer is not registered when available",
+                text.contains("new ThreadSafeLogPileRenderer()"));
+        Assert.assertTrue("the base renderer is not registered otherwise",
+                text.contains("new LogPileRenderer()"));
+        Assert.assertTrue("the log-pile render id is not used",
+                text.contains("RenderingRegistry.registerBlockHandler(TFCBlocks.logPileRenderId,"));
+        Assert.assertFalse("the log-pile feature must not require another feature",
+                text.contains("requires"));
+    }
+
+    private static String readCore(String name) throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/core/" + name + ".java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+    }
+
+    private static int count(String text, String needle) {
+        int count = 0;
+        int index = text.indexOf(needle);
+        while (index >= 0) {
+            count++;
+            index = text.indexOf(needle, index + needle.length());
+        }
+        return count;
     }
 
     private static String readClient(String name) throws Exception {
