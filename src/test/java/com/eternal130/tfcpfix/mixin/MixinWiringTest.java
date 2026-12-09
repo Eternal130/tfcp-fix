@@ -141,11 +141,13 @@ public class MixinWiringTest {
                         "registerBlockHandler(TFCBlocks.logPileRenderId"));
         REQUIRED.put("performance.client.MixinTESRQuern",
                 Arrays.asList("TESRQuern", "renderTileEntityAt", "TesrShade", "TesrLighting",
-                        "beginFace", "beginHandleFace", "glPushAttrib", "glPopAttrib",
+                        "beginFace", "beginHandleFace", "getLightBrightnessForSkyBlocks", "getWorldObj",
+                        "glPushAttrib", "glPopAttrib",
                         "BASE_TEXTURE", "TOP1_TEXTURE", "TOP2_TEXTURE", "WOOD_TEXTURE"));
         REQUIRED.put("performance.client.MixinTESRBellows",
                 Arrays.asList("TESRBellows", "renderTileEntityAt", "TesrShade", "TesrLighting",
-                        "beginFace", "glPushAttrib", "glPopAttrib", "FRONT_TEXTURE", "BACK_TEXTURE",
+                        "beginFace", "getLightBrightnessForSkyBlocks", "getWorldObj",
+                        "glPushAttrib", "glPopAttrib", "FRONT_TEXTURE", "BACK_TEXTURE",
                         "SIDE1_TEXTURE", "SIDE2_TEXTURE", "SIDE3_TEXTURE", "SIDE4_TEXTURE"));
     }
 
@@ -382,8 +384,8 @@ public class MixinWiringTest {
         int colour = lighting.indexOf("setColorOpaque_F(shade, shade, shade)");
         int normal = lighting.indexOf("setNormal(normalX, normalY, normalZ)");
         Assert.assertTrue("TesrLighting does not set the brightness", brightness >= 0);
-        Assert.assertTrue("TesrLighting sets colour before brightness", colour > brightness);
-        Assert.assertTrue("TesrLighting sets the normal before colour", normal > colour);
+        Assert.assertTrue("TesrLighting sets brightness before colour", colour > brightness);
+        Assert.assertTrue("TesrLighting sets colour before the normal", normal > colour);
         Assert.assertTrue("TesrLighting does not use the pure handle normal",
                 lighting.contains("TesrShade.handleNormal(")
                         && lighting.contains("TesrShade.shadeForXZ("));
