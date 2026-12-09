@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Skips the branch faces that lie inside their source block. The chain box and
@@ -36,12 +36,16 @@ public class MixinRenderBranchFaces {
                     opcode = Opcodes.PUTFIELD, ordinal = 0, shift = At.Shift.AFTER,
                     remap = false),
             remap = false)
-    private void tfcpfix$setChainBoxFaces(IBlockAccess world, int x, int y, int z,
+    private void tfcpfix$setChainBoxFaces(
+            CallbackInfoReturnable<Boolean> ci,
+            @Local(name = "world") IBlockAccess world,
+            @Local(name = "x") int x,
+            @Local(name = "y") int y,
+            @Local(name = "z") int z,
             @Local(name = "handled") boolean handled,
             @Local(name = "branch") BlockBranch branch,
             @Local(name = "meta") int meta,
-            @Local(name = "renderblocks") RenderBlocks renderblocks,
-            CallbackInfo ci) {
+            @Local(name = "renderblocks") RenderBlocks renderblocks) {
         boolean covers = handled && tfcpfix$sourceCoversEnd(world, branch, x, y, z, meta);
         ((FaceSkipControl) renderblocks).setSkipFaces(
                 BranchFaceCulling.skipYNeg(covers, branch.getSourceY()),
@@ -55,7 +59,8 @@ public class MixinRenderBranchFaces {
                     remap = false),
             remap = false)
     private void tfcpfix$clearChainBoxFaces(
-            @Local(name = "renderblocks") RenderBlocks renderblocks, CallbackInfo ci) {
+            CallbackInfoReturnable<Boolean> ci,
+            @Local(name = "renderblocks") RenderBlocks renderblocks) {
         ((FaceSkipControl) renderblocks).setSkipFaces(false, false);
     }
 
@@ -70,10 +75,10 @@ public class MixinRenderBranchFaces {
                     shift = At.Shift.AFTER, remap = true),
             remap = false)
     private void tfcpfix$setNubFaces(
+            CallbackInfoReturnable<Boolean> ci,
             @Local(name = "handled") boolean handled,
             @Local(name = "branch") BlockBranch branch,
-            @Local(name = "renderblocks") RenderBlocks renderblocks,
-            CallbackInfo ci) {
+            @Local(name = "renderblocks") RenderBlocks renderblocks) {
         ((FaceSkipControl) renderblocks).setSkipFaces(
                 BranchFaceCulling.skipYNeg(handled, branch.getSourceY()),
                 BranchFaceCulling.skipYPos(handled, branch.getSourceY()));
@@ -85,7 +90,8 @@ public class MixinRenderBranchFaces {
                     ordinal = 1, shift = At.Shift.BEFORE, remap = true),
             remap = false)
     private void tfcpfix$clearNubFaces(
-            @Local(name = "renderblocks") RenderBlocks renderblocks, CallbackInfo ci) {
+            CallbackInfoReturnable<Boolean> ci,
+            @Local(name = "renderblocks") RenderBlocks renderblocks) {
         ((FaceSkipControl) renderblocks).setSkipFaces(false, false);
     }
 
