@@ -135,7 +135,7 @@ public final class ToggleRegistry {
                 "Branch baking computes the trunk distance once and stops printing the unhandled-direction message.",
                 mixin("performance.client.MixinRenderBranchBake")));
         features.add(Feature.of("performance.detailedRendering", "performance",
-                "Detailed blocks, stairs and slabs use per-thread light caches and hidden-face culling.",
+                "Detailed blocks and stairs use per-thread light caches and hidden-face culling.",
                 mixin("performance.client.MixinClientProxyDetailedRenderers")));
         features.add(Feature.of("performance.detailedRayTrace", "performance",
                 "Detailed-block ray traces skip voxels the line cannot touch.",
