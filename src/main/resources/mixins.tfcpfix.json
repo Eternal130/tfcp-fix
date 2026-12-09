@@ -57,7 +57,10 @@
     "performance.client.MixinRenderBlocksWithRotationGL",
     "performance.client.MixinBlockCustomLeavesCull",
     "performance.client.MixinBlockFruitLeavesCull",
-    "performance.client.MixinBlockCustomLeavesColor"
+    "performance.client.MixinBlockCustomLeavesColor",
+    "performance.client.MixinRenderBlocksWithRotationFaces",
+    "performance.client.MixinRenderBranchFaces",
+    "performance.client.MixinBlockBranchCull"
   ],
   "injectors": {
     "defaultRequire": 1,

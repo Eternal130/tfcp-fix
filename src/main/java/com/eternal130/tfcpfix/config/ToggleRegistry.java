@@ -123,6 +123,11 @@ public final class ToggleRegistry {
         features.add(Feature.of("performance.leafColorJitter", "performance",
                 "Fancy leaf colour variation uses a hash instead of allocating two Random objects per lookup.",
                 mixin("performance.client.MixinBlockCustomLeavesColor")));
+        features.add(Feature.of("performance.branchFaceCulling", "performance",
+                "Branch ends covered by their source block or by a matching thicker branch no longer draw.",
+                mixin("performance.client.MixinRenderBlocksWithRotationFaces"),
+                mixin("performance.client.MixinRenderBranchFaces"),
+                mixin("performance.client.MixinBlockBranchCull")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
