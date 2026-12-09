@@ -34,7 +34,9 @@
     "performance.MixinTFC_ClimateAccess",
     "performance.MixinTFC_ClimateMaps",
     "performance.MixinTFC_CoreMaps",
-    "performance.MixinWeatherManager"
+    "performance.MixinWeatherManager",
+    "performance.MixinCollisionRayTraceDetailed",
+    "performance.MixinBlockDetailedCollision"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",

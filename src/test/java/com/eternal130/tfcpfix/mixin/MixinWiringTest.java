@@ -110,6 +110,11 @@ public class MixinWiringTest {
         REQUIRED.put("performance.client.MixinRenderBranchBake",
                 Arrays.asList("RenderBranch", "renderWorldBlock", "getDistanceToTrunk",
                         "PrintStream", "println", "not handled", "BranchDistance"));
+        REQUIRED.put("performance.MixinCollisionRayTraceDetailed",
+                Arrays.asList("CollisionRayTraceDetailed", "rayTraceSubBlocks", "VoxelRay"));
+        REQUIRED.put("performance.MixinBlockDetailedCollision",
+                Arrays.asList("BlockDetailed", "addCollisionBoxesToList", "VoxelRuns",
+                        "setBlockBoundsBasedOnSelection", "voxelOf"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */

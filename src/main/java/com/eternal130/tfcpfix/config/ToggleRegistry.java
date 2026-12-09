@@ -134,6 +134,12 @@ public final class ToggleRegistry {
         features.add(Feature.of("performance.branchBakeAllocations", "performance",
                 "Branch baking computes the trunk distance once and stops printing the unhandled-direction message.",
                 mixin("performance.client.MixinRenderBranchBake")));
+        features.add(Feature.of("performance.detailedRayTrace", "performance",
+                "Detailed-block ray traces skip voxels the line cannot touch.",
+                mixin("performance.MixinCollisionRayTraceDetailed")));
+        features.add(Feature.of("performance.detailedCollision", "performance",
+                "Detailed-block collision merges solid voxels into larger boxes.",
+                mixin("performance.MixinBlockDetailedCollision")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
