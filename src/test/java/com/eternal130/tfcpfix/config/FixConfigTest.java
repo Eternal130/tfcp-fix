@@ -4,9 +4,15 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 
 public class FixConfigTest {
     private final File dir = new File("build/tmp/fixconfig-test");
@@ -17,6 +23,21 @@ public class FixConfigTest {
         File file = new File(dir, "tfcpfix.properties");
         if (file.exists()) file.delete();
         dir.delete();
+    }
+
+    private void write(String text) throws IOException {
+        dir.mkdirs();
+        OutputStreamWriter writer = new OutputStreamWriter(
+                new FileOutputStream(new File(dir, FixConfig.FILE_NAME)), StandardCharsets.UTF_8);
+        try {
+            writer.write(text);
+        } finally {
+            writer.close();
+        }
+    }
+
+    private static String read(File file) throws IOException {
+        return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
     }
 
     @Test
@@ -56,5 +77,152 @@ public class FixConfigTest {
         } finally {
             System.clearProperty(FixConfig.DISABLE_PROPERTY);
         }
+    }
+
+    @Test
+    public void fileCanDisableOneFeature() throws IOException {
+        write("crash.roofStone=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isFeatureEnabled("crash.roofStone"));
+        Assert.assertFalse(FixConfig.isMixinEnabled("com.eternal130.tfcpfix.mixin.crash.MixinBlockStone"));
+        Assert.assertTrue(FixConfig.isMixinEnabled("com.eternal130.tfcpfix.mixin.crash.MixinBlockGrass"));
+    }
+
+    @Test
+    public void featureSwitchGatesClientAndCommonMixins() throws IOException {
+        write("crash.roofStone=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.crash.client.MixinRenderRoof"));
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.crash.MixinBlockStone"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.crash.MixinBlockGrass"));
+    }
+
+    @Test
+    public void categoryWinsOverFeature() throws IOException {
+        write("crash=false\ncrash.roofStone=true\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isMixinEnabled("com.eternal130.tfcpfix.mixin.crash.MixinBlockStone"));
+    }
+
+    @Test
+    public void unregisteredMixinFallsBackToCategoryGate() throws IOException {
+        String unregistered = "com.eternal130.tfcpfix.mixin.crash.MixinNotRegistered";
+
+        FixConfig.load(dir);
+        Assert.assertTrue("an unregistered mixin must stay enabled by default",
+                FixConfig.isMixinEnabled(unregistered));
+
+        write("crash=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isMixinEnabled(unregistered));
+
+        write("crash=true\n");
+        FixConfig.load(dir);
+        Assert.assertTrue(FixConfig.isMixinEnabled(unregistered));
+    }
+
+    @Test
+    public void nonFalseValueStaysEnabled() throws IOException {
+        write("crash.roofStone=no\n");
+        FixConfig.load(dir);
+        Assert.assertTrue(FixConfig.isFeatureEnabled("crash.roofStone"));
+    }
+
+    @Test
+    public void environmentOverrideAcceptsFeatureKeys() throws IOException {
+        write("crash.roofStone=true\n");
+        System.setProperty(FixConfig.DISABLE_PROPERTY, "crash.roofStone,performance");
+        try {
+            FixConfig.load(dir);
+            Assert.assertFalse(FixConfig.isFeatureEnabled("crash.roofStone"));
+            Assert.assertFalse(FixConfig.isEnabled("performance"));
+        } finally {
+            System.clearProperty(FixConfig.DISABLE_PROPERTY);
+        }
+    }
+
+    @Test
+    public void unknownFeatureIsIgnored() throws IOException {
+        write("crash.notAFeature=false\n");
+        FixConfig.load(dir);
+        Assert.assertTrue(FixConfig.isFeatureEnabled("crash.notAFeature"));
+    }
+
+    @Test
+    public void missingFileIsGeneratedWithEveryKey() throws IOException {
+        FixConfig.load(dir);
+        File file = new File(dir, "tfcpfix.properties");
+        Assert.assertTrue(file.isFile());
+        String text = read(file);
+        Assert.assertTrue(text.contains("crash=true"));
+        Assert.assertTrue(text.contains("crash.roofStone=true"));
+        for (Feature feature : ToggleRegistry.all()) {
+            Assert.assertTrue(feature.key() + " missing from generated config",
+                    text.contains(feature.key() + "="));
+        }
+    }
+
+    @Test
+    public void generatedTemplateDocumentsFeaturesAndMixins() throws IOException {
+        FixConfig.load(dir);
+        String text = read(new File(dir, FixConfig.FILE_NAME));
+        Assert.assertTrue("missing category header", text.contains("# Category master switches"));
+        Assert.assertTrue("missing feature header", text.contains("# Feature switches"));
+
+        Feature feature = ToggleRegistry.all().get(0);
+        Assert.assertTrue("missing feature description comment",
+                text.contains("# " + feature.key() + ": " + feature.description()));
+
+        String mixinLine = null;
+        for (String line : text.split("\n")) {
+            if (line.startsWith("# Mixins: ")) {
+                mixinLine = line;
+                break;
+            }
+        }
+        Assert.assertNotNull("missing Mixins comment", mixinLine);
+        Assert.assertTrue("Mixins comment must list a fully qualified class",
+                mixinLine.contains("com.eternal130.tfcpfix.mixin."));
+    }
+
+    @Test
+    public void existingFileGetsMissingKeysWithoutOverwriting() throws IOException {
+        write("crash.roofStone=false\n");
+        FixConfig.load(dir);
+        String text = read(new File(dir, "tfcpfix.properties"));
+        Assert.assertTrue(text.contains("crash.roofStone=false"));
+        Assert.assertTrue(text.contains("crash.deathDrops=true"));
+        Assert.assertFalse(FixConfig.isFeatureEnabled("crash.roofStone"));
+    }
+
+    @Test
+    public void disabledRequirementTurnsOffFoliageThreadingAndLogsWhy() throws IOException {
+        write("performance.climate=false\nperformance.threadSafeFoliage=true\n");
+        ByteArrayOutputStream captured = new ByteArrayOutputStream();
+        PrintStream original = System.err;
+        String log;
+        try {
+            System.setErr(new PrintStream(captured, true, "UTF-8"));
+            FixConfig.load(dir);
+            Assert.assertFalse(FixConfig.isFeatureEnabled("performance.threadSafeFoliage"));
+        } finally {
+            System.setErr(original);
+            log = new String(captured.toByteArray(), StandardCharsets.UTF_8);
+        }
+        Assert.assertTrue("missing requirement reason in: " + log,
+                log.contains("performance.threadSafeFoliage")
+                        && log.contains("requires performance.climate"));
+    }
+
+    @Test
+    public void loadingTwiceDoesNotDuplicateKeys() throws IOException {
+        FixConfig.load(dir);
+        File file = new File(dir, FixConfig.FILE_NAME);
+        String first = read(file);
+        FixConfig.load(dir);
+        Assert.assertEquals(first, read(file));
     }
 }

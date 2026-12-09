@@ -1,5 +1,8 @@
 package com.eternal130.tfcpfix.mixin;
 
+import com.eternal130.tfcpfix.config.Feature;
+import com.eternal130.tfcpfix.config.ToggleRegistry;
+
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -9,8 +12,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class MixinWiringTest {
     /** mixin config entry -> strings that must appear in the mixin source */
@@ -54,7 +59,131 @@ public class MixinWiringTest {
         REQUIRED.put("crash.client.MixinTFC_CoreRenderShaders", Arrays.asList("TFC_CoreRender", "renderBlockStairs", "ShadersCompat"));
         REQUIRED.put("crash.client.MixinRenderDetailedShaders", Arrays.asList("RenderDetailed", "renderBlockDetailed", "ShadersCompat"));
         REQUIRED.put("crash.MixinBlockGrass", Arrays.asList("BlockGrass", "canGrassLive", "getHeightAdjustedTemp"));
+        REQUIRED.put("performance.MixinTFC_ClimateMaps", Arrays.asList("worldPair", "ConcurrentHashMap"));
+        REQUIRED.put("performance.MixinTFC_CoreMaps", Arrays.asList("cdmMap", "ConcurrentHashMap"));
+        REQUIRED.put("performance.MixinWeatherManager", Arrays.asList("getDailyTemp", "getWeeklyTemp"));
+        REQUIRED.put("performance.MixinDataCache", Arrays.asList("getDataCacheBlock", "cleanupCache"));
+        REQUIRED.put("performance.MixinTFC_ClimateAccess",
+                Arrays.asList("getTemp0", "getTemp", "PRECALC_GRASS_VARIATION"));
+        REQUIRED.put("performance.client.MixinTFC_ClimateForget", Arrays.asList("removeCacheManager", "ClimateMemo"));
+        REQUIRED.put("performance.client.MixinTFC_ClimateColors",
+                Arrays.asList("getGrassColor", "getFoliageColor", "ClimateColors"));
+        REQUIRED.put("performance.client.MixinClientProxyClimate",
+                Arrays.asList("grassColorMultiplier", "foliageColorMultiplier"));
+        REQUIRED.put("performance.client.MixinRenderBlocksWithRotationState",
+                Arrays.asList("RenderBlocksWithRotation", "rotation", "yRotation",
+                        "unitX", "neighborVectors", "xyz", "abZ", "RotationState"));
+        REQUIRED.put("performance.client.MixinRenderBranchRotation",
+                Arrays.asList("RenderBranch", "renderWorldBlock", "rotation", "yRotation", "RotationState"));
+        REQUIRED.put("performance.client.MixinRenderLeafLitterRotation",
+                Arrays.asList("RenderLeafLitter", "renderWorldBlock", "rotation", "yRotation", "RotationState"));
+        REQUIRED.put("performance.client.MixinRenderUndergrowthRotation",
+                Arrays.asList("RenderUndergrowth", "renderInventoryBlock", "rotation", "yRotation", "RotationState"));
+        REQUIRED.put("performance.client.MixinClientProxyFoliageRenderers",
+                Arrays.asList("ClientProxy", "registerRenderInformation", "FoliageRenderers"));
+        REQUIRED.put("performance.client.MixinRenderBranchGL",
+                Arrays.asList("RenderBranch", "renderWorldBlock",
+                        "glEnable", "glPushMatrix", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinRenderUndergrowthGL",
+                Arrays.asList("RenderUndergrowth", "renderWorldBlock", "glScaled"));
+        REQUIRED.put("performance.client.MixinRenderBlocksWithRotationGL",
+                Arrays.asList("RenderBlocksWithRotation", "drawInterpolatedCrossedSquares",
+                        "func_147768_a", "func_147806_b", "func_147761_c",
+                        "func_147734_d", "func_147798_e", "func_147764_f",
+                        "glIsEnabled", "glDisable", "glEnable"));
+        REQUIRED.put("performance.client.MixinBlockCustomLeavesCull",
+                Arrays.asList("BlockCustomLeaves", "shouldSideBeRendered", "woodNames",
+                        "FAST_HOLES", "Joshua"));
+        REQUIRED.put("performance.client.MixinBlockFruitLeavesCull",
+                Arrays.asList("BlockFruitLeaves", "shouldSideBeRendered"));
+        REQUIRED.put("performance.client.MixinBlockCustomLeavesColor",
+                Arrays.asList("BlockCustomLeaves", "colorMultiplier", "fancyGraphics", "FancyLeafJitter"));
+        REQUIRED.put("performance.client.MixinRenderBlocksWithRotationFaces",
+                Arrays.asList("renderFaceYNeg", "renderFaceYPos", "tfcpfix$faces$setSkipFaces",
+                        "FaceSkipControl"));
+        REQUIRED.put("performance.client.MixinRenderBranchFaces",
+                Arrays.asList("RenderBranch", "renderWorldBlock", "staticTopBottom",
+                        "sourceCoversEnd", "setOverrideBlockTexture",
+                        "clearOverrideBlockTexture", "@Local", "handled", "branch", "meta"));
+        REQUIRED.put("performance.client.MixinBlockBranchCull",
+                Arrays.asList("BlockBranch", "shouldSideBeRendered", "isOpaqueCube"));
+        REQUIRED.put("performance.client.MixinRenderBranchMoss",
+                Arrays.asList("RenderBranch", "renderWorldBlock", "createVectorHelper",
+                        "rotateAroundX", "rotateAroundY", "MossDirections", "RotationState",
+                        "RotationState.getRotation", "RotationState.getYRotation",
+                        "@Local", "@Slice", "RenderBlocksWithRotation"));
+        REQUIRED.put("performance.client.MixinRenderBranchBake",
+                Arrays.asList("RenderBranch", "renderWorldBlock", "getDistanceToTrunk",
+                        "PrintStream", "println", "not handled", "BranchDistance"));
+        REQUIRED.put("performance.client.MixinClientProxyDetailedRenderers",
+                Arrays.asList("ClientProxy", "registerRenderInformation", "DetailedRenderHandler",
+                        "TFCBlocks.detailedRenderId", "TFCBlocks.stairRenderId",
+                        "registerBlockHandler(TFCBlocks.detailedRenderId"));
+        REQUIRED.put("performance.MixinCollisionRayTraceDetailed",
+                Arrays.asList("CollisionRayTraceDetailed", "rayTraceSubBlocks", "VoxelRay"));
+        REQUIRED.put("performance.MixinBlockDetailedCollision",
+                Arrays.asList("BlockDetailed", "addCollisionBoxesToList", "VoxelRuns",
+                        "setBlockBoundsBasedOnSelection", "voxelOf"));
+        REQUIRED.put("performance.MixinTEWoodConstruct",
+                Arrays.asList("TEWoodConstruct", "PlankBoxes", "plankBoxesCache",
+                        "plankBoxesData", "tfcpfix$planks$plankBoxes", "WoodConstructBoxes"));
+        REQUIRED.put("performance.MixinBlockWoodConstructCollision",
+                Arrays.asList("BlockWoodConstruct", "addCollisionBoxesToList", "PlankBoxes",
+                        "intersectsWith"));
+        REQUIRED.put("performance.client.MixinBlockWoodConstructRendering",
+                Arrays.asList("BlockWoodConstruct", "shouldSideBeRendered", "WoodConstructFaces"));
+        REQUIRED.put("performance.client.MixinClientProxyWoodConstruct",
+                Arrays.asList("ClientProxy", "registerRenderInformation", "WoodConstructRenderer",
+                        "TFCBlocks.woodConstructRenderId", "registerBlockHandler"));
+        REQUIRED.put("performance.client.MixinBlockStackedLogHoriz",
+                Arrays.asList("BlockStackedLogHoriz", "extends BlockLogHoriz", "@Override",
+                        "shouldSideBeRendered", "LogPileFaces.faceMask",
+                        "super.shouldSideBeRendered"));
+        REQUIRED.put("performance.client.MixinClientProxyLogPile",
+                Arrays.asList("ClientProxy", "registerRenderInformation",
+                        "RotationState.isAvailable()", "ThreadSafeLogPileRenderer",
+                        "LogPileRenderer", "TFCBlocks.logPileRenderId",
+                        "registerBlockHandler(TFCBlocks.logPileRenderId"));
+        REQUIRED.put("performance.client.MixinTESRQuern",
+                Arrays.asList("TESRQuern", "renderTileEntityAt", "TesrShade", "TesrLighting",
+                        "beginFace", "beginHandleFace", "getLightBrightnessForSkyBlocks", "getWorldObj",
+                        "glPushAttrib", "glPopAttrib",
+                        "BASE_TEXTURE", "TOP1_TEXTURE", "TOP2_TEXTURE", "WOOD_TEXTURE"));
+        REQUIRED.put("performance.client.MixinTESRBellows",
+                Arrays.asList("TESRBellows", "renderTileEntityAt", "TesrShade", "TesrLighting",
+                        "beginFace", "getLightBrightnessForSkyBlocks", "getWorldObj",
+                        "glPushAttrib", "glPopAttrib", "FRONT_TEXTURE", "BACK_TEXTURE",
+                        "SIDE1_TEXTURE", "SIDE2_TEXTURE", "SIDE3_TEXTURE", "SIDE4_TEXTURE"));
+        REQUIRED.put("performance.client.MixinCompositeBowItemRenderer",
+                Arrays.asList("CompositeBowItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinKnifeItemRenderer",
+                Arrays.asList("KnifeItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinPaddleItemRenderer",
+                Arrays.asList("PaddleItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinPoleItemRenderer",
+                Arrays.asList("PoleItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinSextantItemRenderer",
+                Arrays.asList("SextantItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinSlingItemRenderer",
+                Arrays.asList("SlingItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinPlankHighlightCull",
+                Arrays.asList("PlankHighlightHandler", "drawBlockHighlightEvent",
+                        "GL_CULL_FACE", "RenderThreads"));
+        REQUIRED.put("performance.client.MixinRenderRoofCull",
+                Arrays.asList("RenderRoof", "renderWorldBlockWithRotation",
+                        "GL_CULL_FACE", "RenderThreads"));
+        REQUIRED.put("performance.client.MixinRenderClothingRescale",
+                Arrays.asList("RenderClothing", "switchRender", "GL_RESCALE_NORMAL",
+                        "RenderThreads"));
+        REQUIRED.put("performance.client.MixinTESRCoracleLighting",
+                Arrays.asList("TESRCoracle", "renderAt", "GL_LIGHTING", "RenderThreads"));
     }
+
+    /** Handler subclasses are not Mixins, so they are pinned separately. */
+    private static final List<String> THREAD_SAFE_HANDLERS = Arrays.asList(
+            "ThreadSafeBlockRenderHandler", "ThreadSafeRenderBranch",
+            "ThreadSafeRenderLeafLitter", "ThreadSafeRenderUndergrowth",
+            "ThreadSafeLogPileRenderer");
 
     @Test
     public void declaredMixinsExistAndMentionTheirTargets() throws Exception {
@@ -70,5 +199,344 @@ public class MixinWiringTest {
                 Assert.assertTrue(source + " does not mention " + needle, text.contains(needle));
             }
         }
+    }
+
+    @Test
+    public void threadSafeFoliageHandlersAreAnnotatedAndStateless() throws Exception {
+        for (String name : THREAD_SAFE_HANDLERS) {
+            Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/client/" + name + ".java");
+            Assert.assertTrue(source + " is missing", Files.exists(source));
+            String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+            Assert.assertTrue(name + " is not annotated thread-safe",
+                    text.contains("@ThreadSafeISBRH(perThread = false)"));
+            int classIndex = text.indexOf("class " + name);
+            Assert.assertTrue(name + " has no class declaration", classIndex >= 0);
+            int open = text.indexOf('{', classIndex);
+            int close = text.lastIndexOf('}');
+            Assert.assertTrue(name + " has no class body", open >= 0 && close > open);
+            Assert.assertEquals(name + " must not declare instance state",
+                    "", text.substring(open + 1, close).trim());
+        }
+    }
+
+    @Test
+    public void foliageInstallReplacesRenderIdsAndGatesRotatedTypes() throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/client/FoliageRenderers.java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+        for (String id : Arrays.asList(
+                "clayGrassRenderId", "peatGrassRenderId", "grassRenderId",
+                "leavesFruitRenderId", "leavesNewFruitRenderId", "leavesRenderId",
+                "branchRenderId", "leafLitterRenderId", "undergrowthRenderId")) {
+            Assert.assertTrue(id + " is not replaced", text.contains("TFCBlocks." + id));
+        }
+        Assert.assertTrue("rotated renderers are not gated by the rotation state feature",
+                text.contains("RotationState.isAvailable()"));
+        Assert.assertTrue("registration must pass the render id explicitly",
+                text.contains("RenderingRegistry.registerBlockHandler(TFCBlocks."));
+        Assert.assertFalse("one-argument registerBlockHandler would use ID 0",
+                text.contains("registerBlockHandler(foliage)"));
+    }
+
+    @Test
+    public void clientMemoInstallsTheLiveFoliageColorSource() throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/climate/ClimateMemo.java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+        Assert.assertTrue("ClimateMemo does not install the live foliage source",
+                text.contains("ClimateMath.setFoliageColorSource"));
+        Assert.assertTrue("ClimateMemo does not use the live foliage table",
+                text.contains("ColorizerFoliageTFC.getFoliageColor"));
+    }
+
+    @Test
+    public void detailedReplacementUsesPerThreadCachesAndGuardedTileEntities() throws Exception {
+        String cache = readClient("DetailedLightCache");
+        Assert.assertTrue("the light cache is not held per thread",
+                cache.contains("ThreadLocal<DetailedLightCache>"));
+        Assert.assertTrue("forThread does not bind the current renderer",
+                cache.contains("renderer.update(renderblocks)"));
+        Assert.assertFalse("the light cache must not be shared statically",
+                cache.contains("private static DetailedLightCache"));
+        Assert.assertTrue("the light cache does not use the unlit-face fallback",
+                cache.contains("FaceLightFallback.colour"));
+
+        String detailed = readClient("DetailedRenderer");
+        Assert.assertTrue("detailed blocks do not guard the tile entity",
+                detailed.contains("instanceof TEDetailed"));
+        Assert.assertTrue("detailed blocks do not use the shader fallback",
+                detailed.contains("ShadersCompat.isShadersEnabled()")
+                        && detailed.contains("DetailedShadersFallback.render"));
+        Assert.assertTrue("detailed blocks do not cull opaque faces",
+                detailed.contains("isOpaqueCube()")
+                        && detailed.contains("OpaqueNeighbours.opaqueNeighbours")
+                        && detailed.contains("SubBlockFaces.octantFaces")
+                        && detailed.contains("SubBlockFaces.voxelFaces"));
+
+        String stairs = readClient("StairRenderer");
+        Assert.assertTrue("stairs do not guard the tile entity",
+                stairs.contains("instanceof TEPartial"));
+        Assert.assertTrue("stairs do not use the shader fallback",
+                stairs.contains("ShadersCompat.isShadersEnabled()")
+                        && stairs.contains("StairShadersFallback.render"));
+        Assert.assertTrue("stairs do not cull opaque faces",
+                stairs.contains("isOpaqueCube()")
+                        && stairs.contains("SubBlockFaces.stairOctantFaces")
+                        && stairs.contains("SubBlockFaces.STAIR_BOUNDS"));
+        Assert.assertTrue("stairs no longer prime with all faces",
+                stairs.contains("setRenderAllFaces(true)"));
+
+        String slab = readClient("SlabRenderer");
+        Assert.assertTrue("slabs do not guard the tile entity",
+                slab.contains("instanceof TEPartial"));
+        Assert.assertTrue("the slab rock texture does not come from the renderer's world",
+                slab.contains("TFC_CoreRender.getRockTexture")
+                        && slab.contains("blockAccess instanceof World"));
+        Assert.assertFalse("the slab renderer reads the client world singleton",
+                slab.contains("Minecraft.getMinecraft().theWorld"));
+
+        String handler = readClient("DetailedRenderHandler");
+        Assert.assertTrue("the handler is not annotated thread-safe",
+                handler.contains("@ThreadSafeISBRH(perThread = false)"));
+        for (String id : Arrays.asList("detailedRenderId", "stairRenderId")) {
+            Assert.assertTrue("the handler does not dispatch " + id,
+                    handler.contains("TFCBlocks." + id));
+        }
+        Assert.assertTrue("the handler does not fall back to its parent",
+                handler.contains("super.renderWorldBlock"));
+
+        Path registration = Paths.get("src/main/java/com/eternal130/tfcpfix/mixin/performance/client/"
+                + "MixinClientProxyDetailedRenderers.java");
+        String mixin = new String(Files.readAllBytes(registration), StandardCharsets.UTF_8);
+        Assert.assertFalse("slabs must stay on the original handler while block access is not a World",
+                mixin.contains("TFCBlocks.slabRenderId"));
+    }
+
+    @Test
+    public void logPileHelpersAndRendererKeepThePinnedBehavior() throws Exception {
+        String faces = readCore("LogPileFaces");
+        Assert.assertFalse("LogPileFaces must not depend on Minecraft",
+                faces.contains("import net.minecraft"));
+        Assert.assertTrue("the face mask is not per thread",
+                faces.contains("ThreadLocal<int[]>"));
+        Assert.assertTrue("the quarter voxel bit is not x + 4z + 16y",
+                faces.contains("x + 4 * z + 16 * y"));
+        for (String name : Arrays.asList("THICK_LOG", "THICK_ROW_LOG", "ROW_LOG",
+                "public static int[] box(", "public static long fill(",
+                "public static int faceMask(", "setFaceMask(", "clearFaceMask(")) {
+            Assert.assertTrue("LogPileFaces does not declare " + name, faces.contains(name));
+        }
+
+        String blocks = readClient("RenderBlocksLogPile");
+        Assert.assertTrue("the pile renderer does not extend the rotated renderer",
+                blocks.contains("extends RenderBlocksWithRotation"));
+        Assert.assertTrue("the icon metadata is not held on the renderer instance",
+                blocks.contains("private int iconMeta"));
+        Assert.assertTrue("the icons do not come from the log's own metadata",
+                blocks.contains("block.getIcon(side, iconMeta)"));
+        Assert.assertTrue("the fallback icon lookup is not the inherited one",
+                blocks.contains("super.getBlockIcon(block, world, x, y, z, side)"));
+        Assert.assertFalse("the icon metadata must not be static",
+                blocks.contains(" static "));
+
+        String renderer = readClient("LogPileRenderer");
+        Assert.assertFalse("the renderer must not write block metadata",
+                renderer.contains("setBlockMetadataWithNotify"));
+        Assert.assertFalse("the renderer must not place blocks",
+                renderer.contains("setBlock("));
+        Assert.assertFalse("the renderer must not read the client world singleton",
+                renderer.contains("Minecraft.getMinecraft"));
+        Assert.assertFalse("the renderer must not hide a world reference",
+                renderer.contains("theWorld"));
+        Assert.assertFalse("the renderer must not force every face",
+                renderer.contains("renderAllFaces"));
+        Assert.assertTrue("the pile metadata must be read from the given world",
+                renderer.contains("int oldMeta = world.getBlockMetadata(x, y, z);"));
+        Assert.assertTrue("the opaque neighbours must come from the given world",
+                renderer.contains("world.getBlock(x + direction.offsetX"));
+        Assert.assertTrue("the tile entity storage must be read once",
+                renderer.contains("storage = ((TELogPile) te).storage"));
+        Assert.assertTrue("the boxes are not collected before drawing",
+                renderer.contains("draw(false, 0, null,"));
+        Assert.assertTrue("the draw pass does not use a fresh rotated renderer",
+                renderer.contains("draw(true, occupied, new RenderBlocksLogPile(renderer),"));
+        Assert.assertEquals("each log family must register its boxes once",
+                3, count(renderer, "occupied = LogPileFaces.fill(occupied, "));
+        Assert.assertEquals("the logs must be drawn in one place only",
+                1, count(renderer, "renderer.renderStandardBlock(block, x, y, z);"));
+        Assert.assertTrue("the draw does not set the face mask",
+                renderer.contains("LogPileFaces.setFaceMask(faces);"));
+        Assert.assertTrue("the draw does not clear the face mask",
+                renderer.contains("LogPileFaces.clearFaceMask();"));
+        Assert.assertTrue("the draw does not set the icon metadata per log",
+                renderer.contains("renderer.setIconMeta(iconMeta);"));
+        Assert.assertTrue("the draw does not clear the icon metadata",
+                renderer.contains("renderer.setIconMeta(-1);"));
+    }
+
+    @Test
+    public void logPileRegistrationGatesTheThreadSafeRendererWithoutARequirement() throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/mixin/performance/client/"
+                + "MixinClientProxyLogPile.java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+        Assert.assertTrue("the registration is not a client-proxy TAIL injection",
+                text.contains("@Mixin(value = ClientProxy.class, remap = false)")
+                        && text.contains("@Inject(method = \"registerRenderInformation")
+                        && text.contains("at = @At(\"TAIL\")"));
+        Assert.assertTrue("the thread-safe renderer is not gated by the rotation state",
+                text.contains("RotationState.isAvailable()"));
+        Assert.assertTrue("the thread-safe renderer is not registered when available",
+                text.contains("new ThreadSafeLogPileRenderer()"));
+        Assert.assertTrue("the base renderer is not registered otherwise",
+                text.contains("new LogPileRenderer()"));
+        Assert.assertTrue("the log-pile render id is not used",
+                text.contains("RenderingRegistry.registerBlockHandler(TFCBlocks.logPileRenderId,"));
+        Assert.assertFalse("the log-pile feature must not require another feature",
+                text.contains("requires"));
+    }
+
+    @Test
+    public void tesrLightingWritesTheLightMapBeforeTheFaceState() throws Exception {
+        String shade = readCore("TesrShade");
+        Assert.assertFalse("TesrShade must not depend on Minecraft",
+                shade.contains("import net.minecraft"));
+        Assert.assertTrue("TesrShade is missing the RenderBlocks shades",
+                shade.contains("SHADE_TOP = 1.0F")
+                        && shade.contains("SHADE_Z = 0.8F")
+                        && shade.contains("SHADE_X = 0.6F")
+                        && shade.contains("SHADE_BOTTOM = 0.5F"));
+
+        String lighting = readClient("TesrLighting");
+        int brightness = lighting.indexOf("setBrightness(brightness)");
+        int colour = lighting.indexOf("setColorOpaque_F(shade, shade, shade)");
+        int normal = lighting.indexOf("setNormal(normalX, normalY, normalZ)");
+        Assert.assertTrue("TesrLighting does not set the brightness", brightness >= 0);
+        Assert.assertTrue("TesrLighting sets brightness before colour", colour > brightness);
+        Assert.assertTrue("TesrLighting sets colour before the normal", normal > colour);
+        Assert.assertTrue("TesrLighting does not use the pure handle normal",
+                lighting.contains("TesrShade.handleNormal(")
+                        && lighting.contains("TesrShade.shadeForXZ("));
+
+        String quern = readMixin("performance/client/MixinTESRQuern");
+        String bellows = readMixin("performance/client/MixinTESRBellows");
+        for (String source : Arrays.asList(quern, bellows)) {
+            Assert.assertTrue("the TESR entry point is not overwritten with remapping",
+                    source.contains("@Overwrite(remap = true)"));
+            Assert.assertTrue("the copied renderer helpers are not unique",
+                    source.contains("@Unique"));
+            Assert.assertTrue("the TESR does not save the GL enable state",
+                    source.contains("GL11.glPushAttrib(GL11.GL_ENABLE_BIT)"));
+            Assert.assertTrue("the TESR does not restore the GL enable state",
+                    source.contains("GL11.glPopAttrib()"));
+        }
+        Assert.assertTrue("the quern input item is not drawn after the GL state is restored",
+                quern.indexOf("GL11.glPopAttrib()") < quern.indexOf("tfcpfix$renderItem("));
+    }
+
+    @Test
+    public void glStateFeaturesOwnOnlyTheirMixinsAndRestoreStateSafely() throws Exception {
+        assertFeatureMixins("performance.itemRendererMatrix",
+                "performance.client.MixinCompositeBowItemRenderer",
+                "performance.client.MixinKnifeItemRenderer",
+                "performance.client.MixinPaddleItemRenderer",
+                "performance.client.MixinPoleItemRenderer",
+                "performance.client.MixinSextantItemRenderer",
+                "performance.client.MixinSlingItemRenderer");
+        assertFeatureMixins("performance.renderStateCull",
+                "performance.client.MixinPlankHighlightCull",
+                "performance.client.MixinRenderRoofCull");
+        assertFeatureMixins("performance.clothingRescale",
+                "performance.client.MixinRenderClothingRescale");
+        assertFeatureMixins("performance.coracleLighting",
+                "performance.client.MixinTESRCoracleLighting");
+
+        for (String name : Arrays.asList("CompositeBow", "Knife", "Paddle", "Pole", "Sextant", "Sling")) {
+            String item = readMixin("performance/client/Mixin" + name + "ItemRenderer");
+            Assert.assertTrue(name + " is not a first-call matrix redirect",
+                    item.contains("target = \"Lorg/lwjgl/opengl/GL11;glPopMatrix()V\"")
+                            && item.contains("ordinal = 0")
+                            && item.contains("renderItem(Lnet/minecraftforge/client/IItemRenderer$ItemRenderType;"));
+            Assert.assertFalse(name + " must remove the pop without a client-thread guard",
+                    item.contains("RenderThreads"));
+        }
+
+        String plank = readMixin("performance/client/MixinPlankHighlightCull");
+        Assert.assertTrue("the plank restore is not a single RETURN injection",
+                plank.contains("at = @At(\"RETURN\")")
+                        && plank.contains("require = 1")
+                        && plank.contains("expect = 1"));
+        Assert.assertTrue("the plank restore does not guard the GL write",
+                plank.contains("RenderThreads.isClientThread()")
+                        && plank.contains("GL11.glEnable(GL11.GL_CULL_FACE)"));
+        Assert.assertFalse("the void plank target must use CallbackInfo",
+                plank.contains("CallbackInfoReturnable"));
+
+        String roof = readMixin("performance/client/MixinRenderRoofCull");
+        Assert.assertTrue("the roof restore does not use the boolean callback",
+                roof.contains("CallbackInfoReturnable<Boolean>")
+                        && roof.contains("renderWorldBlockWithRotation"));
+        Assert.assertTrue("the roof restore does not guard the GL write",
+                roof.contains("RenderThreads.isClientThread()")
+                        && roof.contains("GL11.glEnable(GL11.GL_CULL_FACE)"));
+
+        String clothing = readMixin("performance/client/MixinRenderClothingRescale");
+        Assert.assertTrue("the clothing restore is not placed after switchRender",
+                clothing.contains("target = \"Lcom/dunk/tfc/Render/RenderClothing;switchRender(")
+                        && clothing.contains("shift = At.Shift.AFTER"));
+        Assert.assertTrue("the clothing restore does not clear the GL12 normal rescale",
+                clothing.contains("GL11.glDisable(GL12.GL_RESCALE_NORMAL)"));
+        Assert.assertTrue("the clothing restore does not guard the GL write",
+                clothing.contains("RenderThreads.isClientThread()"));
+
+        String coracle = readMixin("performance/client/MixinTESRCoracleLighting");
+        Assert.assertTrue("the coracle restore is not before the first pop",
+                coracle.contains("target = \"Lorg/lwjgl/opengl/GL11;glPopMatrix()V\"")
+                        && coracle.contains("ordinal = 0")
+                        && coracle.contains("shift = At.Shift.BEFORE"));
+        Assert.assertTrue("the coracle restore does not re-enable lighting",
+                coracle.contains("GL11.glEnable(GL11.GL_LIGHTING)"));
+        Assert.assertTrue("the coracle restore does not guard the GL write",
+                coracle.contains("RenderThreads.isClientThread()"));
+    }
+
+    private static void assertFeatureMixins(String key, String... relativeNames) {
+        Feature feature = ToggleRegistry.byKey(key);
+        Assert.assertNotNull(key + " is not registered", feature);
+        Set<String> expected = new LinkedHashSet<String>();
+        for (String name : relativeNames) {
+            expected.add("com.eternal130.tfcpfix.mixin." + name);
+        }
+        Assert.assertEquals(key + " owns the wrong Mixins", expected,
+                new LinkedHashSet<String>(feature.mixins()));
+    }
+
+    private static String readCore(String name) throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/core/" + name + ".java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+    }
+
+    private static String readMixin(String relativeName) throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/mixin/"
+                + relativeName + ".java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+    }
+
+    private static int count(String text, String needle) {
+        int count = 0;
+        int index = text.indexOf(needle);
+        while (index >= 0) {
+            count++;
+            index = text.indexOf(needle, index + needle.length());
+        }
+        return count;
+    }
+
+    private static String readClient(String name) throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/client/" + name + ".java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
     }
 }

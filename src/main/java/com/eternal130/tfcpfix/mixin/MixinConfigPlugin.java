@@ -11,13 +11,11 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Applies the category switches before any mixin is transformed. The plugin
+ * Applies the category and feature switches before any mixin is transformed. The plugin
  * must stay free of Minecraft and TerraFirmaCraft+ references because Mixin
  * loads it very early in the launch sequence.
  */
 public class MixinConfigPlugin implements IMixinConfigPlugin {
-    private static final String[] CATEGORIES = { "crash", "performance", "gameplay", "assets" };
-
     private static final String BLOCK_STONE_MIXIN =
             "com.eternal130.tfcpfix.mixin.crash.MixinBlockStone";
 
@@ -37,12 +35,8 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        for (String category : CATEGORIES) {
-            if (mixinClassName.contains("mixin." + category + ".")) {
-                if (!FixConfig.isEnabled(category)) {
-                    return false;
-                }
-            }
+        if (!FixConfig.isMixinEnabled(mixinClassName)) {
+            return false;
         }
         if (BLOCK_STONE_MIXIN.equals(mixinClassName)) {
             if (isClientSide()) {

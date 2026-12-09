@@ -1,6 +1,6 @@
 # TFCP Fix
 
-Crash, stability and data-loss fixes for TerraFirmaCraft+ 0.89.1.
+Crash, stability, data-loss and performance fixes for TerraFirmaCraft+ 0.89.1.
 
 ## Requirements
 
@@ -26,37 +26,113 @@ TerraFirmaCraft+ is missing or disabled.
 
 ## Optional mods
 
-- **Angelica:** Optional. Shader packs through Angelica/Iris are detected, and
-  detailed blocks and stairs use a compatible render fallback.
+- **Angelica:** Optional. When installed, TFCP Fix can mesh the supported
+  render types on Angelica's chunk-builder worker threads: leaves and fruit
+  leaves, grass, branches, leaf litter, undergrowth, wood constructs, log piles,
+  detailed blocks and stairs. Disable the corresponding `performance.*` feature
+  to keep that render type on the client thread. The worker-thread paths for
+  branches, leaf litter, undergrowth and log piles also require
+  `performance.renderRotationState`.
 - **Railcraft:** Optional. When present, Railcraft hidden heat blocks are
   accepted by beehive kilns. Without Railcraft the check is skipped.
 
-OptiFine and ShadersMod are also detected on a best-effort basis for the
-detailed-block and stair fallback.
+Shader packs through Angelica/Iris, OptiFine and ShadersMod are detected on a
+best-effort basis for the detailed-block and stair fallback.
 
 ## Configuration
 
-Category switches live in `config/tfcpfix.properties`:
+The addon has two levels of switches in `config/tfcpfix.properties`:
+
+- **Category switches** (`crash`, `performance`, `gameplay`, `assets`) enable
+  or disable every fix in a category.
+- **Feature switches** (for example `crash.roofStone` and
+  `performance.climate`) enable or disable a single fix or optimization.
+
+All switches are enabled by default. The file is generated on the first start.
+It contains a comment for every feature with a description and the fully
+qualified Mixin classes it controls:
 
 ```properties
+# Category master switches. false disables every feature in the category.
 crash=true
 performance=true
 gameplay=true
 assets=true
+
+# Feature switches. false skips the feature's mixins before transformation.
+# crash.roofStone: Stone under a roof no longer crashes the renderer and shows the correct icon.
+# Mixins: com.eternal130.tfcpfix.mixin.crash.MixinBlockStone, com.eternal130.tfcpfix.mixin.crash.client.MixinRenderRoof, ...
+crash.roofStone=true
+# performance.climate: Column-cached grass and leaf colours with thread-safe climate caches.
+# Mixins: ...
+performance.climate=true
 ```
 
-Every category is enabled by default. Set a category to `false` before starting
-the game to skip its mixins. In this version all included mixins belong to the
-`crash` category; the other categories are reserved for later batches.
+The generated file lists every supported feature. The performance keys in this
+version are:
+
+```text
+performance.climate
+performance.renderRotationState
+performance.threadSafeFoliage        (requires performance.climate)
+performance.leafFaceCullingFast
+performance.leafColorJitter
+performance.branchFaceCulling
+performance.mossDirections
+performance.branchBakeAllocations
+performance.detailedRayTrace
+performance.detailedCollision
+performance.detailedRendering        (detailed blocks and stairs; slabs stay original)
+performance.woodConstruct
+performance.logPile
+performance.tesrLighting
+performance.itemRendererMatrix
+performance.renderStateCull
+performance.clothingRescale
+performance.coracleLighting
+```
+
+Set a category to `false` to skip every feature in it. Set a feature to
+`false` to skip only that feature's Mixins:
+
+```properties
+crash.roofStone=false
+performance.climate=false
+```
+
+Missing or invalid values stay enabled: only a value equal to `false`
+(ignoring case and surrounding spaces) disables a switch. Deleting a line, or
+writing `no`, `0`, or a typo, keeps the fix enabled. Existing keys and comments
+are never overwritten; when an update adds switches, their keys and comments
+are appended to the existing file. Changes take effect after a restart.
 
 For a one-off override, pass a comma-separated disable list as a JVM flag:
 
 ```sh
--Dtfcpfix.disable=crash,performance
+-Dtfcpfix.disable=crash.roofStone,performance.climate
 ```
 
-The flag is applied after the file, so it also disables a category that the
-file sets to `true`. Unknown category names are ignored.
+The flag is applied after the file, so it disables the named feature or
+category even when the file sets it to `true`. Unknown and empty names are
+ignored.
+
+### Troubleshooting a conflict
+
+If a crash or another mod points at a TFCP Fix Mixin:
+
+1. Find the fully qualified Mixin class in the crash log, for example
+   `com.eternal130.tfcpfix.mixin.crash.MixinBlockStone`.
+2. Search `config/tfcpfix.properties` for that class in the generated
+   `# Mixins:` comments.
+3. Set the feature's `key=true` line, directly below that comment block, to
+   `false`.
+4. Restart the game or server.
+5. Report the conflict with the crash log and the feature key you disabled.
+
+**Warning:** the `crash` features fix crashes and related broken behaviour in
+TerraFirmaCraft+ 0.89.1. Disabling a crash fix restores the original 0.89.1
+behaviour, including the original crash. Performance features are safe to
+disable and fall back to the original TFC+ rendering path.
 
 ## License
 
@@ -67,4 +143,5 @@ TerraFirmaCraft+ itself is not bundled; it is a required dependency.
 
 ## Notes
 
-See [fix.md](fix.md) for the list of fixes and the save notes.
+See [fix.md](fix.md) for the list of fixes, performance features and save
+notes.
