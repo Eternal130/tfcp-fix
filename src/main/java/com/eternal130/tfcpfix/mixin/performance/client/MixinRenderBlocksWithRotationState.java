@@ -139,15 +139,6 @@ public class MixinRenderBlocksWithRotationState {
         tfcpfix$writeRotation(value);
     }
 
-    @Redirect(method = {
-            "renderStandardBlockWithAmbientOcclusion", "renderFaceYNeg", "renderFaceYPos", "renderFaceZNeg",
-            "renderFaceZPos", "renderFaceXNeg", "renderFaceXPos" },
-            at = @At(value = "FIELD", target = "Lcom/dunk/tfc/Render/RenderBlocksWithRotation;rotation:F",
-                    opcode = Opcodes.PUTSTATIC, remap = false), remap = true)
-    private static void tfcpfix$setRotationVanilla(float value) {
-        tfcpfix$writeRotation(value);
-    }
-
     private static float tfcpfix$readYRotation() {
         return RotationState.getYRotation(RenderThreads.isClientThread(), yRotation);
     }
@@ -184,15 +175,6 @@ public class MixinRenderBlocksWithRotationState {
             at = @At(value = "FIELD", target = "Lcom/dunk/tfc/Render/RenderBlocksWithRotation;yRotation:F",
                     opcode = Opcodes.PUTSTATIC, remap = false), remap = false)
     private static void tfcpfix$setYRotationTfc(float value) {
-        tfcpfix$writeYRotation(value);
-    }
-
-    @Redirect(method = {
-            "renderStandardBlockWithAmbientOcclusion", "renderFaceYNeg", "renderFaceYPos", "renderFaceZNeg",
-            "renderFaceZPos", "renderFaceXNeg", "renderFaceXPos" },
-            at = @At(value = "FIELD", target = "Lcom/dunk/tfc/Render/RenderBlocksWithRotation;yRotation:F",
-                    opcode = Opcodes.PUTSTATIC, remap = false), remap = true)
-    private static void tfcpfix$setYRotationVanilla(float value) {
         tfcpfix$writeYRotation(value);
     }
 
@@ -273,15 +255,6 @@ public class MixinRenderBlocksWithRotationState {
         tfcpfix$writeUnitX(value);
     }
 
-    @Redirect(method = {
-            "renderFaceYNeg", "renderFaceYPos", "renderFaceZNeg", "renderFaceZPos",
-            "renderFaceXNeg", "renderFaceXPos" },
-            at = @At(value = "FIELD", target = "Lcom/dunk/tfc/Render/RenderBlocksWithRotation;unitX:Lnet/minecraft/util/Vec3;",
-                    opcode = Opcodes.PUTSTATIC, remap = false), remap = true)
-    private static void tfcpfix$setUnitXVanilla(Vec3 value) {
-        tfcpfix$writeUnitX(value);
-    }
-
     private static Vec3 tfcpfix$readUnitY() {
         return RenderThreads.isClientThread() ? unitY : RotationState.getUnitY();
     }
@@ -319,15 +292,6 @@ public class MixinRenderBlocksWithRotationState {
         tfcpfix$writeUnitY(value);
     }
 
-    @Redirect(method = {
-            "renderFaceYNeg", "renderFaceYPos", "renderFaceZNeg", "renderFaceZPos",
-            "renderFaceXNeg", "renderFaceXPos" },
-            at = @At(value = "FIELD", target = "Lcom/dunk/tfc/Render/RenderBlocksWithRotation;unitY:Lnet/minecraft/util/Vec3;",
-                    opcode = Opcodes.PUTSTATIC, remap = false), remap = true)
-    private static void tfcpfix$setUnitYVanilla(Vec3 value) {
-        tfcpfix$writeUnitY(value);
-    }
-
     private static Vec3 tfcpfix$readUnitZ() {
         return RenderThreads.isClientThread() ? unitZ : RotationState.getUnitZ();
     }
@@ -362,15 +326,6 @@ public class MixinRenderBlocksWithRotationState {
             at = @At(value = "FIELD", target = "Lcom/dunk/tfc/Render/RenderBlocksWithRotation;unitZ:Lnet/minecraft/util/Vec3;",
                     opcode = Opcodes.PUTSTATIC, remap = false), remap = false)
     private static void tfcpfix$setUnitZTfc(Vec3 value) {
-        tfcpfix$writeUnitZ(value);
-    }
-
-    @Redirect(method = {
-            "renderFaceYNeg", "renderFaceYPos", "renderFaceZNeg", "renderFaceZPos",
-            "renderFaceXNeg", "renderFaceXPos" },
-            at = @At(value = "FIELD", target = "Lcom/dunk/tfc/Render/RenderBlocksWithRotation;unitZ:Lnet/minecraft/util/Vec3;",
-                    opcode = Opcodes.PUTSTATIC, remap = false), remap = true)
-    private static void tfcpfix$setUnitZVanilla(Vec3 value) {
         tfcpfix$writeUnitZ(value);
     }
 
