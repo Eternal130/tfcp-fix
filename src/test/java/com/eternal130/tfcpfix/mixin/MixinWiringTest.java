@@ -91,6 +91,8 @@ public class MixinWiringTest {
                         "FAST_HOLES", "Joshua"));
         REQUIRED.put("performance.client.MixinBlockFruitLeavesCull",
                 Arrays.asList("BlockFruitLeaves", "shouldSideBeRendered"));
+        REQUIRED.put("performance.client.MixinBlockCustomLeavesColor",
+                Arrays.asList("BlockCustomLeaves", "colorMultiplier", "fancyGraphics", "FancyLeafJitter"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */

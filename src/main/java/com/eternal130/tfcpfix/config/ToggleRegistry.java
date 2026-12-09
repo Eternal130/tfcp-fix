@@ -120,6 +120,9 @@ public final class ToggleRegistry {
                 "Fast graphics skips leaf faces that are hidden by the same opaque leaf block.",
                 mixin("performance.client.MixinBlockCustomLeavesCull"),
                 mixin("performance.client.MixinBlockFruitLeavesCull")));
+        features.add(Feature.of("performance.leafColorJitter", "performance",
+                "Fancy leaf colour variation uses a hash instead of allocating two Random objects per lookup.",
+                mixin("performance.client.MixinBlockCustomLeavesColor")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
