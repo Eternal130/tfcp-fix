@@ -128,6 +128,9 @@ public final class ToggleRegistry {
                 mixin("performance.client.MixinRenderBlocksWithRotationFaces"),
                 mixin("performance.client.MixinRenderBranchFaces"),
                 mixin("performance.client.MixinBlockBranchCull")));
+        features.add(Feature.of("performance.mossDirections", "performance",
+                "Moss direction vectors are cached per thread and rotation.",
+                mixin("performance.client.MixinRenderBranchMoss")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

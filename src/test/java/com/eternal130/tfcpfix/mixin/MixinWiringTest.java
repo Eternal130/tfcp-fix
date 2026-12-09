@@ -102,6 +102,11 @@ public class MixinWiringTest {
                         "clearOverrideBlockTexture", "@Local", "handled", "branch", "meta"));
         REQUIRED.put("performance.client.MixinBlockBranchCull",
                 Arrays.asList("BlockBranch", "shouldSideBeRendered", "isOpaqueCube"));
+        REQUIRED.put("performance.client.MixinRenderBranchMoss",
+                Arrays.asList("RenderBranch", "renderWorldBlock", "createVectorHelper",
+                        "rotateAroundX", "rotateAroundY", "MossDirections", "RotationState",
+                        "RotationState.getRotation", "RotationState.getYRotation",
+                        "@Local", "@Slice", "RenderBlocksWithRotation"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */

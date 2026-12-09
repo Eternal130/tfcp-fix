@@ -60,7 +60,8 @@
     "performance.client.MixinBlockCustomLeavesColor",
     "performance.client.MixinRenderBlocksWithRotationFaces",
     "performance.client.MixinRenderBranchFaces",
-    "performance.client.MixinBlockBranchCull"
+    "performance.client.MixinBlockBranchCull",
+    "performance.client.MixinRenderBranchMoss"
   ],
   "injectors": {
     "defaultRequire": 1,
