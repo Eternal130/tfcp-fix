@@ -29,7 +29,12 @@
     "crash.MixinTFC_Climate",
     "crash.MixinTFCChunkProviderGenerate",
     "crash.MixinTFC_Core",
-    "crash.MixinTELogPile"
+    "crash.MixinTELogPile",
+    "performance.MixinDataCache",
+    "performance.MixinTFC_ClimateAccess",
+    "performance.MixinTFC_ClimateMaps",
+    "performance.MixinTFC_CoreMaps",
+    "performance.MixinWeatherManager"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
@@ -38,7 +43,10 @@
     "crash.client.MixinRenderDetailedShaders",
     "crash.client.MixinRenderRoof",
     "crash.client.MixinTFC_CoreRender",
-    "crash.client.MixinTFC_CoreRenderShaders"
+    "crash.client.MixinTFC_CoreRenderShaders",
+    "performance.client.MixinClientProxyClimate",
+    "performance.client.MixinTFC_ClimateColors",
+    "performance.client.MixinTFC_ClimateForget"
   ],
   "injectors": {
     "defaultRequire": 1,

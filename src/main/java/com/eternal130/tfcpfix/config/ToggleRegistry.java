@@ -92,6 +92,16 @@ public final class ToggleRegistry {
         features.add(Feature.of("crash.grassFlip", "crash",
                 "Grass and dry grass no longer flip permanently under leaf litter or below freezing.",
                 mixin("crash.MixinBlockGrass")));
+        features.add(Feature.of("performance.climate", "performance",
+                "Column-cached grass and leaf colours with thread-safe climate caches.",
+                mixin("performance.MixinDataCache"),
+                mixin("performance.MixinTFC_ClimateAccess"),
+                mixin("performance.MixinTFC_ClimateMaps"),
+                mixin("performance.MixinTFC_CoreMaps"),
+                mixin("performance.MixinWeatherManager"),
+                mixin("performance.client.MixinClientProxyClimate"),
+                mixin("performance.client.MixinTFC_ClimateColors"),
+                mixin("performance.client.MixinTFC_ClimateForget")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

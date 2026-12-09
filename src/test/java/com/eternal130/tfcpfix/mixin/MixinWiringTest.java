@@ -54,6 +54,17 @@ public class MixinWiringTest {
         REQUIRED.put("crash.client.MixinTFC_CoreRenderShaders", Arrays.asList("TFC_CoreRender", "renderBlockStairs", "ShadersCompat"));
         REQUIRED.put("crash.client.MixinRenderDetailedShaders", Arrays.asList("RenderDetailed", "renderBlockDetailed", "ShadersCompat"));
         REQUIRED.put("crash.MixinBlockGrass", Arrays.asList("BlockGrass", "canGrassLive", "getHeightAdjustedTemp"));
+        REQUIRED.put("performance.MixinTFC_ClimateMaps", Arrays.asList("worldPair", "ConcurrentHashMap"));
+        REQUIRED.put("performance.MixinTFC_CoreMaps", Arrays.asList("cdmMap", "ConcurrentHashMap"));
+        REQUIRED.put("performance.MixinWeatherManager", Arrays.asList("getDailyTemp", "getWeeklyTemp"));
+        REQUIRED.put("performance.MixinDataCache", Arrays.asList("getDataCacheBlock", "cleanupCache"));
+        REQUIRED.put("performance.MixinTFC_ClimateAccess",
+                Arrays.asList("getTemp0", "getTemp", "PRECALC_GRASS_VARIATION"));
+        REQUIRED.put("performance.client.MixinTFC_ClimateForget", Arrays.asList("removeCacheManager", "ClimateMemo"));
+        REQUIRED.put("performance.client.MixinTFC_ClimateColors",
+                Arrays.asList("getGrassColor", "getFoliageColor", "ClimateColors"));
+        REQUIRED.put("performance.client.MixinClientProxyClimate",
+                Arrays.asList("grassColorMultiplier", "foliageColorMultiplier"));
     }
 
     @Test
@@ -70,5 +81,16 @@ public class MixinWiringTest {
                 Assert.assertTrue(source + " does not mention " + needle, text.contains(needle));
             }
         }
+    }
+
+    @Test
+    public void clientMemoInstallsTheLiveFoliageColorSource() throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/climate/ClimateMemo.java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+        Assert.assertTrue("ClimateMemo does not install the live foliage source",
+                text.contains("ClimateMath.setFoliageColorSource"));
+        Assert.assertTrue("ClimateMemo does not use the live foliage table",
+                text.contains("ColorizerFoliageTFC.getFoliageColor"));
     }
 }
