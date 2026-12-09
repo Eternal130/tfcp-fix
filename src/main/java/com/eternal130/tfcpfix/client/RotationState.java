@@ -37,8 +37,8 @@ public final class RotationState {
 
     /**
      * True only while the rotation-state feature is registered and enabled.
-     * Task 8 and Task 18 must not register a thread-safe renderer when this is
-     * false.
+     * The foliage and log-pile registrations must not install a thread-safe
+     * renderer when this is false.
      */
     public static boolean isAvailable() {
         return ToggleRegistry.byKey(FEATURE_KEY) != null

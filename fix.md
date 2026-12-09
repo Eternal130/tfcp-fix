@@ -23,9 +23,9 @@ Crash, stability, data-loss and performance fixes for TerraFirmaCraft+ 0.89.1.
 - Creative middle-click pick block now selects the correct hotbar slot, so the picked block can be placed immediately.
 - Detailed blocks and stairs render normally when a shader pack is active instead of appearing black.
 - Grass under leaf litter no longer flips between grass and dirt, and dry grass stays dry while the temperature is at or below freezing.
-- Log piles render every log with the correct wood type and no longer write block metadata while rendering.
-- Quern and bellows use the world lightmap and proper face shading instead of leaking GL state between renderers.
-- Plank and roof highlights, clothing and the coracle restore the GL state they change, and the item renderers no longer pop a matrix they never pushed when an icon is missing.
+- Log piles render every log with the correct wood type and no longer write block metadata while rendering. (`performance.logPile`)
+- Quern and bellows use the world lightmap and proper face shading instead of leaking GL state between renderers. (`performance.tesrLighting`)
+- Plank and roof highlights, clothing and the coracle restore the GL state they change, and the item renderers no longer pop a matrix they never pushed when an icon is missing. (`performance.itemRendererMatrix`, `performance.renderStateCull`, `performance.clothingRescale`, `performance.coracleLighting`)
 
 ## Performance
 
