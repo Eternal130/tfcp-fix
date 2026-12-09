@@ -65,6 +65,15 @@ public class MixinWiringTest {
                 Arrays.asList("getGrassColor", "getFoliageColor", "ClimateColors"));
         REQUIRED.put("performance.client.MixinClientProxyClimate",
                 Arrays.asList("grassColorMultiplier", "foliageColorMultiplier"));
+        REQUIRED.put("performance.client.MixinRenderBlocksWithRotationState",
+                Arrays.asList("RenderBlocksWithRotation", "rotation", "yRotation",
+                        "unitX", "neighborVectors", "xyz", "abZ", "RotationState"));
+        REQUIRED.put("performance.client.MixinRenderBranchRotation",
+                Arrays.asList("RenderBranch", "renderWorldBlock", "rotation", "yRotation", "RotationState"));
+        REQUIRED.put("performance.client.MixinRenderLeafLitterRotation",
+                Arrays.asList("RenderLeafLitter", "renderWorldBlock", "rotation", "yRotation", "RotationState"));
+        REQUIRED.put("performance.client.MixinRenderUndergrowthRotation",
+                Arrays.asList("RenderUndergrowth", "renderInventoryBlock", "rotation", "yRotation", "RotationState"));
     }
 
     @Test

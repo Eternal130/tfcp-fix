@@ -102,6 +102,12 @@ public final class ToggleRegistry {
                 mixin("performance.client.MixinClientProxyClimate"),
                 mixin("performance.client.MixinTFC_ClimateColors"),
                 mixin("performance.client.MixinTFC_ClimateForget")));
+        features.add(Feature.of("performance.renderRotationState", "performance",
+                "Keeps the rotated-renderer state independent per render thread.",
+                mixin("performance.client.MixinRenderBlocksWithRotationState"),
+                mixin("performance.client.MixinRenderBranchRotation"),
+                mixin("performance.client.MixinRenderLeafLitterRotation"),
+                mixin("performance.client.MixinRenderUndergrowthRotation")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

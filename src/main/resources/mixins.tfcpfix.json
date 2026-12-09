@@ -46,7 +46,11 @@
     "crash.client.MixinTFC_CoreRenderShaders",
     "performance.client.MixinClientProxyClimate",
     "performance.client.MixinTFC_ClimateColors",
-    "performance.client.MixinTFC_ClimateForget"
+    "performance.client.MixinTFC_ClimateForget",
+    "performance.client.MixinRenderBlocksWithRotationState",
+    "performance.client.MixinRenderBranchRotation",
+    "performance.client.MixinRenderLeafLitterRotation",
+    "performance.client.MixinRenderUndergrowthRotation"
   ],
   "injectors": {
     "defaultRequire": 1,
