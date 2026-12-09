@@ -1,6 +1,6 @@
 # TFCP Fix
 
-Crash, stability and data-loss fixes for TerraFirmaCraft+ 0.89.1.
+Crash, stability, data-loss and performance fixes for TerraFirmaCraft+ 0.89.1.
 
 ## Fixes
 
@@ -23,10 +23,34 @@ Crash, stability and data-loss fixes for TerraFirmaCraft+ 0.89.1.
 - Creative middle-click pick block now selects the correct hotbar slot, so the picked block can be placed immediately.
 - Detailed blocks and stairs render normally when a shader pack is active instead of appearing black.
 - Grass under leaf litter no longer flips between grass and dirt, and dry grass stays dry while the temperature is at or below freezing.
+- Log piles render every log with the correct wood type and no longer write block metadata while rendering.
+- Quern and bellows use the world lightmap and proper face shading instead of leaking GL state between renderers.
+- Plank and roof highlights, clothing and the coracle restore the GL state they change, and the item renderers no longer pop a matrix they never pushed when an icon is missing.
 
 ## Performance
 
-Later batches add the rendering optimizations. None are included in this version.
+All optimizations are enabled by default and can be switched off individually in `config/tfcpfix.properties`. The feature key is shown in parentheses after each item.
+
+- (`performance.climate`) Grass and leaf colours are cached per column, and the climate caches are safe to read from rendering and map threads.
+- (`performance.renderRotationState`) The rotated block renderer keeps its scratch state per render thread, so several chunks can be meshed at once without overwriting each other.
+- (`performance.threadSafeFoliage`) Leaf, fruit-leaf, grass, branch, leaf-litter and undergrowth renderers can run on Angelica worker threads. This feature requires `performance.climate`.
+- (`performance.leafFaceCullingFast`) Fast graphics skips leaf faces that are hidden by the same opaque leaf block.
+- (`performance.leafColorJitter`) Fancy leaf colour variation uses a hash instead of allocating two random generators per lookup.
+- (`performance.branchFaceCulling`) Branch ends covered by their source block or by a matching thicker branch no longer draw.
+- (`performance.mossDirections`) Moss direction vectors are cached per thread and rotation.
+- (`performance.branchBakeAllocations`) Branch baking computes the trunk distance once and stops printing the unhandled-direction message.
+- (`performance.detailedRayTrace`) Detailed-block ray traces skip voxels the line cannot touch.
+- (`performance.detailedCollision`) Detailed-block collision merges solid voxels into larger boxes.
+- (`performance.detailedRendering`) Detailed blocks and stairs use per-thread light caches and hidden-face culling. Slabs deliberately stay on the original TFC+ renderer: Angelica's worker-thread block view cannot resolve the rock texture behind an ore slab safely.
+- (`performance.woodConstruct`) Wood constructs render only visible plank faces and cache their collision boxes.
+- (`performance.logPile`) Log piles show the correct wood type, cull hidden faces and do not write block metadata while rendering.
+- (`performance.tesrLighting`) Quern and bellows TESRs use the world lightmap and proper face shading instead of leaked GL state.
+- (`performance.itemRendererMatrix`) Item renderers no longer pop a matrix they never pushed when the icon is missing.
+- (`performance.renderStateCull`) Plank and roof highlights restore face culling after drawing.
+- (`performance.clothingRescale`) Clothing rendering restores normal rescaling after drawing.
+- (`performance.coracleLighting`) The coracle TESR restores lighting after drawing.
+
+When a feature is disabled, the original 0.89.1 rendering path is used. With Angelica installed, the supported render types can run on worker threads; without the relevant feature they stay on the client thread.
 
 ## Requirements
 
@@ -45,4 +69,6 @@ Old saves are not migrated. Batch 1 changes saved data only in these cases:
 - **Grass and dry grass:** The updated growth and freeze rules can convert grass or dry grass in old saves on the first random tick or neighbor update. No blocks or items are deleted.
 - **Detailed-block selection:** The selected voxel is runtime state stored on the tile entity and is not written to saves. It resets when the world is re-entered, so there is no save impact.
 
-No other Batch 1 fix changes saved data. Later batches will add their own save notes.
+Batch 2 adds no NBT tags, packets, blocks, items or world-format changes. Its renderers, light caches, climate caches and collision caches are runtime-only. Log-pile rendering no longer writes block metadata, but that changes only render-time behaviour, not saved data. Old saves load without migration, and no blocks or items are deleted.
+
+No other fix changes saved data.
