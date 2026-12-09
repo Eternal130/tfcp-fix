@@ -139,6 +139,14 @@ public class MixinWiringTest {
                         "RotationState.isAvailable()", "ThreadSafeLogPileRenderer",
                         "LogPileRenderer", "TFCBlocks.logPileRenderId",
                         "registerBlockHandler(TFCBlocks.logPileRenderId"));
+        REQUIRED.put("performance.client.MixinTESRQuern",
+                Arrays.asList("TESRQuern", "renderTileEntityAt", "TesrShade", "TesrLighting",
+                        "beginFace", "beginHandleFace", "glPushAttrib", "glPopAttrib",
+                        "BASE_TEXTURE", "TOP1_TEXTURE", "TOP2_TEXTURE", "WOOD_TEXTURE"));
+        REQUIRED.put("performance.client.MixinTESRBellows",
+                Arrays.asList("TESRBellows", "renderTileEntityAt", "TesrShade", "TesrLighting",
+                        "beginFace", "glPushAttrib", "glPopAttrib", "FRONT_TEXTURE", "BACK_TEXTURE",
+                        "SIDE1_TEXTURE", "SIDE2_TEXTURE", "SIDE3_TEXTURE", "SIDE4_TEXTURE"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -358,8 +366,53 @@ public class MixinWiringTest {
                 text.contains("requires"));
     }
 
+    @Test
+    public void tesrLightingWritesTheLightMapBeforeTheFaceState() throws Exception {
+        String shade = readCore("TesrShade");
+        Assert.assertFalse("TesrShade must not depend on Minecraft",
+                shade.contains("import net.minecraft"));
+        Assert.assertTrue("TesrShade is missing the RenderBlocks shades",
+                shade.contains("SHADE_TOP = 1.0F")
+                        && shade.contains("SHADE_Z = 0.8F")
+                        && shade.contains("SHADE_X = 0.6F")
+                        && shade.contains("SHADE_BOTTOM = 0.5F"));
+
+        String lighting = readClient("TesrLighting");
+        int brightness = lighting.indexOf("setBrightness(brightness)");
+        int colour = lighting.indexOf("setColorOpaque_F(shade, shade, shade)");
+        int normal = lighting.indexOf("setNormal(normalX, normalY, normalZ)");
+        Assert.assertTrue("TesrLighting does not set the brightness", brightness >= 0);
+        Assert.assertTrue("TesrLighting sets colour before brightness", colour > brightness);
+        Assert.assertTrue("TesrLighting sets the normal before colour", normal > colour);
+        Assert.assertTrue("TesrLighting does not use the pure handle normal",
+                lighting.contains("TesrShade.handleNormal(")
+                        && lighting.contains("TesrShade.shadeForXZ("));
+
+        String quern = readMixin("performance/client/MixinTESRQuern");
+        String bellows = readMixin("performance/client/MixinTESRBellows");
+        for (String source : Arrays.asList(quern, bellows)) {
+            Assert.assertTrue("the TESR entry point is not overwritten with remapping",
+                    source.contains("@Overwrite(remap = true)"));
+            Assert.assertTrue("the copied renderer helpers are not unique",
+                    source.contains("@Unique"));
+            Assert.assertTrue("the TESR does not save the GL enable state",
+                    source.contains("GL11.glPushAttrib(GL11.GL_ENABLE_BIT)"));
+            Assert.assertTrue("the TESR does not restore the GL enable state",
+                    source.contains("GL11.glPopAttrib()"));
+        }
+        Assert.assertTrue("the quern input item is not drawn after the GL state is restored",
+                quern.indexOf("GL11.glPopAttrib()") < quern.indexOf("tfcpfix$renderItem("));
+    }
+
     private static String readCore(String name) throws Exception {
         Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/core/" + name + ".java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+    }
+
+    private static String readMixin(String relativeName) throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/mixin/"
+                + relativeName + ".java");
         Assert.assertTrue(source + " is missing", Files.exists(source));
         return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
     }

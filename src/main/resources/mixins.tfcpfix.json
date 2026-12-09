@@ -71,7 +71,9 @@
     "performance.client.MixinBlockWoodConstructRendering",
     "performance.client.MixinClientProxyWoodConstruct",
     "performance.client.MixinBlockStackedLogHoriz",
-    "performance.client.MixinClientProxyLogPile"
+    "performance.client.MixinClientProxyLogPile",
+    "performance.client.MixinTESRQuern",
+    "performance.client.MixinTESRBellows"
   ],
   "injectors": {
     "defaultRequire": 1,

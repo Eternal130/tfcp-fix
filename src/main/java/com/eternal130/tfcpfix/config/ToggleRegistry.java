@@ -153,6 +153,10 @@ public final class ToggleRegistry {
                 "Log piles show the correct wood type, cull hidden faces and do not write block metadata while rendering.",
                 mixin("performance.client.MixinBlockStackedLogHoriz"),
                 mixin("performance.client.MixinClientProxyLogPile")));
+        features.add(Feature.of("performance.tesrLighting", "performance",
+                "Quern and bellows TESRs use the world lightmap and proper face shading instead of leaked GL state.",
+                mixin("performance.client.MixinTESRQuern"),
+                mixin("performance.client.MixinTESRBellows")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
