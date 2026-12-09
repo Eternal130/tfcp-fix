@@ -1,5 +1,8 @@
 package com.eternal130.tfcpfix.mixin;
 
+import com.eternal130.tfcpfix.config.Feature;
+import com.eternal130.tfcpfix.config.ToggleRegistry;
+
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -9,8 +12,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class MixinWiringTest {
     /** mixin config entry -> strings that must appear in the mixin source */
@@ -149,6 +154,29 @@ public class MixinWiringTest {
                         "beginFace", "getLightBrightnessForSkyBlocks", "getWorldObj",
                         "glPushAttrib", "glPopAttrib", "FRONT_TEXTURE", "BACK_TEXTURE",
                         "SIDE1_TEXTURE", "SIDE2_TEXTURE", "SIDE3_TEXTURE", "SIDE4_TEXTURE"));
+        REQUIRED.put("performance.client.MixinCompositeBowItemRenderer",
+                Arrays.asList("CompositeBowItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinKnifeItemRenderer",
+                Arrays.asList("KnifeItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinPaddleItemRenderer",
+                Arrays.asList("PaddleItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinPoleItemRenderer",
+                Arrays.asList("PoleItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinSextantItemRenderer",
+                Arrays.asList("SextantItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinSlingItemRenderer",
+                Arrays.asList("SlingItemRenderer", "renderItem", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinPlankHighlightCull",
+                Arrays.asList("PlankHighlightHandler", "drawBlockHighlightEvent",
+                        "GL_CULL_FACE", "RenderThreads"));
+        REQUIRED.put("performance.client.MixinRenderRoofCull",
+                Arrays.asList("RenderRoof", "renderWorldBlockWithRotation",
+                        "GL_CULL_FACE", "RenderThreads"));
+        REQUIRED.put("performance.client.MixinRenderClothingRescale",
+                Arrays.asList("RenderClothing", "switchRender", "GL_RESCALE_NORMAL",
+                        "RenderThreads"));
+        REQUIRED.put("performance.client.MixinTESRCoracleLighting",
+                Arrays.asList("TESRCoracle", "renderAt", "GL_LIGHTING", "RenderThreads"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -404,6 +432,83 @@ public class MixinWiringTest {
         }
         Assert.assertTrue("the quern input item is not drawn after the GL state is restored",
                 quern.indexOf("GL11.glPopAttrib()") < quern.indexOf("tfcpfix$renderItem("));
+    }
+
+    @Test
+    public void glStateFeaturesOwnOnlyTheirMixinsAndRestoreStateSafely() throws Exception {
+        assertFeatureMixins("performance.itemRendererMatrix",
+                "performance.client.MixinCompositeBowItemRenderer",
+                "performance.client.MixinKnifeItemRenderer",
+                "performance.client.MixinPaddleItemRenderer",
+                "performance.client.MixinPoleItemRenderer",
+                "performance.client.MixinSextantItemRenderer",
+                "performance.client.MixinSlingItemRenderer");
+        assertFeatureMixins("performance.renderStateCull",
+                "performance.client.MixinPlankHighlightCull",
+                "performance.client.MixinRenderRoofCull");
+        assertFeatureMixins("performance.clothingRescale",
+                "performance.client.MixinRenderClothingRescale");
+        assertFeatureMixins("performance.coracleLighting",
+                "performance.client.MixinTESRCoracleLighting");
+
+        for (String name : Arrays.asList("CompositeBow", "Knife", "Paddle", "Pole", "Sextant", "Sling")) {
+            String item = readMixin("performance/client/Mixin" + name + "ItemRenderer");
+            Assert.assertTrue(name + " is not a first-call matrix redirect",
+                    item.contains("target = \"Lorg/lwjgl/opengl/GL11;glPopMatrix()V\"")
+                            && item.contains("ordinal = 0")
+                            && item.contains("renderItem(Lnet/minecraftforge/client/IItemRenderer$ItemRenderType;"));
+            Assert.assertFalse(name + " must remove the pop without a client-thread guard",
+                    item.contains("RenderThreads"));
+        }
+
+        String plank = readMixin("performance/client/MixinPlankHighlightCull");
+        Assert.assertTrue("the plank restore is not a single RETURN injection",
+                plank.contains("at = @At(\"RETURN\")")
+                        && plank.contains("require = 1")
+                        && plank.contains("expect = 1"));
+        Assert.assertTrue("the plank restore does not guard the GL write",
+                plank.contains("RenderThreads.isClientThread()")
+                        && plank.contains("GL11.glEnable(GL11.GL_CULL_FACE)"));
+        Assert.assertFalse("the void plank target must use CallbackInfo",
+                plank.contains("CallbackInfoReturnable"));
+
+        String roof = readMixin("performance/client/MixinRenderRoofCull");
+        Assert.assertTrue("the roof restore does not use the boolean callback",
+                roof.contains("CallbackInfoReturnable<Boolean>")
+                        && roof.contains("renderWorldBlockWithRotation"));
+        Assert.assertTrue("the roof restore does not guard the GL write",
+                roof.contains("RenderThreads.isClientThread()")
+                        && roof.contains("GL11.glEnable(GL11.GL_CULL_FACE)"));
+
+        String clothing = readMixin("performance/client/MixinRenderClothingRescale");
+        Assert.assertTrue("the clothing restore is not placed after switchRender",
+                clothing.contains("target = \"Lcom/dunk/tfc/Render/RenderClothing;switchRender(")
+                        && clothing.contains("shift = At.Shift.AFTER"));
+        Assert.assertTrue("the clothing restore does not clear the GL12 normal rescale",
+                clothing.contains("GL11.glDisable(GL12.GL_RESCALE_NORMAL)"));
+        Assert.assertTrue("the clothing restore does not guard the GL write",
+                clothing.contains("RenderThreads.isClientThread()"));
+
+        String coracle = readMixin("performance/client/MixinTESRCoracleLighting");
+        Assert.assertTrue("the coracle restore is not before the first pop",
+                coracle.contains("target = \"Lorg/lwjgl/opengl/GL11;glPopMatrix()V\"")
+                        && coracle.contains("ordinal = 0")
+                        && coracle.contains("shift = At.Shift.BEFORE"));
+        Assert.assertTrue("the coracle restore does not re-enable lighting",
+                coracle.contains("GL11.glEnable(GL11.GL_LIGHTING)"));
+        Assert.assertTrue("the coracle restore does not guard the GL write",
+                coracle.contains("RenderThreads.isClientThread()"));
+    }
+
+    private static void assertFeatureMixins(String key, String... relativeNames) {
+        Feature feature = ToggleRegistry.byKey(key);
+        Assert.assertNotNull(key + " is not registered", feature);
+        Set<String> expected = new LinkedHashSet<String>();
+        for (String name : relativeNames) {
+            expected.add("com.eternal130.tfcpfix.mixin." + name);
+        }
+        Assert.assertEquals(key + " owns the wrong Mixins", expected,
+                new LinkedHashSet<String>(feature.mixins()));
     }
 
     private static String readCore(String name) throws Exception {

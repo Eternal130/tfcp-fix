@@ -73,7 +73,17 @@
     "performance.client.MixinBlockStackedLogHoriz",
     "performance.client.MixinClientProxyLogPile",
     "performance.client.MixinTESRQuern",
-    "performance.client.MixinTESRBellows"
+    "performance.client.MixinTESRBellows",
+    "performance.client.MixinCompositeBowItemRenderer",
+    "performance.client.MixinKnifeItemRenderer",
+    "performance.client.MixinPaddleItemRenderer",
+    "performance.client.MixinPoleItemRenderer",
+    "performance.client.MixinSextantItemRenderer",
+    "performance.client.MixinSlingItemRenderer",
+    "performance.client.MixinPlankHighlightCull",
+    "performance.client.MixinRenderRoofCull",
+    "performance.client.MixinRenderClothingRescale",
+    "performance.client.MixinTESRCoracleLighting"
   ],
   "injectors": {
     "defaultRequire": 1,

@@ -157,6 +157,24 @@ public final class ToggleRegistry {
                 "Quern and bellows TESRs use the world lightmap and proper face shading instead of leaked GL state.",
                 mixin("performance.client.MixinTESRQuern"),
                 mixin("performance.client.MixinTESRBellows")));
+        features.add(Feature.of("performance.itemRendererMatrix", "performance",
+                "Item renderers no longer pop a matrix they never pushed when the icon is missing.",
+                mixin("performance.client.MixinCompositeBowItemRenderer"),
+                mixin("performance.client.MixinKnifeItemRenderer"),
+                mixin("performance.client.MixinPaddleItemRenderer"),
+                mixin("performance.client.MixinPoleItemRenderer"),
+                mixin("performance.client.MixinSextantItemRenderer"),
+                mixin("performance.client.MixinSlingItemRenderer")));
+        features.add(Feature.of("performance.renderStateCull", "performance",
+                "Plank and roof highlights restore face culling after drawing.",
+                mixin("performance.client.MixinPlankHighlightCull"),
+                mixin("performance.client.MixinRenderRoofCull")));
+        features.add(Feature.of("performance.clothingRescale", "performance",
+                "Clothing rendering restores normal rescaling after drawing.",
+                mixin("performance.client.MixinRenderClothingRescale")));
+        features.add(Feature.of("performance.coracleLighting", "performance",
+                "The coracle TESR restores lighting after drawing.",
+                mixin("performance.client.MixinTESRCoracleLighting")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
