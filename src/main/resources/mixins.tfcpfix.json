@@ -36,7 +36,9 @@
     "performance.MixinTFC_CoreMaps",
     "performance.MixinWeatherManager",
     "performance.MixinCollisionRayTraceDetailed",
-    "performance.MixinBlockDetailedCollision"
+    "performance.MixinBlockDetailedCollision",
+    "performance.MixinTEWoodConstruct",
+    "performance.MixinBlockWoodConstructCollision"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
@@ -65,7 +67,9 @@
     "performance.client.MixinBlockBranchCull",
     "performance.client.MixinRenderBranchMoss",
     "performance.client.MixinRenderBranchBake",
-    "performance.client.MixinClientProxyDetailedRenderers"
+    "performance.client.MixinClientProxyDetailedRenderers",
+    "performance.client.MixinBlockWoodConstructRendering",
+    "performance.client.MixinClientProxyWoodConstruct"
   ],
   "injectors": {
     "defaultRequire": 1,

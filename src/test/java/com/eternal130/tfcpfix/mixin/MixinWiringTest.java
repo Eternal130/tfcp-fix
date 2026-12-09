@@ -119,6 +119,17 @@ public class MixinWiringTest {
         REQUIRED.put("performance.MixinBlockDetailedCollision",
                 Arrays.asList("BlockDetailed", "addCollisionBoxesToList", "VoxelRuns",
                         "setBlockBoundsBasedOnSelection", "voxelOf"));
+        REQUIRED.put("performance.MixinTEWoodConstruct",
+                Arrays.asList("TEWoodConstruct", "PlankBoxes", "plankBoxesCache",
+                        "plankBoxesData", "tfcpfix$planks$plankBoxes", "WoodConstructBoxes"));
+        REQUIRED.put("performance.MixinBlockWoodConstructCollision",
+                Arrays.asList("BlockWoodConstruct", "addCollisionBoxesToList", "PlankBoxes",
+                        "intersectsWith"));
+        REQUIRED.put("performance.client.MixinBlockWoodConstructRendering",
+                Arrays.asList("BlockWoodConstruct", "shouldSideBeRendered", "WoodConstructFaces"));
+        REQUIRED.put("performance.client.MixinClientProxyWoodConstruct",
+                Arrays.asList("ClientProxy", "registerRenderInformation", "WoodConstructRenderer",
+                        "TFCBlocks.woodConstructRenderId", "registerBlockHandler"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */

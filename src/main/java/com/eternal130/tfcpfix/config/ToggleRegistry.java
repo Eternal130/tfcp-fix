@@ -143,6 +143,12 @@ public final class ToggleRegistry {
         features.add(Feature.of("performance.detailedCollision", "performance",
                 "Detailed-block collision merges solid voxels into larger boxes.",
                 mixin("performance.MixinBlockDetailedCollision")));
+        features.add(Feature.of("performance.woodConstruct", "performance",
+                "Wood constructs render only visible plank faces and cache their collision boxes.",
+                mixin("performance.MixinTEWoodConstruct"),
+                mixin("performance.MixinBlockWoodConstructCollision"),
+                mixin("performance.client.MixinBlockWoodConstructRendering"),
+                mixin("performance.client.MixinClientProxyWoodConstruct")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
