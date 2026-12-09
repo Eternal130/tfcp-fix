@@ -107,6 +107,9 @@ public class MixinWiringTest {
                         "rotateAroundX", "rotateAroundY", "MossDirections", "RotationState",
                         "RotationState.getRotation", "RotationState.getYRotation",
                         "@Local", "@Slice", "RenderBlocksWithRotation"));
+        REQUIRED.put("performance.client.MixinRenderBranchBake",
+                Arrays.asList("RenderBranch", "renderWorldBlock", "getDistanceToTrunk",
+                        "PrintStream", "println", "not handled", "BranchDistance"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */

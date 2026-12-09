@@ -131,6 +131,9 @@ public final class ToggleRegistry {
         features.add(Feature.of("performance.mossDirections", "performance",
                 "Moss direction vectors are cached per thread and rotation.",
                 mixin("performance.client.MixinRenderBranchMoss")));
+        features.add(Feature.of("performance.branchBakeAllocations", "performance",
+                "Branch baking computes the trunk distance once and stops printing the unhandled-direction message.",
+                mixin("performance.client.MixinRenderBranchBake")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
