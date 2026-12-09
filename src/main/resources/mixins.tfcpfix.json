@@ -54,7 +54,9 @@
     "performance.client.MixinClientProxyFoliageRenderers",
     "performance.client.MixinRenderBranchGL",
     "performance.client.MixinRenderUndergrowthGL",
-    "performance.client.MixinRenderBlocksWithRotationGL"
+    "performance.client.MixinRenderBlocksWithRotationGL",
+    "performance.client.MixinBlockCustomLeavesCull",
+    "performance.client.MixinBlockFruitLeavesCull"
   ],
   "injectors": {
     "defaultRequire": 1,

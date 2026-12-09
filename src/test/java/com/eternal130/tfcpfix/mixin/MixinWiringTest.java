@@ -86,6 +86,11 @@ public class MixinWiringTest {
                         "func_147768_a", "func_147806_b", "func_147761_c",
                         "func_147734_d", "func_147798_e", "func_147764_f",
                         "glIsEnabled", "glDisable", "glEnable"));
+        REQUIRED.put("performance.client.MixinBlockCustomLeavesCull",
+                Arrays.asList("BlockCustomLeaves", "shouldSideBeRendered", "woodNames",
+                        "FAST_HOLES", "Joshua"));
+        REQUIRED.put("performance.client.MixinBlockFruitLeavesCull",
+                Arrays.asList("BlockFruitLeaves", "shouldSideBeRendered"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */

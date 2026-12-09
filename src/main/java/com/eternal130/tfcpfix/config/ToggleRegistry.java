@@ -116,6 +116,10 @@ public final class ToggleRegistry {
                         mixin("performance.client.MixinRenderBranchGL"),
                         mixin("performance.client.MixinRenderUndergrowthGL"),
                         mixin("performance.client.MixinRenderBlocksWithRotationGL")}));
+        features.add(Feature.of("performance.leafFaceCullingFast", "performance",
+                "Fast graphics skips leaf faces that are hidden by the same opaque leaf block.",
+                mixin("performance.client.MixinBlockCustomLeavesCull"),
+                mixin("performance.client.MixinBlockFruitLeavesCull")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
