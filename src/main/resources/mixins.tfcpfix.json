@@ -64,7 +64,8 @@
     "performance.client.MixinRenderBranchFaces",
     "performance.client.MixinBlockBranchCull",
     "performance.client.MixinRenderBranchMoss",
-    "performance.client.MixinRenderBranchBake"
+    "performance.client.MixinRenderBranchBake",
+    "performance.client.MixinClientProxyDetailedRenderers"
   ],
   "injectors": {
     "defaultRequire": 1,

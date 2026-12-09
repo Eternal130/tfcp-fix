@@ -110,6 +110,10 @@ public class MixinWiringTest {
         REQUIRED.put("performance.client.MixinRenderBranchBake",
                 Arrays.asList("RenderBranch", "renderWorldBlock", "getDistanceToTrunk",
                         "PrintStream", "println", "not handled", "BranchDistance"));
+        REQUIRED.put("performance.client.MixinClientProxyDetailedRenderers",
+                Arrays.asList("ClientProxy", "registerRenderInformation", "DetailedRenderHandler",
+                        "TFCBlocks.detailedRenderId", "TFCBlocks.stairRenderId",
+                        "registerBlockHandler(TFCBlocks.detailedRenderId"));
         REQUIRED.put("performance.MixinCollisionRayTraceDetailed",
                 Arrays.asList("CollisionRayTraceDetailed", "rayTraceSubBlocks", "VoxelRay"));
         REQUIRED.put("performance.MixinBlockDetailedCollision",
@@ -184,5 +188,74 @@ public class MixinWiringTest {
                 text.contains("ClimateMath.setFoliageColorSource"));
         Assert.assertTrue("ClimateMemo does not use the live foliage table",
                 text.contains("ColorizerFoliageTFC.getFoliageColor"));
+    }
+
+    @Test
+    public void detailedReplacementUsesPerThreadCachesAndGuardedTileEntities() throws Exception {
+        String cache = readClient("DetailedLightCache");
+        Assert.assertTrue("the light cache is not held per thread",
+                cache.contains("ThreadLocal<DetailedLightCache>"));
+        Assert.assertTrue("forThread does not bind the current renderer",
+                cache.contains("renderer.update(renderblocks)"));
+        Assert.assertFalse("the light cache must not be shared statically",
+                cache.contains("private static DetailedLightCache"));
+        Assert.assertTrue("the light cache does not use the unlit-face fallback",
+                cache.contains("FaceLightFallback.colour"));
+
+        String detailed = readClient("DetailedRenderer");
+        Assert.assertTrue("detailed blocks do not guard the tile entity",
+                detailed.contains("instanceof TEDetailed"));
+        Assert.assertTrue("detailed blocks do not use the shader fallback",
+                detailed.contains("ShadersCompat.isShadersEnabled()")
+                        && detailed.contains("DetailedShadersFallback.render"));
+        Assert.assertTrue("detailed blocks do not cull opaque faces",
+                detailed.contains("isOpaqueCube()")
+                        && detailed.contains("OpaqueNeighbours.opaqueNeighbours")
+                        && detailed.contains("SubBlockFaces.octantFaces")
+                        && detailed.contains("SubBlockFaces.voxelFaces"));
+
+        String stairs = readClient("StairRenderer");
+        Assert.assertTrue("stairs do not guard the tile entity",
+                stairs.contains("instanceof TEPartial"));
+        Assert.assertTrue("stairs do not use the shader fallback",
+                stairs.contains("ShadersCompat.isShadersEnabled()")
+                        && stairs.contains("StairShadersFallback.render"));
+        Assert.assertTrue("stairs do not cull opaque faces",
+                stairs.contains("isOpaqueCube()")
+                        && stairs.contains("SubBlockFaces.stairOctantFaces")
+                        && stairs.contains("SubBlockFaces.STAIR_BOUNDS"));
+        Assert.assertTrue("stairs no longer prime with all faces",
+                stairs.contains("setRenderAllFaces(true)"));
+
+        String slab = readClient("SlabRenderer");
+        Assert.assertTrue("slabs do not guard the tile entity",
+                slab.contains("instanceof TEPartial"));
+        Assert.assertTrue("the slab rock texture does not come from the renderer's world",
+                slab.contains("TFC_CoreRender.getRockTexture")
+                        && slab.contains("blockAccess instanceof World"));
+        Assert.assertFalse("the slab renderer reads the client world singleton",
+                slab.contains("Minecraft.getMinecraft().theWorld"));
+
+        String handler = readClient("DetailedRenderHandler");
+        Assert.assertTrue("the handler is not annotated thread-safe",
+                handler.contains("@ThreadSafeISBRH(perThread = false)"));
+        for (String id : Arrays.asList("detailedRenderId", "stairRenderId")) {
+            Assert.assertTrue("the handler does not dispatch " + id,
+                    handler.contains("TFCBlocks." + id));
+        }
+        Assert.assertTrue("the handler does not fall back to its parent",
+                handler.contains("super.renderWorldBlock"));
+
+        Path registration = Paths.get("src/main/java/com/eternal130/tfcpfix/mixin/performance/client/"
+                + "MixinClientProxyDetailedRenderers.java");
+        String mixin = new String(Files.readAllBytes(registration), StandardCharsets.UTF_8);
+        Assert.assertFalse("slabs must stay on the original handler while block access is not a World",
+                mixin.contains("TFCBlocks.slabRenderId"));
+    }
+
+    private static String readClient(String name) throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/client/" + name + ".java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
     }
 }
