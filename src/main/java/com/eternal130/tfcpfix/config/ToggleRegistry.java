@@ -108,6 +108,14 @@ public final class ToggleRegistry {
                 mixin("performance.client.MixinRenderBranchRotation"),
                 mixin("performance.client.MixinRenderLeafLitterRotation"),
                 mixin("performance.client.MixinRenderUndergrowthRotation")));
+        features.add(new Feature("performance.threadSafeFoliage", "performance",
+                "Leaf, branch, grass, leaf-litter and undergrowth renderers can run on Angelica worker threads.",
+                new String[] {"performance.climate"},
+                new String[] {
+                        mixin("performance.client.MixinClientProxyFoliageRenderers"),
+                        mixin("performance.client.MixinRenderBranchGL"),
+                        mixin("performance.client.MixinRenderUndergrowthGL"),
+                        mixin("performance.client.MixinRenderBlocksWithRotationGL")}));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

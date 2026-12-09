@@ -74,7 +74,24 @@ public class MixinWiringTest {
                 Arrays.asList("RenderLeafLitter", "renderWorldBlock", "rotation", "yRotation", "RotationState"));
         REQUIRED.put("performance.client.MixinRenderUndergrowthRotation",
                 Arrays.asList("RenderUndergrowth", "renderInventoryBlock", "rotation", "yRotation", "RotationState"));
+        REQUIRED.put("performance.client.MixinClientProxyFoliageRenderers",
+                Arrays.asList("ClientProxy", "registerRenderInformation", "FoliageRenderers"));
+        REQUIRED.put("performance.client.MixinRenderBranchGL",
+                Arrays.asList("RenderBranch", "renderWorldBlock",
+                        "glEnable", "glPushMatrix", "glPopMatrix"));
+        REQUIRED.put("performance.client.MixinRenderUndergrowthGL",
+                Arrays.asList("RenderUndergrowth", "renderWorldBlock", "glScaled"));
+        REQUIRED.put("performance.client.MixinRenderBlocksWithRotationGL",
+                Arrays.asList("RenderBlocksWithRotation", "drawInterpolatedCrossedSquares",
+                        "func_147768_a", "func_147806_b", "func_147761_c",
+                        "func_147734_d", "func_147798_e", "func_147764_f",
+                        "glIsEnabled", "glDisable", "glEnable"));
     }
+
+    /** Handler subclasses are not Mixins, so they are pinned separately. */
+    private static final List<String> THREAD_SAFE_HANDLERS = Arrays.asList(
+            "ThreadSafeBlockRenderHandler", "ThreadSafeRenderBranch",
+            "ThreadSafeRenderLeafLitter", "ThreadSafeRenderUndergrowth");
 
     @Test
     public void declaredMixinsExistAndMentionTheirTargets() throws Exception {
@@ -90,6 +107,43 @@ public class MixinWiringTest {
                 Assert.assertTrue(source + " does not mention " + needle, text.contains(needle));
             }
         }
+    }
+
+    @Test
+    public void threadSafeFoliageHandlersAreAnnotatedAndStateless() throws Exception {
+        for (String name : THREAD_SAFE_HANDLERS) {
+            Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/client/" + name + ".java");
+            Assert.assertTrue(source + " is missing", Files.exists(source));
+            String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+            Assert.assertTrue(name + " is not annotated thread-safe",
+                    text.contains("@ThreadSafeISBRH(perThread = false)"));
+            int classIndex = text.indexOf("class " + name);
+            Assert.assertTrue(name + " has no class declaration", classIndex >= 0);
+            int open = text.indexOf('{', classIndex);
+            int close = text.lastIndexOf('}');
+            Assert.assertTrue(name + " has no class body", open >= 0 && close > open);
+            Assert.assertEquals(name + " must not declare instance state",
+                    "", text.substring(open + 1, close).trim());
+        }
+    }
+
+    @Test
+    public void foliageInstallReplacesRenderIdsAndGatesRotatedTypes() throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/client/FoliageRenderers.java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+        for (String id : Arrays.asList(
+                "clayGrassRenderId", "peatGrassRenderId", "grassRenderId",
+                "leavesFruitRenderId", "leavesNewFruitRenderId", "leavesRenderId",
+                "branchRenderId", "leafLitterRenderId", "undergrowthRenderId")) {
+            Assert.assertTrue(id + " is not replaced", text.contains("TFCBlocks." + id));
+        }
+        Assert.assertTrue("rotated renderers are not gated by the rotation state feature",
+                text.contains("RotationState.isAvailable()"));
+        Assert.assertTrue("registration must pass the render id explicitly",
+                text.contains("RenderingRegistry.registerBlockHandler(TFCBlocks."));
+        Assert.assertFalse("one-argument registerBlockHandler would use ID 0",
+                text.contains("registerBlockHandler(foliage)"));
     }
 
     @Test

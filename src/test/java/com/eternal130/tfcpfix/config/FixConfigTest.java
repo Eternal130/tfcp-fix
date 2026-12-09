@@ -4,11 +4,13 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
+import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
@@ -194,6 +196,25 @@ public class FixConfigTest {
         Assert.assertTrue(text.contains("crash.roofStone=false"));
         Assert.assertTrue(text.contains("crash.deathDrops=true"));
         Assert.assertFalse(FixConfig.isFeatureEnabled("crash.roofStone"));
+    }
+
+    @Test
+    public void disabledRequirementTurnsOffFoliageThreadingAndLogsWhy() throws IOException {
+        write("performance.climate=false\nperformance.threadSafeFoliage=true\n");
+        ByteArrayOutputStream captured = new ByteArrayOutputStream();
+        PrintStream original = System.err;
+        String log;
+        try {
+            System.setErr(new PrintStream(captured, true, "UTF-8"));
+            FixConfig.load(dir);
+            Assert.assertFalse(FixConfig.isFeatureEnabled("performance.threadSafeFoliage"));
+        } finally {
+            System.setErr(original);
+            log = new String(captured.toByteArray(), StandardCharsets.UTF_8);
+        }
+        Assert.assertTrue("missing requirement reason in: " + log,
+                log.contains("performance.threadSafeFoliage")
+                        && log.contains("requires performance.climate"));
     }
 
     @Test

@@ -50,7 +50,11 @@
     "performance.client.MixinRenderBlocksWithRotationState",
     "performance.client.MixinRenderBranchRotation",
     "performance.client.MixinRenderLeafLitterRotation",
-    "performance.client.MixinRenderUndergrowthRotation"
+    "performance.client.MixinRenderUndergrowthRotation",
+    "performance.client.MixinClientProxyFoliageRenderers",
+    "performance.client.MixinRenderBranchGL",
+    "performance.client.MixinRenderUndergrowthGL",
+    "performance.client.MixinRenderBlocksWithRotationGL"
   ],
   "injectors": {
     "defaultRequire": 1,
