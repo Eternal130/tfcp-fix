@@ -90,7 +90,8 @@
     "performance.client.MixinRenderRoofCull",
     "performance.client.MixinRenderClothingRescale",
     "performance.client.MixinTESRCoracleLighting",
-    "gameplay.client.MixinGuiSewing"
+    "gameplay.client.MixinGuiSewing",
+    "gameplay.client.MixinTFC_TexturesCanvas"
   ],
   "injectors": {
     "defaultRequire": 1,

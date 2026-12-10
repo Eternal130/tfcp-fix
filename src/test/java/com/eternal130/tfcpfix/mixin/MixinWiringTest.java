@@ -204,6 +204,10 @@ public class MixinWiringTest {
                 Arrays.asList("CraftingHandler", "onCrafting", "giveItemToPlayer",
                         "getScrapDamageValue", "tfcpfix$scrapDamage", "@Unique",
                         "tfcpfix$scrapDamage >= 0", "ordinal = 0", "require = 1"));
+        REQUIRED.put("gameplay.client.MixinTFC_TexturesCanvas",
+                Arrays.asList("TFC_Textures", "loadClothingPattern",
+                        "CanvasAlpha.fixedAlpha", "CallbackInfoReturnable<boolean[][]>",
+                        "@Local(name = \"image\")", "ordinal = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -570,6 +574,55 @@ public class MixinWiringTest {
         assertFeatureMixins("gameplay.leatherScraps",
                 "gameplay.MixinRecipesLeatherScraps",
                 "gameplay.MixinCraftingHandlerScraps");
+    }
+
+    @Test
+    public void sewingCanvasUsesTheImageAlphaWithoutCopyingAssets() throws Exception {
+        assertFeatureMixins("gameplay.sewingCanvas",
+                "gameplay.client.MixinTFC_TexturesCanvas");
+        Feature feature = ToggleRegistry.byKey("gameplay.sewingCanvas");
+        Assert.assertEquals("Indexed-color clothing canvases load with correct transparency "
+                + "so leather, fur and hide patchwork is usable.", feature.description());
+
+        String mixin = readMixin("gameplay/client/MixinTFC_TexturesCanvas");
+        Assert.assertTrue("the mixin does not target the successful return",
+                mixin.contains("@At(value = \"RETURN\", ordinal = 1)"));
+        Assert.assertTrue("the mixin does not replace the returned grid",
+                mixin.contains("cir.setReturnValue(CanvasAlpha.fixedAlpha("));
+        Assert.assertTrue("the mixin does not guard null grids",
+                mixin.contains("alpha != null"));
+        Assert.assertFalse("the mixin must not copy a canvas asset", mixin.contains(".png"));
+        Assert.assertFalse("the mixin must not reference TFC+ assets",
+                mixin.contains("assets/") || mixin.contains("terrafirmacraftplus"));
+        Assert.assertFalse("the mixin must not ship clothing texture copies",
+                Files.exists(Paths.get(
+                        "src/main/resources/assets/tfcpfix/textures/items/armor/clothing")));
+
+        String helper = readClient("CanvasAlpha");
+        Assert.assertFalse("CanvasAlpha must stay free of Minecraft types",
+                helper.contains("import net.minecraft"));
+        Assert.assertFalse("CanvasAlpha must stay free of TFC types",
+                helper.contains("import com.dunk.tfc"));
+        Assert.assertTrue("CanvasAlpha must read the real alpha channel",
+                helper.contains(">>> 24"));
+    }
+
+    @Test
+    public void canvasMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        Assert.assertTrue("the canvas Mixin must not load on the server",
+                commonEnd > commonStart
+                        && !json.substring(commonStart, commonEnd)
+                                .contains("gameplay.client.MixinTFC_TexturesCanvas"));
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertTrue("the canvas Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("gameplay.client.MixinTFC_TexturesCanvas"));
     }
 
     @Test

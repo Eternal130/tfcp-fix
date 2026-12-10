@@ -188,6 +188,9 @@ public final class ToggleRegistry {
                 "Cutting leather clothing and bags returns the correct scraps, and the duplicate bag pattern no longer crafts boot soles.",
                 mixin("gameplay.MixinRecipesLeatherScraps"),
                 mixin("gameplay.MixinCraftingHandlerScraps")));
+        features.add(Feature.of("gameplay.sewingCanvas", "gameplay",
+                "Indexed-color clothing canvases load with correct transparency so leather, fur and hide patchwork is usable.",
+                mixin("gameplay.client.MixinTFC_TexturesCanvas")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
