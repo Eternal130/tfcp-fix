@@ -38,7 +38,9 @@
     "performance.MixinCollisionRayTraceDetailed",
     "performance.MixinBlockDetailedCollision",
     "performance.MixinTEWoodConstruct",
-    "performance.MixinBlockWoodConstructCollision"
+    "performance.MixinBlockWoodConstructCollision",
+    "gameplay.MixinRecipesSewingRepairs",
+    "gameplay.MixinClothingManagerRepairs"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",

@@ -177,6 +177,12 @@ public class MixinWiringTest {
                         "RenderThreads"));
         REQUIRED.put("performance.client.MixinTESRCoracleLighting",
                 Arrays.asList("TESRCoracle", "renderAt", "GL_LIGHTING", "RenderThreads"));
+        REQUIRED.put("gameplay.MixinRecipesSewingRepairs",
+                Arrays.asList("Recipes", "registerSewingRepairRecipes", "SewingRepairs",
+                        "@At(\"HEAD\")", "cancellable = true", "cancel()", "require = 1"));
+        REQUIRED.put("gameplay.MixinClothingManagerRepairs",
+                Arrays.asList("ClothingManager", "removeRepairRecipes", "RepairRecipeRegistry",
+                        "tfcpfix$repairs$", "CopyOnWriteArrayList", "Iterator"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */

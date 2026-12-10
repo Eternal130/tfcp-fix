@@ -175,6 +175,10 @@ public final class ToggleRegistry {
         features.add(Feature.of("performance.coracleLighting", "performance",
                 "The coracle TESR restores lighting after drawing.",
                 mixin("performance.client.MixinTESRCoracleLighting")));
+        features.add(Feature.of("gameplay.sewingRepairs", "gameplay",
+                "Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.",
+                mixin("gameplay.MixinRecipesSewingRepairs"),
+                mixin("gameplay.MixinClothingManagerRepairs")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
