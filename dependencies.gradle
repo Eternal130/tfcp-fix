@@ -2,4 +2,7 @@ dependencies {
     devOnlyNonPublishable(rfg.deobf("curse.maven:terrafirmacraftplus-287053:3779225"))
     compileOnly("com.github.GTNewHorizons:Angelica:2.2.50:api") { transitive = false }
     testImplementation("junit:junit:4.13.2")
+    // Unit tests exercise the real TFC recipe list (ClothingManager/SewingRecipe),
+    // which the dev-only configuration above does not expose to the test source set.
+    testImplementation(rfg.deobf("curse.maven:terrafirmacraftplus-287053:3779225"))
 }

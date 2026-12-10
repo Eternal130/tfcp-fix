@@ -1,6 +1,6 @@
 # TFCP Fix
 
-Crash, stability, data-loss and performance fixes for TerraFirmaCraft+ 0.89.1.
+Crash, stability, data-loss, gameplay and performance fixes for TerraFirmaCraft+ 0.89.1.
 
 ## Requirements
 
@@ -45,8 +45,8 @@ The addon has two levels of switches in `config/tfcpfix.properties`:
 
 - **Category switches** (`crash`, `performance`, `gameplay`, `assets`) enable
   or disable every fix in a category.
-- **Feature switches** (for example `crash.roofStone` and
-  `performance.climate`) enable or disable a single fix or optimization.
+- **Feature switches** (for example `crash.roofStone`, `gameplay.sewingRepairs`
+  and `performance.climate`) enable or disable a single fix or optimization.
 
 All switches are enabled by default. The file is generated on the first start.
 It contains a comment for every feature with a description and the fully
@@ -68,8 +68,17 @@ crash.roofStone=true
 performance.climate=true
 ```
 
-The generated file lists every supported feature. The performance keys in this
+The generated file lists every supported feature. The gameplay keys in this
 version are:
+
+```text
+gameplay.sewingRepairs
+gameplay.sewingGui
+gameplay.leatherScraps
+gameplay.sewingCanvas
+```
+
+The performance keys in this version are:
 
 ```text
 performance.climate

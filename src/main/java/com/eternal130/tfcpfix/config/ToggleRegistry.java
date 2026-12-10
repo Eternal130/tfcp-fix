@@ -175,6 +175,22 @@ public final class ToggleRegistry {
         features.add(Feature.of("performance.coracleLighting", "performance",
                 "The coracle TESR restores lighting after drawing.",
                 mixin("performance.client.MixinTESRCoracleLighting")));
+        features.add(Feature.of("gameplay.sewingRepairs", "gameplay",
+                "Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.",
+                mixin("gameplay.MixinRecipesSewingRepairs"),
+                mixin("gameplay.MixinClothingManagerRepairs"),
+                mixin("gameplay.MixinRecipesClothingRecipes")));
+        features.add(Feature.of("gameplay.sewingGui", "gameplay",
+                "Sewing no longer crashes on missing recipes or broken needles, and the canvas guides update while stitching.",
+                mixin("gameplay.MixinContainerSewing"),
+                mixin("gameplay.client.MixinGuiSewing")));
+        features.add(Feature.of("gameplay.leatherScraps", "gameplay",
+                "Cutting leather clothing and bags returns the correct scraps, and the duplicate bag pattern no longer crafts boot soles.",
+                mixin("gameplay.MixinRecipesLeatherScraps"),
+                mixin("gameplay.MixinCraftingHandlerScraps")));
+        features.add(Feature.of("gameplay.sewingCanvas", "gameplay",
+                "Indexed-color clothing canvases load with correct transparency so leather, fur and hide patchwork is usable.",
+                mixin("gameplay.client.MixinTFC_TexturesCanvas")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

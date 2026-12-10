@@ -177,6 +177,37 @@ public class MixinWiringTest {
                         "RenderThreads"));
         REQUIRED.put("performance.client.MixinTESRCoracleLighting",
                 Arrays.asList("TESRCoracle", "renderAt", "GL_LIGHTING", "RenderThreads"));
+        REQUIRED.put("gameplay.MixinRecipesSewingRepairs",
+                Arrays.asList("Recipes", "registerSewingRepairRecipes", "SewingRepairs",
+                        "@At(\"HEAD\")", "cancellable = true", "cancel()", "require = 1"));
+        REQUIRED.put("gameplay.MixinClothingManagerRepairs",
+                Arrays.asList("ClothingManager", "removeRepairRecipes", "RepairRecipeRegistry",
+                        "tfcpfix$repairs$", "CopyOnWriteArrayList",
+                        "SewingRepairs", "removeRepairRecipesFrom"));
+        REQUIRED.put("gameplay.MixinRecipesClothingRecipes",
+                Arrays.asList("Recipes", "registerClothingRecipes", "BEARFUR", "WOLFFUR",
+                        "shortShirtSleeves", "shirtBody", "cottonShorts", "cottonCloth",
+                        "ordinal = 1", "require = 1"));
+        REQUIRED.put("gameplay.MixinContainerSewing",
+                Arrays.asList("ContainerSewing", "slotClick", "@Overwrite(remap = true)",
+                        "checkForRecipe", "getRecipe", "checkForRecipeSelf",
+                        "-5023", "-5025", "-5026", "ironNeedle", "clientGUI"));
+        REQUIRED.put("gameplay.client.MixinGuiSewing",
+                Arrays.asList("GuiSewing", "updateScreen", "completeReady",
+                        "slotsLocked", "currentTexture", "GETSTATIC", "PUTSTATIC",
+                        "@Unique", "stitchesChanged = false"));
+        REQUIRED.put("gameplay.MixinRecipesLeatherScraps",
+                Arrays.asList("Recipes", "registerKnapPatternNames()V", "registerClothingScrap",
+                        "shortShirtSleeves", "bagPiece", "quiverPiece", "saddlePiece",
+                        "registerToolRecipes()V", "addRecipe", "require = 2"));
+        REQUIRED.put("gameplay.MixinCraftingHandlerScraps",
+                Arrays.asList("CraftingHandler", "onCrafting", "giveItemToPlayer",
+                        "getScrapDamageValue", "tfcpfix$scrapDamage", "@Unique",
+                        "tfcpfix$scrapDamage >= 0", "ordinal = 0", "require = 1"));
+        REQUIRED.put("gameplay.client.MixinTFC_TexturesCanvas",
+                Arrays.asList("TFC_Textures", "loadClothingPattern",
+                        "CanvasAlpha.fixedAlpha", "CallbackInfoReturnable<boolean[][]>",
+                        "@Local(name = \"image\")", "ordinal = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -498,6 +529,202 @@ public class MixinWiringTest {
                 coracle.contains("GL11.glEnable(GL11.GL_LIGHTING)"));
         Assert.assertTrue("the coracle restore does not guard the GL write",
                 coracle.contains("RenderThreads.isClientThread()"));
+    }
+
+    @Test
+    public void clothingRecipeDataFixesArePinned() throws Exception {
+        String text = readMixin("gameplay/MixinRecipesClothingRecipes");
+        // Boots: the boots-array BEARFUR and WOLFFUR reads are swapped back.
+        Assert.assertEquals(1, count(text, "ClothingEnum;BEARFUR:"));
+        Assert.assertEquals(1, count(text, "return ClothingEnum.WOLFFUR;"));
+        Assert.assertEquals(1, count(text, "ClothingEnum;WOLFFUR:"));
+        Assert.assertEquals(1, count(text, "return ClothingEnum.BEARFUR;"));
+        // Sleeveless: both shortShirtSleeves index receivers become shirtBody.
+        Assert.assertEquals(2, count(text, "TFCItems;shortShirtSleeves:"));
+        Assert.assertEquals(2, count(text, "return TFCItems.shirtBody;"));
+        Assert.assertEquals(1, count(text, "ordinal = 4"));
+        Assert.assertEquals(1, count(text, "ordinal = 5"));
+        // Cotton: the repair-patch input becomes cottonCloth.
+        Assert.assertEquals(1, count(text, "TFCItems;cottonShorts:"));
+        Assert.assertEquals(1, count(text, "return TFCItems.cottonCloth;"));
+        // Complete ordinal inventory: boots x2 and cotton x1 use ordinal 1.
+        Assert.assertEquals(3, count(text, "ordinal = 1"));
+        // Every fix declares its own require and stays in the no-arg registration.
+        Assert.assertEquals(5, count(text, "require = 1"));
+        Assert.assertEquals(5, count(text, "registerClothingRecipes()V"));
+    }
+
+    @Test
+    public void sewingRepairsOwnsAllThreeMixins() {
+        assertFeatureMixins("gameplay.sewingRepairs",
+                "gameplay.MixinRecipesSewingRepairs",
+                "gameplay.MixinClothingManagerRepairs",
+                "gameplay.MixinRecipesClothingRecipes");
+    }
+
+    @Test
+    public void sewingGuiOwnsBothMixins() {
+        assertFeatureMixins("gameplay.sewingGui",
+                "gameplay.MixinContainerSewing",
+                "gameplay.client.MixinGuiSewing");
+    }
+
+    @Test
+    public void leatherScrapsOwnsBothMixins() {
+        assertFeatureMixins("gameplay.leatherScraps",
+                "gameplay.MixinRecipesLeatherScraps",
+                "gameplay.MixinCraftingHandlerScraps");
+    }
+
+    @Test
+    public void sewingCanvasUsesTheImageAlphaWithoutCopyingAssets() throws Exception {
+        assertFeatureMixins("gameplay.sewingCanvas",
+                "gameplay.client.MixinTFC_TexturesCanvas");
+        Feature feature = ToggleRegistry.byKey("gameplay.sewingCanvas");
+        Assert.assertEquals("Indexed-color clothing canvases load with correct transparency "
+                + "so leather, fur and hide patchwork is usable.", feature.description());
+
+        String mixin = readMixin("gameplay/client/MixinTFC_TexturesCanvas");
+        Assert.assertTrue("the mixin does not target the successful return",
+                mixin.contains("@At(value = \"RETURN\", ordinal = 1)"));
+        Assert.assertTrue("the mixin does not replace the returned grid",
+                mixin.contains("cir.setReturnValue(CanvasAlpha.fixedAlpha("));
+        Assert.assertTrue("the mixin does not guard null grids",
+                mixin.contains("alpha != null"));
+        Assert.assertFalse("the mixin must not copy a canvas asset", mixin.contains(".png"));
+        Assert.assertFalse("the mixin must not reference TFC+ assets",
+                mixin.contains("assets/") || mixin.contains("terrafirmacraftplus"));
+        Assert.assertFalse("the mixin must not ship clothing texture copies",
+                Files.exists(Paths.get(
+                        "src/main/resources/assets/tfcpfix/textures/items/armor/clothing")));
+
+        String helper = readClient("CanvasAlpha");
+        Assert.assertFalse("CanvasAlpha must stay free of Minecraft types",
+                helper.contains("import net.minecraft"));
+        Assert.assertFalse("CanvasAlpha must stay free of TFC types",
+                helper.contains("import com.dunk.tfc"));
+        Assert.assertTrue("CanvasAlpha must read the real alpha channel",
+                helper.contains(">>> 24"));
+    }
+
+    @Test
+    public void canvasMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        Assert.assertTrue("the canvas Mixin must not load on the server",
+                commonEnd > commonStart
+                        && !json.substring(commonStart, commonEnd)
+                                .contains("gameplay.client.MixinTFC_TexturesCanvas"));
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertTrue("the canvas Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("gameplay.client.MixinTFC_TexturesCanvas"));
+    }
+
+    @Test
+    public void sewingGuiMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        Assert.assertTrue("the sewing GUI Mixin must not load on the server",
+                commonEnd > commonStart
+                        && !json.substring(commonStart, commonEnd)
+                                .contains("gameplay.client.MixinGuiSewing"));
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertTrue("the sewing GUI Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("gameplay.client.MixinGuiSewing"));
+    }
+
+    @Test
+    public void leatherScrapReturnsArePinned() throws Exception {
+        String recipes = readMixin("gameplay/MixinRecipesLeatherScraps");
+        // The four pieces missing from the scrap table are added once it is built.
+        Assert.assertEquals(4, count(recipes, "Recipes.registerClothingScrap("));
+        Assert.assertTrue(recipes.contains("Recipes.registerClothingScrap(TFCItems.shortShirtSleeves, 2);"));
+        Assert.assertTrue(recipes.contains("Recipes.registerClothingScrap(TFCItems.bagPiece, 4);"));
+        Assert.assertTrue(recipes.contains("Recipes.registerClothingScrap(TFCItems.quiverPiece, 5);"));
+        Assert.assertTrue(recipes.contains("Recipes.registerClothingScrap(TFCItems.saddlePiece, 6);"));
+        Assert.assertEquals(1, count(recipes, "@At(\"TAIL\")"));
+        Assert.assertEquals(1, count(recipes, "registerKnapPatternNames()V"));
+        // The dead vertical bag patterns are skipped by output and shape only.
+        Assert.assertTrue(recipes.contains("TFCItems.bagPiece"));
+        Assert.assertEquals(3, count(recipes, "\"## ##\""));
+        Assert.assertTrue(recipes.contains("getItemDamage()"));
+        Assert.assertEquals(1, count(recipes, "require = 2"));
+        Assert.assertEquals(1, count(recipes, "registerToolRecipes()V"));
+        Assert.assertTrue(recipes.contains("require = 1"));
+    }
+
+    @Test
+    public void scrapHandlerSkipsNegativeDamage() throws Exception {
+        String handler = readMixin("gameplay/MixinCraftingHandlerScraps");
+        Assert.assertTrue(handler.contains(
+                "onCrafting(Lcpw/mods/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)V"));
+        // The pre-construction scrap damage is captured from the interface call.
+        Assert.assertEquals(1, count(handler, "getScrapDamageValue(Lnet/minecraft/item/ItemStack;)I"));
+        Assert.assertTrue(handler.contains("@Unique"));
+        Assert.assertTrue(handler.contains("tfcpfix$scrapDamage = damage"));
+        // The give is gated on the stashed value, never on the clamped stack.
+        Assert.assertTrue(handler.contains("if (tfcpfix$scrapDamage >= 0)"));
+        Assert.assertFalse("the guard must not read the constructed stack's clamped damage",
+                handler.contains("getItemDamage()"));
+        Assert.assertEquals(1, count(handler, "TFC_Core.giveItemToPlayer("));
+        Assert.assertEquals(1, count(handler, "ordinal = 0"));
+        // One redirect captures, one redirect gates.
+        Assert.assertEquals(2, count(handler, "@Redirect"));
+        Assert.assertEquals(2, count(handler, "require = 1"));
+    }
+
+    @Test
+    public void sewingGuiGuardsArePinned() throws Exception {
+        String container = readMixin("gameplay/MixinContainerSewing");
+        // getRecipe, checkForRecipe and the vanilla slotClick override.
+        Assert.assertEquals(3, count(container, "@Overwrite"));
+        Assert.assertEquals(1, count(container, "@Overwrite(remap = true)"));
+        Assert.assertTrue(container.contains(
+                "super.slotClick(p_75144_1_, p_75144_2_, p_75144_3_, p_75144_4_)"));
+        // The -1 recipe index never reaches getRecipeByIndex.
+        Assert.assertTrue(container.contains("if (index < 0)"));
+        Assert.assertTrue(container.contains("recipeIndex < 0 ? null"));
+        // A queued click after the needle broke or the cursor cleared is a no-op.
+        Assert.assertEquals(2, count(container, "needle == null"));
+        // A spent iron needle becomes unstrung instead of dying on the next stitch.
+        Assert.assertTrue(container.contains("new ItemStack(TFCItems.ironNeedle, 1, 0)"));
+        Assert.assertTrue(container.contains("clientGUI.reset()"));
+        // The -5025 break path clears the cursor before the yarn check, so a
+        // broken needle cannot eat a yarn.
+        Assert.assertEquals(1, count(container, "TFC_Time.getTotalTicks() % 8 == 0"));
+        int cursorCleared = container.indexOf("p_75144_4_.inventory.setItemStack(null);");
+        int yarnCheck = container.indexOf("int yarnSlot = checkForString();");
+        Assert.assertTrue("the -5025 break must clear the cursor before the yarn check",
+                cursorCleared >= 0 && yarnCheck > cursorCleared);
+
+        String gui = readMixin("gameplay/client/MixinGuiSewing");
+        // updateScreen (vanilla override) and reset.
+        Assert.assertEquals(2, count(gui, "@Overwrite"));
+        Assert.assertEquals(1, count(gui, "@Overwrite(remap = true)"));
+        // The live-validation state machine and the reset clearing all three flags.
+        Assert.assertTrue(gui.contains("hasStitches != slotsLocked"));
+        Assert.assertTrue(gui.contains("results != null"));
+        Assert.assertEquals(2, count(gui, "stitchesChanged = false"));
+        Assert.assertTrue(gui.contains("completeReady = false"));
+        Assert.assertTrue(gui.contains("slotsLocked = false"));
+        // The shared static canvas handle becomes per-GUI state.
+        Assert.assertEquals(1, count(gui, "Opcodes.GETSTATIC"));
+        Assert.assertEquals(1, count(gui, "Opcodes.PUTSTATIC"));
+        Assert.assertTrue(gui.contains("tfcpfix$currentTexture"));
+        // Both field redirects must keep requiring two sites and target one method each.
+        Assert.assertEquals(2, count(gui, "require = 2"));
+        Assert.assertEquals(1, count(gui, "method = \"drawGuiContainerBackgroundLayer(FII)V\""));
+        Assert.assertEquals(1, count(gui, "method = \"setSewingRecipe(I)V\""));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {
