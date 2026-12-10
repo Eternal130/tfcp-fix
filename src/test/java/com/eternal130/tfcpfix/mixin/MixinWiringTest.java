@@ -202,7 +202,8 @@ public class MixinWiringTest {
                         "registerToolRecipes()V", "addRecipe", "require = 2"));
         REQUIRED.put("gameplay.MixinCraftingHandlerScraps",
                 Arrays.asList("CraftingHandler", "onCrafting", "giveItemToPlayer",
-                        "getItemDamage", "damage >= 0", "ordinal = 0", "require = 1"));
+                        "getScrapDamageValue", "tfcpfix$scrapDamage", "@Unique",
+                        "tfcpfix$scrapDamage >= 0", "ordinal = 0", "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -596,11 +597,19 @@ public class MixinWiringTest {
         String handler = readMixin("gameplay/MixinCraftingHandlerScraps");
         Assert.assertTrue(handler.contains(
                 "onCrafting(Lcpw/mods/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)V"));
-        Assert.assertEquals(1, count(handler, "getItemDamage()"));
-        Assert.assertTrue(handler.contains("damage >= 0"));
+        // The pre-construction scrap damage is captured from the interface call.
+        Assert.assertEquals(1, count(handler, "getScrapDamageValue(Lnet/minecraft/item/ItemStack;)I"));
+        Assert.assertTrue(handler.contains("@Unique"));
+        Assert.assertTrue(handler.contains("tfcpfix$scrapDamage = damage"));
+        // The give is gated on the stashed value, never on the clamped stack.
+        Assert.assertTrue(handler.contains("if (tfcpfix$scrapDamage >= 0)"));
+        Assert.assertFalse("the guard must not read the constructed stack's clamped damage",
+                handler.contains("getItemDamage()"));
         Assert.assertEquals(1, count(handler, "TFC_Core.giveItemToPlayer("));
         Assert.assertEquals(1, count(handler, "ordinal = 0"));
-        Assert.assertEquals(1, count(handler, "require = 1"));
+        // One redirect captures, one redirect gates.
+        Assert.assertEquals(2, count(handler, "@Redirect"));
+        Assert.assertEquals(2, count(handler, "require = 1"));
     }
 
     @Test
