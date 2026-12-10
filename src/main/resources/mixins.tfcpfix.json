@@ -61,7 +61,10 @@
     "gameplay.MixinItemPlasterBucket",
     "gameplay.MixinRecipesKilnBucket",
     "gameplay.MixinTEBarrelMilk",
-    "gameplay.MixinEntityItemTFC"
+    "gameplay.MixinEntityItemTFC",
+    "gameplay.MixinPlayerInteractHandler",
+    "gameplay.MixinTEBarrelDrain",
+    "gameplay.MixinItemDrinkFreshwater"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",

@@ -307,6 +307,23 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.MixinEntityItemTFC",
                 Arrays.asList("EntityItemTFC", "instanceof ISmashable", "canSmash",
                         "isImmuneToFire", "@At(\"RETURN\")", "<init>"));
+        REQUIRED.put("gameplay.MixinPlayerInteractHandler",
+                Arrays.asList("PlayerInteractHandler", "handleDrinkingWater",
+                        "lastCheck > now", "lastCheck + 20 > now",
+                        "lastDrink.remove", "TFC_Time.getTotalTicks()",
+                        "@Overwrite(remap = false)"));
+        REQUIRED.put("gameplay.MixinTEBarrelDrain",
+                Arrays.asList("TEBarrel", "@Redirect", "IFluidContainerItem;drain",
+                        "addLiquid(Lnet/minecraft/item/ItemStack;)"
+                                + "Lnet/minecraft/item/ItemStack;",
+                        "updateEntity", "amount - isfs.amount",
+                        "@Share(\"drainAmount\") LocalIntRef"));
+        REQUIRED.put("gameplay.MixinItemDrinkFreshwater",
+                Arrays.asList("ItemDrink", "onItemRightClick",
+                        "FluidStack heldFluid", "boolean freshWater",
+                        "heldFluid != null",
+                        "heldFluid.getFluid() == TFCFluids.FRESHWATER",
+                        "@Overwrite(remap = true)"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -1180,6 +1197,95 @@ public class MixinWiringTest {
                 text.contains("@Overwrite"));
         Assert.assertTrue("the mixin must sit in the ItemTerra hierarchy so reobf maps onUpdate",
                 text.contains("extends ItemTerra"));
+    }
+
+    @Test
+    public void liquidContainersOwnsTheThreeMixins() {
+        assertFeatureMixins("gameplay.liquidContainers",
+                "gameplay.MixinPlayerInteractHandler",
+                "gameplay.MixinTEBarrelDrain",
+                "gameplay.MixinItemDrinkFreshwater");
+        Feature feature = ToggleRegistry.byKey("gameplay.liquidContainers");
+        Assert.assertEquals("Freshwater refills, cross-world drink limits and lamp draining "
+                + "use the actual amounts.", feature.description());
+    }
+
+    @Test
+    public void drinkingWaterLimitResetsWhenTheWorldClockMovesBack() throws Exception {
+        String text = readMixin("gameplay/MixinPlayerInteractHandler");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the TFC-internal method must not be remapped", 1,
+                count(text, "@Overwrite(remap = false)"));
+        Assert.assertTrue(text.contains(
+                "private void handleDrinkingWater(EntityPlayer entityPlayer)"));
+        Assert.assertTrue("a stored tick from another world must be cleared",
+                text.contains("if (lastCheck > now)"));
+        Assert.assertTrue(text.contains("lastDrink.remove(entityPlayer.getUniqueID());"));
+        Assert.assertTrue("the normal limit must stay twenty ticks",
+                text.contains("else if (lastCheck + 20 > now)"));
+        Assert.assertTrue(text.contains("lastDrink.put(entityPlayer.getUniqueID(), now);"));
+        Assert.assertEquals("only the method body is replaced", 0, count(text, "@Inject"));
+        Assert.assertEquals(0, count(text, "@Redirect"));
+    }
+
+    @Test
+    public void freshwaterRefillGuardReadsWaterAndHeldFluidExplicitly() throws Exception {
+        String text = readMixin("gameplay/MixinItemDrinkFreshwater");
+        Assert.assertEquals(1, count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains("public ItemStack onItemRightClick("));
+        Assert.assertTrue("the held fluid must be read once into an explicit local",
+                text.contains("FluidStack heldFluid = "
+                        + "FluidContainerRegistry.getFluidForFilledItem(itemstack);"));
+        Assert.assertTrue("the block and the flowing block must both be checked",
+                text.contains("boolean freshWater = "
+                        + "TFC_Core.isFreshWater(world.getBlock(x, y, z))"
+                        + " || TFC_Core.isFreshWater(world.getBlock(flowX, flowY, flowZ));"));
+        Assert.assertTrue("the guard must require both fresh water and the held fluid",
+                text.contains("if (!player.isSneaking() && !world.isRemote && freshWater"
+                        + " && heldFluid != null"
+                        + " && heldFluid.getFluid() == TFCFluids.FRESHWATER)"));
+        Assert.assertFalse("the old unparenthesised fallback must be gone",
+                text.contains("!world.isRemote && TFC_Core.isFreshWater"));
+    }
+
+    @Test
+    public void barrelDrainUsesOnlyTheAcceptedAmountAtBothSites() throws Exception {
+        String text = readMixin("gameplay/MixinTEBarrelDrain");
+        Assert.assertFalse("the barrel drain must not overwrite updateEntity",
+                text.contains("@Overwrite"));
+        Assert.assertFalse("the barrel drain must not use a field anchor", text.contains("GETSTATIC"));
+        Assert.assertEquals("both drain calls must be redirected", 2,
+                count(text, "IFluidContainerItem;drain"));
+        Assert.assertEquals("both drain sites need a redirect handler", 2,
+                count(text, "@Redirect"));
+        Assert.assertTrue("the container path must use the actual accepted amount",
+                text.contains("drain(is, amount - isfs.amount, doDrain)"));
+        Assert.assertTrue("the update path must use the actual accepted amount",
+                text.contains("drain(container, amount - isfs.amount, doDrain)"));
+        Assert.assertTrue("the vanilla updateEntity selector must remap",
+                text.contains("method = \"updateEntity\""));
+        Assert.assertEquals("only the vanilla updateEntity selectors must remap", 2,
+                count(text, "remap = true"));
+        Assert.assertTrue("the TFC addLiquid selector must not remap",
+                text.contains("method = \"addLiquid(Lnet/minecraft/item/ItemStack;)"
+                        + "Lnet/minecraft/item/ItemStack;\""));
+        Assert.assertEquals("both sites capture the amount before addLiquid", 4,
+                count(text, "@Share(\"drainAmount\") LocalIntRef"));
+        Assert.assertTrue("the container site captures the local isfs",
+                text.contains("@Local(index = 2) FluidStack isfs"));
+        Assert.assertTrue("the update site captures the local isfs",
+                text.contains("@Local(index = 6) FluidStack isfs"));
+        Assert.assertEquals("the update capture must select the input-mode addLiquid call",
+                1, count(text, "ordinal = 0"));
+        Assert.assertEquals("the container capture must select the fluid-item addLiquid call",
+                1, count(text, "ordinal = 1"));
+        Assert.assertEquals("the non-void addLiquid injection needs a returnable callback",
+                1, count(text, "CallbackInfoReturnable<ItemStack>"));
+
+        String milk = readMixin("gameplay/MixinTEBarrelMilk");
+        Assert.assertFalse("the milk fix must stay off the drain call", milk.contains("drain("));
+        Assert.assertFalse("the drain fix must stay off the milk field",
+                text.contains("woodenBucketMilk"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

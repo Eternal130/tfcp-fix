@@ -212,6 +212,11 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinRecipesKilnBucket"),
                 mixin("gameplay.MixinTEBarrelMilk"),
                 mixin("gameplay.MixinEntityItemTFC")));
+        features.add(Feature.of("gameplay.liquidContainers", "gameplay",
+                "Freshwater refills, cross-world drink limits and lamp draining use the actual amounts.",
+                mixin("gameplay.MixinPlayerInteractHandler"),
+                mixin("gameplay.MixinTEBarrelDrain"),
+                mixin("gameplay.MixinItemDrinkFreshwater")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
