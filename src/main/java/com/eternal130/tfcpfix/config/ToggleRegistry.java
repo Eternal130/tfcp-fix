@@ -191,6 +191,13 @@ public final class ToggleRegistry {
         features.add(Feature.of("gameplay.sewingCanvas", "gameplay",
                 "Indexed-color clothing canvases load with correct transparency so leather, fur and hide patchwork is usable.",
                 mixin("gameplay.client.MixinTFC_TexturesCanvas")));
+        features.add(Feature.of("gameplay.metalUnits", "gameplay",
+                "Metal units, molds and smashing use the correct counts, including hot-full molds.",
+                mixin("gameplay.MixinItemPotteryMoldBase"),
+                mixin("gameplay.MixinItemPotteryBase"),
+                mixin("gameplay.MixinItemPotterySheetMold"),
+                mixin("gameplay.MixinItemPotteryBlowpipe"),
+                mixin("gameplay.MixinItemPotterySmallVessel")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

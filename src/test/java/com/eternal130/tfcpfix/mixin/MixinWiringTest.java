@@ -208,6 +208,29 @@ public class MixinWiringTest {
                 Arrays.asList("TFC_Textures", "loadClothingPattern",
                         "CanvasAlpha.fixedAlpha", "CallbackInfoReturnable<boolean[][]>",
                         "@Local(name = \"image\")", "ordinal = 1"));
+        REQUIRED.put("gameplay.MixinItemPotteryMoldBase",
+                Arrays.asList("ItemPotteryMoldBase", "HOT_FULL_TAG = \"TFC_HotFull\"",
+                        "MetalUnitMath.units(", "MetalUnitMath.isHotRow(",
+                        "MetalUnitMath.emptyDamage(", "MetalUnitMath.addedUnits(",
+                        "MetalUnitMath.damageAfterAdd(", "MetalUnitMath.maxDamage(",
+                        "onUpdate", "getUnits", "setToMinimumUnits", "addUnits",
+                        "updateMaxDamage", "setBaseDamage", "setCounter", "setMaxUnits"));
+        REQUIRED.put("gameplay.MixinItemPotteryBase",
+                Arrays.asList("ItemPotteryBase", "onSmashed", "canSmash",
+                        "MetalRegistry.instance.getMetalFromItem(stack.getItem())",
+                        "m != null && m != Global.GARBAGE && amount > 0",
+                        "item.getItem() instanceof ItemMeltedMetal"));
+        REQUIRED.put("gameplay.MixinItemPotterySheetMold",
+                Arrays.asList("ItemPotterySheetMold", "addItemInformation",
+                        "getMetalReturnAmount", "getUnits", "getMaxUnits",
+                        "onUpdate", "super.onUpdate(is, world, entity, i, isSelected)"));
+        REQUIRED.put("gameplay.MixinItemPotteryBlowpipe",
+                Arrays.asList("ItemPotteryBlowpipe", "addItemInformation",
+                        "int units = getUnits(is);", "getMaxUnits()"));
+        REQUIRED.put("gameplay.MixinItemPotterySmallVessel",
+                Arrays.asList("ItemPotterySmallVessel", "onSmashed", "MetalType", "MetalAmount",
+                        "ItemMetalChunk.setItemMetal", "ItemMetalChunk.setItemReturnAmount",
+                        "Math.min(amount, Short.MAX_VALUE)"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -725,6 +748,94 @@ public class MixinWiringTest {
         Assert.assertEquals(2, count(gui, "require = 2"));
         Assert.assertEquals(1, count(gui, "method = \"drawGuiContainerBackgroundLayer(FII)V\""));
         Assert.assertEquals(1, count(gui, "method = \"setSewingRecipe(I)V\""));
+    }
+
+    @Test
+    public void metalUnitsOwnsTheMoldAndPotteryMixins() {
+        assertFeatureMixins("gameplay.metalUnits",
+                "gameplay.MixinItemPotteryMoldBase",
+                "gameplay.MixinItemPotteryBase",
+                "gameplay.MixinItemPotterySheetMold",
+                "gameplay.MixinItemPotteryBlowpipe",
+                "gameplay.MixinItemPotterySmallVessel");
+        Feature feature = ToggleRegistry.byKey("gameplay.metalUnits");
+        Assert.assertEquals("Metal units, molds and smashing use the correct counts, "
+                + "including hot-full molds.", feature.description());
+    }
+
+    @Test
+    public void moldBaseUsesTheHotFullMarkerAndUnitMath() throws Exception {
+        String text = readMixin("gameplay/MixinItemPotteryMoldBase");
+        // The marker distinguishes a hot full mold from the cold one-unit-short
+        // row that shares the same damage values.
+        Assert.assertTrue("the hot-full NBT key must stay TFC_HotFull",
+                text.contains("HOT_FULL_TAG = \"TFC_HotFull\""));
+        for (String call : Arrays.asList("MetalUnitMath.units(", "MetalUnitMath.isHotRow(",
+                "MetalUnitMath.emptyDamage(", "MetalUnitMath.addedUnits(",
+                "MetalUnitMath.damageAfterAdd(", "MetalUnitMath.maxDamage(")) {
+            Assert.assertTrue(call + " is not used", text.contains(call));
+        }
+        Assert.assertEquals("every mold method must be overwritten", 7, count(text, "@Overwrite"));
+        for (String target : Arrays.asList("onUpdate", "getUnits", "setToMinimumUnits", "addUnits",
+                "setBaseDamage", "setCounter", "setMaxUnits")) {
+            Assert.assertTrue(target + " is not overwritten", text.contains(" " + target + "("));
+        }
+        // The full row shifts up only while hot, and the marker is the only
+        // reason the shared row shifts back down.
+        Assert.assertTrue(text.contains("setHotFull(is, true)"));
+        Assert.assertTrue(text.contains("setHotFull(is, false)"));
+        Assert.assertTrue(text.contains("if (!hot && isHotFull(is))"));
+        Assert.assertFalse("the shift must not depend on solid/liquid states",
+                text.contains("hasSolidLiquidStates"));
+        Assert.assertTrue("the minimum-units reset must clear the hot marker",
+                text.indexOf("setToMinimumUnits") < text.indexOf("setHotFull(i, false)"));
+    }
+
+    @Test
+    public void smashMixinsUseTheMetalFallbacks() throws Exception {
+        String base = readMixin("gameplay/MixinItemPotteryBase");
+        Assert.assertEquals(2, count(base, "@Overwrite"));
+        Assert.assertTrue("unshaped metal must resolve its metal from the item",
+                base.contains("MetalRegistry.instance.getMetalFromItem(stack.getItem())"));
+        Assert.assertTrue("garbage must not become a metal chunk",
+                base.contains("m != null && m != Global.GARBAGE && amount > 0"));
+        Assert.assertTrue("a full cold unshaped item must still smash",
+                base.contains("item.getItem() instanceof ItemMeltedMetal"));
+
+        String vessel = readMixin("gameplay/MixinItemPotterySmallVessel");
+        Assert.assertTrue("the vessel must read its stored metal type",
+                vessel.contains("stack.stackTagCompound.hasKey(\"MetalType\")"));
+        Assert.assertTrue("the vessel must read its stored metal amount",
+                vessel.contains("stack.stackTagCompound.hasKey(\"MetalAmount\")"));
+        Assert.assertTrue("the stored amount must be clamped to the chunk range",
+                vessel.contains("Math.min(amount, Short.MAX_VALUE)"));
+        Assert.assertTrue("the chunk must carry the stored metal",
+                vessel.contains("ItemMetalChunk.setItemMetal(chunk, metal)"));
+        Assert.assertTrue("the vessel helper must be unique", vessel.contains("@Unique"));
+        Assert.assertEquals("the vessel only injects the stored-metal return", 1,
+                count(vessel, "@Inject"));
+        Assert.assertEquals(0, count(vessel, "@Overwrite"));
+    }
+
+    @Test
+    public void sheetMoldAndBlowpipeReadTheBaseUnitCount() throws Exception {
+        String sheet = readMixin("gameplay/MixinItemPotterySheetMold");
+        Assert.assertEquals(3, count(sheet, "@Overwrite"));
+        Assert.assertTrue("the sheet mold must delegate its update to the base class",
+                sheet.contains("super.onUpdate(is, world, entity, i, isSelected)"));
+        Assert.assertFalse("the sheet mold must not shift the damage by a hidden counter",
+                sheet.contains("is.getItemDamage() + 5") || sheet.contains("is.getItemDamage() - 5"));
+        Assert.assertTrue("the sheet mold must return the base unit count",
+                sheet.contains("return (short) getUnits(is);"));
+
+        String blowpipe = readMixin("gameplay/MixinItemPotteryBlowpipe");
+        Assert.assertEquals(1, count(blowpipe, "@Overwrite"));
+        Assert.assertFalse("the blowpipe must not compute units from damage",
+                blowpipe.contains("100 - (is.getItemDamage()"));
+        Assert.assertTrue("the blowpipe must read the base unit count",
+                blowpipe.contains("int units = getUnits(is);"));
+        Assert.assertTrue("the blowpipe must show the configured maximum",
+                blowpipe.contains("getMaxUnits()"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

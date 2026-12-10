@@ -44,7 +44,12 @@
     "gameplay.MixinRecipesClothingRecipes",
     "gameplay.MixinContainerSewing",
     "gameplay.MixinRecipesLeatherScraps",
-    "gameplay.MixinCraftingHandlerScraps"
+    "gameplay.MixinCraftingHandlerScraps",
+    "gameplay.MixinItemPotteryBase",
+    "gameplay.MixinItemPotteryBlowpipe",
+    "gameplay.MixinItemPotteryMoldBase",
+    "gameplay.MixinItemPotterySheetMold",
+    "gameplay.MixinItemPotterySmallVessel"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
