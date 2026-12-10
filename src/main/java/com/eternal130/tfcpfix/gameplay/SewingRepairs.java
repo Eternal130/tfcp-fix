@@ -122,9 +122,11 @@ public final class SewingRepairs {
 
     /**
      * Iterator-based purge over a snapshot copy, so it is safe on plain and
-     * on copy-on-write lists alike.
+     * on copy-on-write lists alike. Shared implementation: the clothing
+     * manager Mixin delegates its registry method here, and the no-mixin
+     * fallback below uses it directly.
      */
-    static void removeRepairRecipesFrom(List<SewingRecipe> recipes) {
+    public static void removeRepairRecipesFrom(List<SewingRecipe> recipes) {
         List<SewingRecipe> snapshot = new ArrayList<SewingRecipe>(recipes);
         for (Iterator<SewingRecipe> it = snapshot.iterator(); it.hasNext();) {
             SewingRecipe recipe = it.next();

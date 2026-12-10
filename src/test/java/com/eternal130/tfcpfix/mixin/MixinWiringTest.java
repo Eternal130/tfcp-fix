@@ -182,7 +182,8 @@ public class MixinWiringTest {
                         "@At(\"HEAD\")", "cancellable = true", "cancel()", "require = 1"));
         REQUIRED.put("gameplay.MixinClothingManagerRepairs",
                 Arrays.asList("ClothingManager", "removeRepairRecipes", "RepairRecipeRegistry",
-                        "tfcpfix$repairs$", "CopyOnWriteArrayList", "Iterator"));
+                        "tfcpfix$repairs$", "CopyOnWriteArrayList",
+                        "SewingRepairs", "removeRepairRecipesFrom"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */

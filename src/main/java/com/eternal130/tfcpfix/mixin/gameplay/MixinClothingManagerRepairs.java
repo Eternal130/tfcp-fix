@@ -1,13 +1,12 @@
 package com.eternal130.tfcpfix.mixin.gameplay;
 
-import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.dunk.tfc.api.Crafting.ClothingManager;
 import com.dunk.tfc.api.Crafting.SewingRecipe;
 import com.eternal130.tfcpfix.core.RepairRecipeRegistry;
+import com.eternal130.tfcpfix.gameplay.SewingRepairs;
 
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
@@ -42,17 +41,11 @@ public class MixinClothingManagerRepairs {
 
     /**
      * Removes every recipe with the repair flag set and keeps the normal
-     * sewing recipes. Iterates over a snapshot copy because the live list is
-     * copy-on-write.
+     * sewing recipes. Delegates to the shared helper, which iterates over a
+     * snapshot copy because the live list is copy-on-write.
      */
     @Unique
     public void tfcpfix$repairs$removeRepairRecipes() {
-        List<SewingRecipe> snapshot = new ArrayList<SewingRecipe>(recipes);
-        for (Iterator<SewingRecipe> it = snapshot.iterator(); it.hasNext();) {
-            SewingRecipe recipe = it.next();
-            if (recipe.getRepairRecipe()) {
-                recipes.remove(recipe);
-            }
-        }
+        SewingRepairs.removeRepairRecipesFrom(recipes);
     }
 }
