@@ -626,6 +626,24 @@ public class MixinWiringTest {
     }
 
     @Test
+    public void sewingGuiMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        Assert.assertTrue("the sewing GUI Mixin must not load on the server",
+                commonEnd > commonStart
+                        && !json.substring(commonStart, commonEnd)
+                                .contains("gameplay.client.MixinGuiSewing"));
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertTrue("the sewing GUI Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("gameplay.client.MixinGuiSewing"));
+    }
+
+    @Test
     public void leatherScrapReturnsArePinned() throws Exception {
         String recipes = readMixin("gameplay/MixinRecipesLeatherScraps");
         // The four pieces missing from the scrap table are added once it is built.

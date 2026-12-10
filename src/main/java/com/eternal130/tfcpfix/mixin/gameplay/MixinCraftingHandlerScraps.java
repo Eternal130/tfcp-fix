@@ -23,9 +23,12 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = CraftingHandler.class, remap = false)
 public class MixinCraftingHandlerScraps {
     /**
-     * The damage reported by the scrap lookup for the current craft. Both the
-     * capture and the gate run straight-line in one {@code onCrafting} call on
-     * the server thread.
+     * The damage reported by the scrap lookup for the current craft. The
+     * capture and the gate are adjacent in one {@code onCrafting} invocation.
+     * On a dedicated server only the server thread runs it. In single-player
+     * both the client and the integrated-server threads may run it for the
+     * same craft with the same damage value, so the few-instruction window
+     * between them is benign; the worst case is the pre-fix behavior.
      */
     @Unique
     private static int tfcpfix$scrapDamage;
