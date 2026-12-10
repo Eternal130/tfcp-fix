@@ -80,8 +80,11 @@ public final class SewingRepairs {
 
     /**
      * Registers the full repair list. Purges first so the call is idempotent.
+     * Synchronized so two racing registrations (client vs. integrated-server
+     * thread) cannot interleave their purge-then-add windows and duplicate
+     * entries; the copy-on-write list alone only protects concurrent readers.
      */
-    public static void register() {
+    public static synchronized void register() {
         ClothingManager manager = ClothingManager.getInstance();
         List<SewingRecipe> recipes = new ArrayList<SewingRecipe>();
         for (RepairSpec spec : repairSpecs()) {
@@ -94,8 +97,10 @@ public final class SewingRepairs {
      * Purges the repair recipes of the manager and adds the given ones. The
      * production list comes from {@link #repairSpecs()}; tests pass explicit
      * stub lists because the real patterns need a world seed and canvases.
+     * Shares the class lock with {@link #register()} so the purge-then-add
+     * window stays atomic on every entry path.
      */
-    static void reregister(ClothingManager manager, List<SewingRecipe> recipes) {
+    static synchronized void reregister(ClothingManager manager, List<SewingRecipe> recipes) {
         purge(manager);
         for (SewingRecipe recipe : recipes) {
             manager.addRecipe(recipe);

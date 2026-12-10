@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
 import com.dunk.tfc.api.Crafting.ClothingManager;
@@ -31,6 +32,7 @@ import org.junit.Test;
  */
 public class SewingRepairsTest {
     private static final int ROUNDS = 200;
+    private static final int RACE_REPAIRS = 20;
 
     private static final class StubCloth extends Item implements ISewable {
         private final boolean[][] alpha;
@@ -124,17 +126,35 @@ public class SewingRepairsTest {
         manager.addRecipe(stubRecipe(false));
         final ItemStack[] probe = copyPieces(
                 manager.getRecipes().get(0).getRequiredPieces());
-        final List<SewingRecipe> repairs =
-                Arrays.asList(stubRecipe(true), stubRecipe(true));
+        final List<SewingRecipe> repairs = new ArrayList<SewingRecipe>();
+        for (int i = 0; i < RACE_REPAIRS; i++) {
+            repairs.add(stubRecipe(true));
+        }
         SewingRepairs.reregister(manager, repairs);
 
         final CountDownLatch start = new CountDownLatch(1);
         final AtomicReference<Throwable> failure = new AtomicReference<Throwable>();
+        final AtomicInteger maxRepairs = new AtomicInteger(0);
         Thread writer = new Thread(new Runnable() {
             public void run() {
                 try {
                     start.await();
                     for (int i = 0; i < ROUNDS; i++) {
+                        SewingRepairs.reregister(manager, repairs);
+                    }
+                } catch (Throwable t) {
+                    failure.compareAndSet(null, t);
+                }
+            }
+        });
+        Thread writerTwo = new Thread(new Runnable() {
+            public void run() {
+                try {
+                    start.await();
+                    for (int i = 0; i < ROUNDS; i++) {
+                        // Second racing registration: without an atomic
+                        // purge-then-add window the two writers interleave
+                        // and leave duplicate repair recipes behind.
                         SewingRepairs.reregister(manager, repairs);
                     }
                 } catch (Throwable t) {
@@ -150,6 +170,7 @@ public class SewingRepairsTest {
                         manager.findMatchingRecipeIndex(copyPieces(probe));
                         manager.getRecipeByIndex(0);
                         manager.getRecipes().size();
+                        noteMax(maxRepairs, countRepairs(manager));
                     }
                 } catch (Throwable t) {
                     failure.compareAndSet(null, t);
@@ -157,13 +178,19 @@ public class SewingRepairsTest {
             }
         });
         writer.start();
+        writerTwo.start();
         reader.start();
         start.countDown();
         writer.join();
+        writerTwo.join();
         reader.join();
         Assert.assertNull(failure.get());
-        Assert.assertEquals(2, countRepairs(manager));
-        Assert.assertEquals(3, manager.getRecipes().size());
+        Assert.assertEquals(RACE_REPAIRS, countRepairs(manager));
+        Assert.assertEquals(RACE_REPAIRS + 1, manager.getRecipes().size());
+        // No transient duplicates at any point: without an atomic
+        // purge-then-add window the racing writers overlap and the live
+        // count spikes above the stable size.
+        Assert.assertEquals(RACE_REPAIRS, maxRepairs.get());
         Assert.assertTrue(manager.findMatchingRecipeIndex(copyPieces(probe)) >= 0);
     }
 
@@ -205,6 +232,16 @@ public class SewingRepairsTest {
             copy[i] = pieces[i].copy();
         }
         return copy;
+    }
+
+    private static void noteMax(AtomicInteger max, int current) {
+        int prev;
+        do {
+            prev = max.get();
+            if (current <= prev) {
+                return;
+            }
+        } while (!max.compareAndSet(prev, current));
     }
 
     private static void setRecipeList(List<SewingRecipe> list) throws Exception {
