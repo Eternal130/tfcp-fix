@@ -60,9 +60,11 @@ public class MixinTEBarrelDrain {
         return item.drain(is, amount - isfs.amount, doDrain);
     }
 
-    // updateEntity also calls addLiquid(FluidStack) twice. Ordinal 0 is the
-    // MODE_IN fluid-container branch, where slot 6 is isfs; the later MODE_OUT
-    // branch is a fill and must not be touched.
+    // updateEntity also calls addLiquid(FluidStack) twice in MODE_IN. Ordinal 0
+    // is the IFluidContainerItem branch, where slot 6 is isfs; ordinal 1 is the
+    // separate FluidContainerRegistry filled-container path and is not drained
+    // here. The later MODE_OUT branch calls fill, which this addLiquid
+    // descriptor cannot match.
     @Inject(
             method = "updateEntity",
             at = @At(

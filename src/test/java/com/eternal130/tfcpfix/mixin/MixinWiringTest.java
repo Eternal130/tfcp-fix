@@ -1223,7 +1223,8 @@ public class MixinWiringTest {
         Assert.assertTrue(text.contains("lastDrink.remove(entityPlayer.getUniqueID());"));
         Assert.assertTrue("the normal limit must stay twenty ticks",
                 text.contains("else if (lastCheck + 20 > now)"));
-        Assert.assertTrue(text.contains("lastDrink.put(entityPlayer.getUniqueID(), now);"));
+        Assert.assertEquals("the new tick must be stored exactly once",
+                1, count(text, "lastDrink.put"));
         Assert.assertEquals("only the method body is replaced", 0, count(text, "@Inject"));
         Assert.assertEquals(0, count(text, "@Redirect"));
     }
