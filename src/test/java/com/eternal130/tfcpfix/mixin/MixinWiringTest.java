@@ -527,6 +527,8 @@ public class MixinWiringTest {
         // Cotton: the repair-patch input becomes cottonCloth.
         Assert.assertEquals(1, count(text, "TFCItems;cottonShorts:"));
         Assert.assertEquals(1, count(text, "return TFCItems.cottonCloth;"));
+        // Complete ordinal inventory: boots x2 and cotton x1 use ordinal 1.
+        Assert.assertEquals(3, count(text, "ordinal = 1"));
         // Every fix declares its own require and stays in the no-arg registration.
         Assert.assertEquals(5, count(text, "require = 1"));
         Assert.assertEquals(5, count(text, "registerClothingRecipes()V"));
