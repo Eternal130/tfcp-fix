@@ -573,6 +573,13 @@ public class MixinWiringTest {
         // A spent iron needle becomes unstrung instead of dying on the next stitch.
         Assert.assertTrue(container.contains("new ItemStack(TFCItems.ironNeedle, 1, 0)"));
         Assert.assertTrue(container.contains("clientGUI.reset()"));
+        // The -5025 break path clears the cursor before the yarn check, so a
+        // broken needle cannot eat a yarn.
+        Assert.assertEquals(1, count(container, "TFC_Time.getTotalTicks() % 8 == 0"));
+        int cursorCleared = container.indexOf("p_75144_4_.inventory.setItemStack(null);");
+        int yarnCheck = container.indexOf("int yarnSlot = checkForString();");
+        Assert.assertTrue("the -5025 break must clear the cursor before the yarn check",
+                cursorCleared >= 0 && yarnCheck > cursorCleared);
 
         String gui = readMixin("gameplay/client/MixinGuiSewing");
         // updateScreen (vanilla override) and reset.
@@ -588,6 +595,10 @@ public class MixinWiringTest {
         Assert.assertEquals(1, count(gui, "Opcodes.GETSTATIC"));
         Assert.assertEquals(1, count(gui, "Opcodes.PUTSTATIC"));
         Assert.assertTrue(gui.contains("tfcpfix$currentTexture"));
+        // Both field redirects must keep requiring two sites and target one method each.
+        Assert.assertEquals(2, count(gui, "require = 2"));
+        Assert.assertEquals(1, count(gui, "method = \"drawGuiContainerBackgroundLayer(FII)V\""));
+        Assert.assertEquals(1, count(gui, "method = \"setSewingRecipe(I)V\""));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {
