@@ -103,7 +103,7 @@ public abstract class MixinTECrucible extends NetworkTileEntity {
      * @reason The damage step was one unit short at the top of the range and
      *         could consume the last unit twice.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public void updateEntity() {
         if (!worldObj.isRemote) {
             inputTick++;

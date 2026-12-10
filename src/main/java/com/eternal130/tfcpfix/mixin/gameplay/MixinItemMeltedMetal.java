@@ -48,7 +48,7 @@ public abstract class MixinItemMeltedMetal extends ItemPotteryMoldBase {
      * @reason The old damage shift moved a cold item one unit short into the
      *         full row.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public void onUpdate(ItemStack is, World world, Entity entity, int i, boolean isSelected) {
         super.onUpdate(is, world, entity, i, isSelected);
     }

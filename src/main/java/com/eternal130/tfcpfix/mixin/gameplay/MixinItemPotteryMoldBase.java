@@ -52,7 +52,7 @@ public abstract class MixinItemPotteryMoldBase extends ItemPotteryBase {
      * @reason The hot and cold states share a damage row and need the marker
      *         to be told apart.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public void onUpdate(ItemStack is, World world, Entity entity, int i, boolean isSelected) {
         int damage = is.getItemDamage();
         boolean hot = TFC_ItemHeat.isCookable(is) > 0

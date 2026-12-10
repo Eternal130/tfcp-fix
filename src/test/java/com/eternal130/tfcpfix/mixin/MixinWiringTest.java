@@ -224,7 +224,8 @@ public class MixinWiringTest {
                         "isHotFull(i));",
                         "else if (hot && !isHotFull(is))",
                         "onUpdate", "getUnits", "getPossibleUnits", "setToMinimumUnits", "addUnits",
-                        "updateMaxDamage", "setBaseDamage", "setCounter", "setMaxUnits"));
+                        "updateMaxDamage", "setBaseDamage", "setCounter", "setMaxUnits",
+                        "@Overwrite(remap = true)"));
         REQUIRED.put("gameplay.MixinItemPotteryBase",
                 Arrays.asList("ItemPotteryBase", "onSmashed", "canSmash",
                         "MetalRegistry.instance.getMetalFromItem(stack.getItem())",
@@ -233,7 +234,8 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.MixinItemPotterySheetMold",
                 Arrays.asList("ItemPotterySheetMold", "addItemInformation",
                         "getMetalReturnAmount", "getUnits", "getMaxUnits",
-                        "onUpdate", "super.onUpdate(is, world, entity, i, isSelected)"));
+                        "onUpdate", "super.onUpdate(is, world, entity, i, isSelected)",
+                        "@Overwrite(remap = true)"));
         REQUIRED.put("gameplay.MixinItemPotteryBlowpipe",
                 Arrays.asList("ItemPotteryBlowpipe", "addItemInformation",
                         "int units = getUnits(is);", "getMaxUnits()"));
@@ -251,28 +253,32 @@ public class MixinWiringTest {
                         "inputMold.addUnits(inputStack, inputUnits + 1);",
                         "if (sourceUnits - 1 <= 0)",
                         "int leftover = sourceUnits - unitsAdded;",
-                        "((ItemPotteryMoldBase) sourceItem).addUnits(sourceStack, leftover);"));
+                        "((ItemPotteryMoldBase) sourceItem).addUnits(sourceStack, leftover);",
+                        "@Overwrite(remap = true)"));
         REQUIRED.put("gameplay.MixinContainerLiquidVessel",
                 Arrays.asList("ContainerLiquidVessel", "detectAndSendChanges",
                         "int added = Math.min(2, metalAmount);",
                         "addUnits(is, added)",
                         "int remaining = metalAmount - added;",
-                        "nbt.setInteger(\"MetalAmount\", remaining);"));
+                        "nbt.setInteger(\"MetalAmount\", remaining);",
+                        "@Overwrite(remap = true)"));
         REQUIRED.put("gameplay.MixinSlotLiquidVessel",
                 Arrays.asList("SlotLiquidVessel", "isItemValid",
                         "getUnits(itemstack)", "getMaxUnits()",
-                        "itemstack.getItemDamage() == 1"));
+                        "itemstack.getItemDamage() == 1", "@Overwrite(remap = true)"));
         REQUIRED.put("gameplay.MixinTECrucible",
                 Arrays.asList("TECrucible", "updateEntity",
                         "int units = ((ItemPotteryMoldBase) itemToSmelt).getUnits(stackToSmelt);",
                         "if (units > 1)",
                         "((ItemPotteryMoldBase) itemToSmelt).setToMinimumUnits(stackToSmelt);",
                         "((ItemPotteryMoldBase) itemToSmelt).addUnits(stackToSmelt, units - 1);",
-                        "this.addMetal(inputMetal, (short) Math.max(0, units));"));
+                        "this.addMetal(inputMetal, (short) Math.max(0, units));",
+                        "@Overwrite(remap = true)"));
         REQUIRED.put("gameplay.MixinItemMeltedMetal",
                 Arrays.asList("ItemMeltedMetal", "addItemInformation", "onUpdate",
                         "int units = getUnits(is);", "units < getMaxUnits()",
-                        "super.onUpdate(is, world, entity, i, isSelected);"));
+                        "super.onUpdate(is, world, entity, i, isSelected);",
+                        "@Overwrite(remap = true)"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -814,6 +820,8 @@ public class MixinWiringTest {
     public void containerMoldMovesUnitsWithoutPhantomMetal() throws Exception {
         String text = readMixin("gameplay/MixinContainerMold");
         Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the vanilla container override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
         Assert.assertTrue(text.contains("public void detectAndSendChanges()"));
         Assert.assertTrue("the fill must start at the canonical empty row",
                 text.contains("((ItemPotteryMoldBase) is.getItem()).setToMinimumUnits(is);"));
@@ -831,6 +839,10 @@ public class MixinWiringTest {
                 text.contains("if (sourceUnits - 1 <= 0)"));
         Assert.assertTrue("recipe leftovers must use unit arithmetic",
                 text.contains("int leftover = sourceUnits - unitsAdded;"));
+        Assert.assertTrue("the mold copy must describe the unit API",
+                text.contains("Expose the mold through the unit API"));
+        Assert.assertFalse("the copied recipe comment must not describe damage-1 arithmetic",
+                text.contains("Match recipes against one unit"));
         Assert.assertFalse("damage must not be used as a unit count", text.contains("101 -"));
     }
 
@@ -838,7 +850,15 @@ public class MixinWiringTest {
     public void liquidVesselPourConsumesOnlyTheAddedUnits() throws Exception {
         String text = readMixin("gameplay/MixinContainerLiquidVessel");
         Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the vanilla container override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
         Assert.assertTrue(text.contains("public void detectAndSendChanges()"));
+        Assert.assertEquals("each pour branch must use both validity checks", 4,
+                count(text, "isValidMold(input)"));
+        Assert.assertTrue("the base mold gate must use the strict validity path",
+                text.contains("((ItemPotteryMoldBase) (input.getItem())).isValidMold(input)"));
+        Assert.assertTrue("the metal gate must use the strict validity path",
+                text.contains("m.isValidMold(input)"));
         Assert.assertTrue("the first pour must add at most the stored metal",
                 text.contains("int added = Math.min(2, metalAmount);"));
         Assert.assertTrue("the first pour must add the same amount it consumes",
@@ -856,6 +876,8 @@ public class MixinWiringTest {
     public void liquidVesselSlotAcceptsPartlyFilledMoldsByUnits() throws Exception {
         String text = readMixin("gameplay/MixinSlotLiquidVessel");
         Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the vanilla slot override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
         Assert.assertTrue(text.contains("public boolean isItemValid(ItemStack itemstack)"));
         Assert.assertTrue("the slot must read the stored unit count",
                 text.contains("getUnits(itemstack)"));
@@ -869,7 +891,15 @@ public class MixinWiringTest {
     public void crucibleConsumesOneUnitAndStopsCleanly() throws Exception {
         String text = readMixin("gameplay/MixinTECrucible");
         Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the vanilla tile-entity override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
         Assert.assertTrue(text.contains("public void updateEntity()"));
+        Assert.assertEquals("both output gates must use isValidMold", 2,
+                count(text, "isValidMold(storage[1])"));
+        Assert.assertTrue("the metal gate must use the strict validity path",
+                text.contains("currentAlloy.outputType.isValidMold(storage[1])"));
+        Assert.assertTrue("the base mold gate must use the strict validity path",
+                text.contains("((ItemPotteryMoldBase) (storage[1].getItem())).isValidMold(storage[1])"));
         Assert.assertTrue("the crucible must read units before consuming",
                 text.contains("int units = ((ItemPotteryMoldBase) itemToSmelt).getUnits(stackToSmelt);"));
         Assert.assertTrue(text.contains("if (units > 1)"));
@@ -887,6 +917,12 @@ public class MixinWiringTest {
     public void meltedMetalDelegatesToTheBaseUnitArithmetic() throws Exception {
         String text = readMixin("gameplay/MixinItemMeltedMetal");
         Assert.assertEquals(2, count(text, "@Overwrite"));
+        Assert.assertEquals("only the vanilla onUpdate override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue("the vanilla onUpdate override must declare remap",
+                text.contains("@Overwrite(remap = true)\n    public void onUpdate("));
+        Assert.assertFalse("the TFC-internal display override must stay unremapped",
+                text.contains("@Overwrite(remap = true)\n    public void addItemInformation"));
         Assert.assertTrue(text.contains("public void addItemInformation("));
         Assert.assertTrue(text.contains("public void onUpdate(ItemStack is, World world, Entity entity, "
                 + "int i, boolean isSelected)"));
@@ -913,6 +949,10 @@ public class MixinWiringTest {
             Assert.assertTrue(call + " is not used", text.contains(call));
         }
         Assert.assertEquals("every mold method must be overwritten", 8, count(text, "@Overwrite"));
+        Assert.assertEquals("only the vanilla onUpdate override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue("the vanilla onUpdate override must declare remap",
+                text.contains("@Overwrite(remap = true)\n    public void onUpdate("));
         for (String target : Arrays.asList("onUpdate", "getUnits", "getPossibleUnits",
                 "setToMinimumUnits", "addUnits", "setBaseDamage", "setCounter", "setMaxUnits")) {
             Assert.assertTrue(target + " is not overwritten", text.contains(" " + target + "("));
@@ -997,6 +1037,10 @@ public class MixinWiringTest {
     public void sheetMoldAndBlowpipeReadTheBaseUnitCount() throws Exception {
         String sheet = readMixin("gameplay/MixinItemPotterySheetMold");
         Assert.assertEquals(3, count(sheet, "@Overwrite"));
+        Assert.assertEquals("only the vanilla onUpdate override must remap", 1,
+                count(sheet, "@Overwrite(remap = true)"));
+        Assert.assertTrue("the vanilla onUpdate override must declare remap",
+                sheet.contains("@Overwrite(remap = true)\n    public void onUpdate("));
         Assert.assertTrue("the sheet mold must delegate its update to the base class",
                 sheet.contains("super.onUpdate(is, world, entity, i, isSelected)"));
         Assert.assertFalse("the sheet mold must not shift the damage by a hidden counter",

@@ -61,7 +61,7 @@ public abstract class MixinContainerLiquidVessel extends ContainerTFC {
      * @reason The first pour added more units than it consumed and the old
      *         damage arithmetic left the vessel and the mold out of sync.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public void detectAndSendChanges() {
         ItemStack stack = player.inventory.getStackInSlot(bagsSlotNum);
 

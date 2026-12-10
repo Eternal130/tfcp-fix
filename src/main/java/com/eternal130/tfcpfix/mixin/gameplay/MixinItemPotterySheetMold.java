@@ -31,7 +31,7 @@ public abstract class MixinItemPotterySheetMold extends ItemPotteryMold {
      * @reason The subclass row shift duplicated the base shift and could move
      *         a cold mold into a different unit count.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public void onUpdate(ItemStack is, World world, Entity entity, int i, boolean isSelected) {
         super.onUpdate(is, world, entity, i, isSelected);
     }

@@ -30,7 +30,7 @@ public abstract class MixinSlotLiquidVessel {
      * @reason A partly filled item was rejected by raw damage even while it
      *         still had free units.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public boolean isItemValid(ItemStack itemstack) {
         return !solid && (itemstack.getItem() instanceof ItemMeltedMetal
                 && ((ItemPotteryMoldBase) itemstack.getItem()).getUnits(itemstack)

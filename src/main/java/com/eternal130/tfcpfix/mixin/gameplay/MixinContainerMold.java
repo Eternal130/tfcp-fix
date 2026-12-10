@@ -62,7 +62,7 @@ public abstract class MixinContainerMold extends ContainerTFC {
      *         not a unit step. The canonical empty row is written through the
      *         mold API before any remainder is added.
      */
-    @Overwrite
+    @Overwrite(remap = true)
     public void detectAndSendChanges() {
         super.detectAndSendChanges();
         if (lockChanges) {
@@ -112,14 +112,14 @@ public abstract class MixinContainerMold extends ContainerTFC {
 
             if (baseMold != null) {
                 lockChanges = true;
-                // Match recipes against one unit so every metal row matches.
+                // Expose the mold through the unit API while matching recipes.
                 containerInv.setInventorySlotContents(1, baseMold);
                 lockChanges = false;
             }
 
             if (sourceBaseMold != null) {
                 lockChanges = true;
-                // Match recipes against one unit so every metal row matches.
+                // Expose the source through the unit API while matching recipes.
                 containerInv.setInventorySlotContents(0, sourceBaseMold);
                 lockChanges = false;
             }
