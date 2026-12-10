@@ -196,6 +196,13 @@ public class MixinWiringTest {
                 Arrays.asList("GuiSewing", "updateScreen", "completeReady",
                         "slotsLocked", "currentTexture", "GETSTATIC", "PUTSTATIC",
                         "@Unique", "stitchesChanged = false"));
+        REQUIRED.put("gameplay.MixinRecipesLeatherScraps",
+                Arrays.asList("Recipes", "registerKnapPatternNames()V", "registerClothingScrap",
+                        "shortShirtSleeves", "bagPiece", "quiverPiece", "saddlePiece",
+                        "registerToolRecipes()V", "addRecipe", "require = 2"));
+        REQUIRED.put("gameplay.MixinCraftingHandlerScraps",
+                Arrays.asList("CraftingHandler", "onCrafting", "giveItemToPlayer",
+                        "getItemDamage", "damage >= 0", "ordinal = 0", "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -555,6 +562,45 @@ public class MixinWiringTest {
         assertFeatureMixins("gameplay.sewingGui",
                 "gameplay.MixinContainerSewing",
                 "gameplay.client.MixinGuiSewing");
+    }
+
+    @Test
+    public void leatherScrapsOwnsBothMixins() {
+        assertFeatureMixins("gameplay.leatherScraps",
+                "gameplay.MixinRecipesLeatherScraps",
+                "gameplay.MixinCraftingHandlerScraps");
+    }
+
+    @Test
+    public void leatherScrapReturnsArePinned() throws Exception {
+        String recipes = readMixin("gameplay/MixinRecipesLeatherScraps");
+        // The four pieces missing from the scrap table are added once it is built.
+        Assert.assertEquals(4, count(recipes, "Recipes.registerClothingScrap("));
+        Assert.assertTrue(recipes.contains("Recipes.registerClothingScrap(TFCItems.shortShirtSleeves, 2);"));
+        Assert.assertTrue(recipes.contains("Recipes.registerClothingScrap(TFCItems.bagPiece, 4);"));
+        Assert.assertTrue(recipes.contains("Recipes.registerClothingScrap(TFCItems.quiverPiece, 5);"));
+        Assert.assertTrue(recipes.contains("Recipes.registerClothingScrap(TFCItems.saddlePiece, 6);"));
+        Assert.assertEquals(1, count(recipes, "@At(\"TAIL\")"));
+        Assert.assertEquals(1, count(recipes, "registerKnapPatternNames()V"));
+        // The dead vertical bag patterns are skipped by output and shape only.
+        Assert.assertTrue(recipes.contains("TFCItems.bagPiece"));
+        Assert.assertEquals(3, count(recipes, "\"## ##\""));
+        Assert.assertTrue(recipes.contains("getItemDamage()"));
+        Assert.assertEquals(1, count(recipes, "require = 2"));
+        Assert.assertEquals(1, count(recipes, "registerToolRecipes()V"));
+        Assert.assertTrue(recipes.contains("require = 1"));
+    }
+
+    @Test
+    public void scrapHandlerSkipsNegativeDamage() throws Exception {
+        String handler = readMixin("gameplay/MixinCraftingHandlerScraps");
+        Assert.assertTrue(handler.contains(
+                "onCrafting(Lcpw/mods/fml/common/gameevent/PlayerEvent$ItemCraftedEvent;)V"));
+        Assert.assertEquals(1, count(handler, "getItemDamage()"));
+        Assert.assertTrue(handler.contains("damage >= 0"));
+        Assert.assertEquals(1, count(handler, "TFC_Core.giveItemToPlayer("));
+        Assert.assertEquals(1, count(handler, "ordinal = 0"));
+        Assert.assertEquals(1, count(handler, "require = 1"));
     }
 
     @Test

@@ -42,7 +42,9 @@
     "gameplay.MixinRecipesSewingRepairs",
     "gameplay.MixinClothingManagerRepairs",
     "gameplay.MixinRecipesClothingRecipes",
-    "gameplay.MixinContainerSewing"
+    "gameplay.MixinContainerSewing",
+    "gameplay.MixinRecipesLeatherScraps",
+    "gameplay.MixinCraftingHandlerScraps"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",

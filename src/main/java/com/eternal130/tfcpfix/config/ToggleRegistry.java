@@ -184,6 +184,10 @@ public final class ToggleRegistry {
                 "Sewing no longer crashes on missing recipes or broken needles, and the canvas guides update while stitching.",
                 mixin("gameplay.MixinContainerSewing"),
                 mixin("gameplay.client.MixinGuiSewing")));
+        features.add(Feature.of("gameplay.leatherScraps", "gameplay",
+                "Cutting leather clothing and bags returns the correct scraps, and the duplicate bag pattern no longer crafts boot soles.",
+                mixin("gameplay.MixinRecipesLeatherScraps"),
+                mixin("gameplay.MixinCraftingHandlerScraps")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
