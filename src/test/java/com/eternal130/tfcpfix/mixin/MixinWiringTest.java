@@ -313,7 +313,8 @@ public class MixinWiringTest {
                         "instanceof ItemCustomBucketMilk", "TFCItems;woodenBucketMilk",
                         "@Local(index = 5)"));
         REQUIRED.put("gameplay.MixinEntityItemTFC",
-                Arrays.asList("EntityItemTFC", "instanceof ISmashable", "canSmash",
+                Arrays.asList("EntityItemTFC", "CeramicBucketSmash.isBucketItem(",
+                        "instanceof ISmashable", "canSmash(stack)",
                         "isImmuneToFire", "@At(\"RETURN\")", "<init>"));
         REQUIRED.put("gameplay.MixinPlayerInteractHandler",
                 Arrays.asList("PlayerInteractHandler", "handleDrinkingWater",
@@ -1153,7 +1154,7 @@ public class MixinWiringTest {
     }
 
     @Test
-    public void ceramicBucketFireImmunityRequiresCanSmash() throws Exception {
+    public void ceramicBucketFireImmunityIsLimitedToTheBucketFamily() throws Exception {
         String text = readMixin("gameplay/MixinEntityItemTFC");
         Assert.assertTrue(text.contains("EntityItemTFC"));
         Assert.assertTrue(text.contains("instanceof ISmashable"));
@@ -1162,6 +1163,22 @@ public class MixinWiringTest {
         Assert.assertTrue(text.contains("@At(\"RETURN\")"));
         Assert.assertTrue(text.contains("<init>"));
         Assert.assertTrue(text.contains("@Inject"));
+        Assert.assertTrue("only the four bucket classes may use the canSmash gate",
+                text.contains("CeramicBucketSmash.isBucketItem(item)"));
+        Assert.assertTrue("non-bucket smashable items must keep blanket immunity",
+                text.contains("!CeramicBucketSmash.isBucketItem(item)"));
+        Assert.assertFalse("the canSmash gate must not apply to every smashable item",
+                text.contains("this.isImmuneToFire = ((ISmashable) item).canSmash(stack)"));
+        Assert.assertTrue("non-smashable items must stay non-immune",
+                text.contains("this.isImmuneToFire = false;"));
+
+        String helper = readGameplay("CeramicBucketSmash");
+        Assert.assertTrue(helper.contains("public static boolean isBucketItem(Item item)"));
+        for (String name : Arrays.asList("ItemCustomBucket", "ItemCustomBucketMilk",
+                "ItemCustomBucketHoney", "ItemPlasterBucket")) {
+            Assert.assertTrue(name + " is missing from isBucketItem",
+                    helper.matches("(?s).*instanceof\\s+" + name + "\\b.*"));
+        }
     }
 
     @Test
@@ -1382,6 +1399,12 @@ public class MixinWiringTest {
     private static String readMixin(String relativeName) throws Exception {
         Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/mixin/"
                 + relativeName + ".java");
+        Assert.assertTrue(source + " is missing", Files.exists(source));
+        return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+    }
+
+    private static String readGameplay(String name) throws Exception {
+        Path source = Paths.get("src/main/java/com/eternal130/tfcpfix/gameplay/" + name + ".java");
         Assert.assertTrue(source + " is missing", Files.exists(source));
         return new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
     }

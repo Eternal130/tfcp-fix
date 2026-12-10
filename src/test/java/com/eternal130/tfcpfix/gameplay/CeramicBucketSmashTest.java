@@ -4,8 +4,13 @@ import java.lang.reflect.Field;
 import java.util.Random;
 
 import com.dunk.tfc.Handlers.Network.ItemPotterySmashPacket;
+import com.dunk.tfc.Items.Tools.ItemCustomBucket;
+import com.dunk.tfc.Items.Tools.ItemCustomBucketHoney;
+import com.dunk.tfc.Items.Tools.ItemCustomBucketMilk;
+import com.dunk.tfc.Items.Tools.ItemPlasterBucket;
 import com.dunk.tfc.api.TFCItems;
 
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
@@ -75,6 +80,21 @@ public class CeramicBucketSmashTest {
         Assert.assertFalse("null item must not smash", CeramicBucketSmash.isCeramicBucket(null));
         Assert.assertFalse("null stack must not smash", CeramicBucketSmash.canSmash(null));
         Assert.assertFalse("unknown item must not smash", CeramicBucketSmash.isCeramicBucket(new Item()));
+    }
+
+    @Test
+    public void bucketFamilyCheckCoversTheFourSharedClasses() {
+        Assert.assertTrue("shared bucket class",
+                CeramicBucketSmash.isBucketItem(new ItemCustomBucket(Blocks.air)));
+        Assert.assertTrue("milk bucket class",
+                CeramicBucketSmash.isBucketItem(new ItemCustomBucketMilk()));
+        Assert.assertTrue("honey bucket class",
+                CeramicBucketSmash.isBucketItem(new ItemCustomBucketHoney()));
+        Assert.assertTrue("plaster bucket class",
+                CeramicBucketSmash.isBucketItem(new ItemPlasterBucket()));
+        Assert.assertFalse("plain item is not a bucket",
+                CeramicBucketSmash.isBucketItem(new Item()));
+        Assert.assertFalse("null item is not a bucket", CeramicBucketSmash.isBucketItem(null));
     }
 
     @Test

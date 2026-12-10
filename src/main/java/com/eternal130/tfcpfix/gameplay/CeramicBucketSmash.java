@@ -4,6 +4,10 @@ import java.util.Random;
 
 import com.dunk.tfc.Core.TFC_Sounds;
 import com.dunk.tfc.Handlers.Network.ItemPotterySmashPacket;
+import com.dunk.tfc.Items.Tools.ItemCustomBucket;
+import com.dunk.tfc.Items.Tools.ItemCustomBucketHoney;
+import com.dunk.tfc.Items.Tools.ItemCustomBucketMilk;
+import com.dunk.tfc.Items.Tools.ItemPlasterBucket;
 import com.dunk.tfc.TerraFirmaCraft;
 import com.dunk.tfc.api.TFCBlocks;
 import com.dunk.tfc.api.TFCItems;
@@ -44,6 +48,18 @@ public final class CeramicBucketSmash {
     /** Whether the stack is a ceramic bucket that may break on landing. */
     public static boolean canSmash(ItemStack stack) {
         return stack != null && isCeramicBucket(stack.getItem());
+    }
+
+    /**
+     * Whether the item belongs to one of the four shared bucket classes whose
+     * smash interface is added by this feature. Wooden buckets use the same
+     * classes, so a class check alone cannot decide whether a bucket smashes.
+     */
+    public static boolean isBucketItem(Item item) {
+        return item instanceof ItemCustomBucket
+                || item instanceof ItemCustomBucketMilk
+                || item instanceof ItemCustomBucketHoney
+                || item instanceof ItemPlasterBucket;
     }
 
     /**

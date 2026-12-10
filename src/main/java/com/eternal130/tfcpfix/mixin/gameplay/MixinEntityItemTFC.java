@@ -2,8 +2,10 @@ package com.eternal130.tfcpfix.mixin.gameplay;
 
 import com.dunk.tfc.Entities.EntityItemTFC;
 import com.dunk.tfc.api.Interfaces.ISmashable;
+import com.eternal130.tfcpfix.gameplay.CeramicBucketSmash;
 
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
@@ -13,9 +15,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Entity items became fire immune for every {@link ISmashable} item. Wooden
- * buckets share the bucket item classes and are now smashable types too, so
- * only items that would actually break on landing may keep the immunity.
+ * Entity items were fire immune for every {@link ISmashable} item. The bucket
+ * Mixins add that interface to the shared wooden/ceramic bucket classes, so
+ * wooden buckets would gain immunity too. Only the four bucket classes are
+ * gated by canSmash; every other smashable item keeps the blanket immunity.
  */
 @Mixin(value = EntityItemTFC.class, remap = false)
 public abstract class MixinEntityItemTFC extends EntityItem {
@@ -25,8 +28,8 @@ public abstract class MixinEntityItemTFC extends EntityItem {
 
     /**
      * Re-evaluates the constructor's fire immunity after the original item
-     * check, so a wooden bucket is not protected just because its class is
-     * smashable.
+     * check. Non-bucket smashable items stay immune, while the shared bucket
+     * classes only stay immune when they can smash.
      */
     @Inject(
             method = "<init>(Lnet/minecraft/world/World;DDDLnet/minecraft/item/ItemStack;)V",
@@ -35,10 +38,10 @@ public abstract class MixinEntityItemTFC extends EntityItem {
             require = 1)
     private void tfcpfix$gateFireImmunity(World world, double x, double y, double z,
             ItemStack stack, CallbackInfo ci) {
-        boolean smashable = stack != null && stack.getItem() != null
-                && stack.getItem() instanceof ISmashable;
-        if (smashable) {
-            this.isImmuneToFire = ((ISmashable) stack.getItem()).canSmash(stack);
+        Item item = stack == null ? null : stack.getItem();
+        if (item instanceof ISmashable) {
+            this.isImmuneToFire = !CeramicBucketSmash.isBucketItem(item)
+                    || ((ISmashable) item).canSmash(stack);
         } else {
             this.isImmuneToFire = false;
         }
