@@ -279,6 +279,34 @@ public class MixinWiringTest {
                         "int units = getUnits(is);", "units < getMaxUnits()",
                         "super.onUpdate(is, world, entity, i, isSelected);",
                         "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinItemCustomBucket",
+                Arrays.asList("ItemCustomBucket", "implements ISmashable",
+                        "canSmash", "onSmashed", "smashAnimate",
+                        "CeramicBucketSmash.canSmash(", "onUpdate", "setItemDamage(0)"));
+        REQUIRED.put("gameplay.MixinItemCustomBucketMilk",
+                Arrays.asList("ItemCustomBucketMilk", "implements ISmashable",
+                        "canSmash", "onSmashed", "smashAnimate",
+                        "onEaten", "createTag(is, 20f)",
+                        "new ItemStack(TFCItems.clayBucketEmpty)",
+                        "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinItemCustomBucketHoney",
+                Arrays.asList("ItemCustomBucketHoney", "implements ISmashable",
+                        "canSmash", "onSmashed", "smashAnimate",
+                        "CeramicBucketSmash.smashAnimate("));
+        REQUIRED.put("gameplay.MixinItemPlasterBucket",
+                Arrays.asList("ItemPlasterBucket", "implements ISmashable",
+                        "canSmash", "onSmashed", "smashAnimate",
+                        "CeramicBucketSmash.smashAnimate("));
+        REQUIRED.put("gameplay.MixinRecipesKilnBucket",
+                Arrays.asList("Recipes", "registerKilnRecipes", "clayBucketEmpty",
+                        "setItemDamage(0)"));
+        REQUIRED.put("gameplay.MixinTEBarrelMilk",
+                Arrays.asList("TEBarrel", "updateEntity",
+                        "instanceof ItemCustomBucketMilk", "TFCItems;woodenBucketMilk",
+                        "@Local(index = 5)"));
+        REQUIRED.put("gameplay.MixinEntityItemTFC",
+                Arrays.asList("EntityItemTFC", "instanceof ISmashable", "canSmash",
+                        "isImmuneToFire", "@At(\"RETURN\")", "<init>"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -1056,6 +1084,93 @@ public class MixinWiringTest {
                 blowpipe.contains("int units = getUnits(is);"));
         Assert.assertTrue("the blowpipe must show the configured maximum",
                 blowpipe.contains("getMaxUnits()"));
+    }
+
+    @Test
+    public void ceramicBucketsOwnsTheSevenMixins() {
+        assertFeatureMixins("gameplay.ceramicBuckets",
+                "gameplay.MixinItemCustomBucket",
+                "gameplay.MixinItemCustomBucketMilk",
+                "gameplay.MixinItemCustomBucketHoney",
+                "gameplay.MixinItemPlasterBucket",
+                "gameplay.MixinRecipesKilnBucket",
+                "gameplay.MixinTEBarrelMilk",
+                "gameplay.MixinEntityItemTFC");
+        Feature feature = ToggleRegistry.byKey("gameplay.ceramicBuckets");
+        Assert.assertEquals("Ceramic buckets smash on landing, stack as normal empty buckets "
+                + "and carry milk freshness.", feature.description());
+    }
+
+    @Test
+    public void ceramicBucketMixinsAddTheSmashContract() throws Exception {
+        for (String name : Arrays.asList("MixinItemCustomBucket", "MixinItemCustomBucketMilk",
+                "MixinItemCustomBucketHoney", "MixinItemPlasterBucket")) {
+            String text = readMixin("gameplay/" + name);
+            Assert.assertTrue(name + " must implement ISmashable", text.contains("implements ISmashable"));
+            Assert.assertTrue(name + " must delegate canSmash", text.contains("CeramicBucketSmash.canSmash("));
+            Assert.assertTrue(name + " must delegate onSmashed", text.contains("CeramicBucketSmash.onSmashed("));
+            Assert.assertTrue(name + " must delegate smashAnimate", text.contains("CeramicBucketSmash.smashAnimate("));
+        }
+    }
+
+    @Test
+    public void ceramicBucketMilkKeepsFreshnessAndReturnsMetaZero() throws Exception {
+        String text = readMixin("gameplay/MixinItemCustomBucketMilk");
+        Assert.assertEquals(1, count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains("public ItemStack onEaten("));
+        Assert.assertTrue("an old milk bucket must get the default freshness tag",
+                text.contains("createTag(is, 20f)"));
+        Assert.assertTrue(text.contains("new ItemStack(TFCItems.clayBucketEmpty)"));
+        Assert.assertFalse("the empty bucket must not carry legacy damage 1",
+                text.contains("clayBucketEmpty, 1, 1"));
+        Assert.assertTrue("the empty wooden bucket path must stay",
+                text.contains("new ItemStack(TFCItems.woodenBucketEmpty)"));
+    }
+
+    @Test
+    public void ceramicBucketFireImmunityRequiresCanSmash() throws Exception {
+        String text = readMixin("gameplay/MixinEntityItemTFC");
+        Assert.assertTrue(text.contains("EntityItemTFC"));
+        Assert.assertTrue(text.contains("instanceof ISmashable"));
+        Assert.assertTrue(text.contains("canSmash(stack)"));
+        Assert.assertTrue(text.contains("isImmuneToFire"));
+        Assert.assertTrue(text.contains("@At(\"RETURN\")"));
+        Assert.assertTrue(text.contains("<init>"));
+        Assert.assertTrue(text.contains("@Inject"));
+    }
+
+    @Test
+    public void kilnBucketOutputAndBarrelMilkArePinned() throws Exception {
+        String recipes = readMixin("gameplay/MixinRecipesKilnBucket");
+        Assert.assertTrue(recipes.contains("registerKilnRecipes"));
+        Assert.assertTrue(recipes.contains("TFCItems.clayBucketEmpty"));
+        Assert.assertTrue(recipes.contains("setItemDamage(0)"));
+        Assert.assertTrue(recipes.contains("KilnCraftingManager"));
+        Assert.assertTrue(recipes.contains("addRecipe"));
+
+        String barrel = readMixin("gameplay/MixinTEBarrelMilk");
+        Assert.assertTrue(barrel.contains("updateEntity"));
+        Assert.assertTrue(barrel.contains("instanceof ItemCustomBucketMilk"));
+        Assert.assertTrue(barrel.contains("getItem"));
+        Assert.assertTrue("the unique wooden milk field access is the anchor",
+                barrel.contains("TFCItems;woodenBucketMilk"));
+        Assert.assertTrue(barrel.contains("value = \"FIELD\""));
+        Assert.assertTrue("the captured container local is the bucket stack",
+                barrel.contains("@Local(index = 5)"));
+        Assert.assertTrue("the vanilla method selector must remap",
+                barrel.contains("remap = true"));
+    }
+
+    @Test
+    public void ceramicBucketOnUpdateHasNoOverwriteOnAnInheritedMethod() throws Exception {
+        String text = readMixin("gameplay/MixinItemCustomBucket");
+        Assert.assertTrue("the legacy bucket row must normalize in onUpdate",
+                text.contains("public void onUpdate(ItemStack"));
+        Assert.assertTrue(text.contains("setItemDamage(0)"));
+        Assert.assertFalse("ItemCustomBucket does not declare onUpdate, so @Overwrite would fail",
+                text.contains("@Overwrite"));
+        Assert.assertTrue("the mixin must sit in the ItemTerra hierarchy so reobf maps onUpdate",
+                text.contains("extends ItemTerra"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

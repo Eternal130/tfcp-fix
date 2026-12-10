@@ -203,6 +203,15 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinSlotLiquidVessel"),
                 mixin("gameplay.MixinTECrucible"),
                 mixin("gameplay.MixinItemMeltedMetal")));
+        features.add(Feature.of("gameplay.ceramicBuckets", "gameplay",
+                "Ceramic buckets smash on landing, stack as normal empty buckets and carry milk freshness.",
+                mixin("gameplay.MixinItemCustomBucket"),
+                mixin("gameplay.MixinItemCustomBucketMilk"),
+                mixin("gameplay.MixinItemCustomBucketHoney"),
+                mixin("gameplay.MixinItemPlasterBucket"),
+                mixin("gameplay.MixinRecipesKilnBucket"),
+                mixin("gameplay.MixinTEBarrelMilk"),
+                mixin("gameplay.MixinEntityItemTFC")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

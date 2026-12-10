@@ -54,7 +54,14 @@
     "gameplay.MixinContainerLiquidVessel",
     "gameplay.MixinSlotLiquidVessel",
     "gameplay.MixinTECrucible",
-    "gameplay.MixinItemMeltedMetal"
+    "gameplay.MixinItemMeltedMetal",
+    "gameplay.MixinItemCustomBucket",
+    "gameplay.MixinItemCustomBucketMilk",
+    "gameplay.MixinItemCustomBucketHoney",
+    "gameplay.MixinItemPlasterBucket",
+    "gameplay.MixinRecipesKilnBucket",
+    "gameplay.MixinTEBarrelMilk",
+    "gameplay.MixinEntityItemTFC"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
