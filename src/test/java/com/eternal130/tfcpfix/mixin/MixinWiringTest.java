@@ -184,6 +184,10 @@ public class MixinWiringTest {
                 Arrays.asList("ClothingManager", "removeRepairRecipes", "RepairRecipeRegistry",
                         "tfcpfix$repairs$", "CopyOnWriteArrayList",
                         "SewingRepairs", "removeRepairRecipesFrom"));
+        REQUIRED.put("gameplay.MixinRecipesClothingRecipes",
+                Arrays.asList("Recipes", "registerClothingRecipes", "BEARFUR", "WOLFFUR",
+                        "shortShirtSleeves", "shirtBody", "cottonShorts", "cottonCloth",
+                        "ordinal = 1", "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -505,6 +509,35 @@ public class MixinWiringTest {
                 coracle.contains("GL11.glEnable(GL11.GL_LIGHTING)"));
         Assert.assertTrue("the coracle restore does not guard the GL write",
                 coracle.contains("RenderThreads.isClientThread()"));
+    }
+
+    @Test
+    public void clothingRecipeDataFixesArePinned() throws Exception {
+        String text = readMixin("gameplay/MixinRecipesClothingRecipes");
+        // Boots: the boots-array BEARFUR and WOLFFUR reads are swapped back.
+        Assert.assertEquals(1, count(text, "ClothingEnum;BEARFUR:"));
+        Assert.assertEquals(1, count(text, "return ClothingEnum.WOLFFUR;"));
+        Assert.assertEquals(1, count(text, "ClothingEnum;WOLFFUR:"));
+        Assert.assertEquals(1, count(text, "return ClothingEnum.BEARFUR;"));
+        // Sleeveless: both shortShirtSleeves index receivers become shirtBody.
+        Assert.assertEquals(2, count(text, "TFCItems;shortShirtSleeves:"));
+        Assert.assertEquals(2, count(text, "return TFCItems.shirtBody;"));
+        Assert.assertEquals(1, count(text, "ordinal = 4"));
+        Assert.assertEquals(1, count(text, "ordinal = 5"));
+        // Cotton: the repair-patch input becomes cottonCloth.
+        Assert.assertEquals(1, count(text, "TFCItems;cottonShorts:"));
+        Assert.assertEquals(1, count(text, "return TFCItems.cottonCloth;"));
+        // Every fix declares its own require and stays in the no-arg registration.
+        Assert.assertEquals(5, count(text, "require = 1"));
+        Assert.assertEquals(5, count(text, "registerClothingRecipes()V"));
+    }
+
+    @Test
+    public void sewingRepairsOwnsAllThreeMixins() {
+        assertFeatureMixins("gameplay.sewingRepairs",
+                "gameplay.MixinRecipesSewingRepairs",
+                "gameplay.MixinClothingManagerRepairs",
+                "gameplay.MixinRecipesClothingRecipes");
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

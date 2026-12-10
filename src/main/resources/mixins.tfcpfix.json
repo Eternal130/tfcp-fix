@@ -40,7 +40,8 @@
     "performance.MixinTEWoodConstruct",
     "performance.MixinBlockWoodConstructCollision",
     "gameplay.MixinRecipesSewingRepairs",
-    "gameplay.MixinClothingManagerRepairs"
+    "gameplay.MixinClothingManagerRepairs",
+    "gameplay.MixinRecipesClothingRecipes"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",

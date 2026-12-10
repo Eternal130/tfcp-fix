@@ -178,7 +178,8 @@ public final class ToggleRegistry {
         features.add(Feature.of("gameplay.sewingRepairs", "gameplay",
                 "Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.",
                 mixin("gameplay.MixinRecipesSewingRepairs"),
-                mixin("gameplay.MixinClothingManagerRepairs")));
+                mixin("gameplay.MixinClothingManagerRepairs"),
+                mixin("gameplay.MixinRecipesClothingRecipes")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
