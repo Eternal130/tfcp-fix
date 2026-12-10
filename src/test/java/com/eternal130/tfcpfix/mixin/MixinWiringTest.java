@@ -188,6 +188,14 @@ public class MixinWiringTest {
                 Arrays.asList("Recipes", "registerClothingRecipes", "BEARFUR", "WOLFFUR",
                         "shortShirtSleeves", "shirtBody", "cottonShorts", "cottonCloth",
                         "ordinal = 1", "require = 1"));
+        REQUIRED.put("gameplay.MixinContainerSewing",
+                Arrays.asList("ContainerSewing", "slotClick", "@Overwrite(remap = true)",
+                        "checkForRecipe", "getRecipe", "checkForRecipeSelf",
+                        "-5023", "-5025", "-5026", "ironNeedle", "clientGUI"));
+        REQUIRED.put("gameplay.client.MixinGuiSewing",
+                Arrays.asList("GuiSewing", "updateScreen", "completeReady",
+                        "slotsLocked", "currentTexture", "GETSTATIC", "PUTSTATIC",
+                        "@Unique", "stitchesChanged = false"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -540,6 +548,46 @@ public class MixinWiringTest {
                 "gameplay.MixinRecipesSewingRepairs",
                 "gameplay.MixinClothingManagerRepairs",
                 "gameplay.MixinRecipesClothingRecipes");
+    }
+
+    @Test
+    public void sewingGuiOwnsBothMixins() {
+        assertFeatureMixins("gameplay.sewingGui",
+                "gameplay.MixinContainerSewing",
+                "gameplay.client.MixinGuiSewing");
+    }
+
+    @Test
+    public void sewingGuiGuardsArePinned() throws Exception {
+        String container = readMixin("gameplay/MixinContainerSewing");
+        // getRecipe, checkForRecipe and the vanilla slotClick override.
+        Assert.assertEquals(3, count(container, "@Overwrite"));
+        Assert.assertEquals(1, count(container, "@Overwrite(remap = true)"));
+        Assert.assertTrue(container.contains(
+                "super.slotClick(p_75144_1_, p_75144_2_, p_75144_3_, p_75144_4_)"));
+        // The -1 recipe index never reaches getRecipeByIndex.
+        Assert.assertTrue(container.contains("if (index < 0)"));
+        Assert.assertTrue(container.contains("recipeIndex < 0 ? null"));
+        // A queued click after the needle broke or the cursor cleared is a no-op.
+        Assert.assertEquals(2, count(container, "needle == null"));
+        // A spent iron needle becomes unstrung instead of dying on the next stitch.
+        Assert.assertTrue(container.contains("new ItemStack(TFCItems.ironNeedle, 1, 0)"));
+        Assert.assertTrue(container.contains("clientGUI.reset()"));
+
+        String gui = readMixin("gameplay/client/MixinGuiSewing");
+        // updateScreen (vanilla override) and reset.
+        Assert.assertEquals(2, count(gui, "@Overwrite"));
+        Assert.assertEquals(1, count(gui, "@Overwrite(remap = true)"));
+        // The live-validation state machine and the reset clearing all three flags.
+        Assert.assertTrue(gui.contains("hasStitches != slotsLocked"));
+        Assert.assertTrue(gui.contains("results != null"));
+        Assert.assertEquals(2, count(gui, "stitchesChanged = false"));
+        Assert.assertTrue(gui.contains("completeReady = false"));
+        Assert.assertTrue(gui.contains("slotsLocked = false"));
+        // The shared static canvas handle becomes per-GUI state.
+        Assert.assertEquals(1, count(gui, "Opcodes.GETSTATIC"));
+        Assert.assertEquals(1, count(gui, "Opcodes.PUTSTATIC"));
+        Assert.assertTrue(gui.contains("tfcpfix$currentTexture"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

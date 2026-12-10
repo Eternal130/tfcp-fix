@@ -41,7 +41,8 @@
     "performance.MixinBlockWoodConstructCollision",
     "gameplay.MixinRecipesSewingRepairs",
     "gameplay.MixinClothingManagerRepairs",
-    "gameplay.MixinRecipesClothingRecipes"
+    "gameplay.MixinRecipesClothingRecipes",
+    "gameplay.MixinContainerSewing"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
@@ -86,7 +87,8 @@
     "performance.client.MixinPlankHighlightCull",
     "performance.client.MixinRenderRoofCull",
     "performance.client.MixinRenderClothingRescale",
-    "performance.client.MixinTESRCoracleLighting"
+    "performance.client.MixinTESRCoracleLighting",
+    "gameplay.client.MixinGuiSewing"
   ],
   "injectors": {
     "defaultRequire": 1,

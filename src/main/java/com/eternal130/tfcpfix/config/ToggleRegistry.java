@@ -180,6 +180,10 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinRecipesSewingRepairs"),
                 mixin("gameplay.MixinClothingManagerRepairs"),
                 mixin("gameplay.MixinRecipesClothingRecipes")));
+        features.add(Feature.of("gameplay.sewingGui", "gameplay",
+                "Sewing no longer crashes on missing recipes or broken needles, and the canvas guides update while stitching.",
+                mixin("gameplay.MixinContainerSewing"),
+                mixin("gameplay.client.MixinGuiSewing")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
