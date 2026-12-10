@@ -21,7 +21,8 @@ public class MixinRecipesKilnBucket {
             at = @At(
                     value = "INVOKE",
                     target = "Lcom/dunk/tfc/api/Crafting/KilnCraftingManager;addRecipe(Lcom/dunk/tfc/api/Crafting/KilnRecipe;)V",
-                    remap = false))
+                    remap = false),
+            remap = false)
     private static void tfcpfix$zeroFiredBucketMeta(KilnCraftingManager manager, KilnRecipe recipe) {
         if (recipe != null && recipe.result != null
                 && recipe.result.getItem() == TFCItems.clayBucketEmpty) {

@@ -17,9 +17,16 @@ import org.junit.Test;
 public class CeramicBucketSmashTest {
     private Item[] ceramicBuckets;
     private Item woodenBucket;
+    private Item[] originalClayBuckets;
+    private Item originalWoodenBucket;
 
     @Before
     public void installBucketItems() {
+        originalClayBuckets = new Item[] {
+                TFCItems.clayBucketEmpty, TFCItems.clayBucketWater, TFCItems.clayBucketSaltWater,
+                TFCItems.clayBucketMilk, TFCItems.clayBucketPlaster, TFCItems.clayBucketGypsum,
+                TFCItems.clayBucketVinegar, TFCItems.clayBucketPitch, TFCItems.clayBucketHoney};
+        originalWoodenBucket = TFCItems.woodenBucketEmpty;
         ceramicBuckets = new Item[] {
                 new Item(), new Item(), new Item(), new Item(), new Item(),
                 new Item(), new Item(), new Item(), new Item()};
@@ -38,16 +45,18 @@ public class CeramicBucketSmashTest {
 
     @After
     public void clearBucketItems() {
-        TFCItems.clayBucketEmpty = null;
-        TFCItems.clayBucketWater = null;
-        TFCItems.clayBucketSaltWater = null;
-        TFCItems.clayBucketMilk = null;
-        TFCItems.clayBucketPlaster = null;
-        TFCItems.clayBucketGypsum = null;
-        TFCItems.clayBucketVinegar = null;
-        TFCItems.clayBucketPitch = null;
-        TFCItems.clayBucketHoney = null;
-        TFCItems.woodenBucketEmpty = null;
+        // Restore the sentinels exactly; null fields would make
+        // isCeramicBucket(null) true for a later test.
+        TFCItems.clayBucketEmpty = originalClayBuckets[0];
+        TFCItems.clayBucketWater = originalClayBuckets[1];
+        TFCItems.clayBucketSaltWater = originalClayBuckets[2];
+        TFCItems.clayBucketMilk = originalClayBuckets[3];
+        TFCItems.clayBucketPlaster = originalClayBuckets[4];
+        TFCItems.clayBucketGypsum = originalClayBuckets[5];
+        TFCItems.clayBucketVinegar = originalClayBuckets[6];
+        TFCItems.clayBucketPitch = originalClayBuckets[7];
+        TFCItems.clayBucketHoney = originalClayBuckets[8];
+        TFCItems.woodenBucketEmpty = originalWoodenBucket;
     }
 
     @Test

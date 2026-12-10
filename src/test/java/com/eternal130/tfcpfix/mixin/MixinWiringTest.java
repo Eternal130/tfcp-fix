@@ -1147,6 +1147,8 @@ public class MixinWiringTest {
         Assert.assertTrue(recipes.contains("setItemDamage(0)"));
         Assert.assertTrue(recipes.contains("KilnCraftingManager"));
         Assert.assertTrue(recipes.contains("addRecipe"));
+        Assert.assertTrue("the TFC recipe selectors must stay unremapped",
+                recipes.contains("remap = false"));
 
         String barrel = readMixin("gameplay/MixinTEBarrelMilk");
         Assert.assertTrue(barrel.contains("updateEntity"));
@@ -1159,6 +1161,13 @@ public class MixinWiringTest {
                 barrel.contains("@Local(index = 5)"));
         Assert.assertTrue("the vanilla method selector must remap",
                 barrel.contains("remap = true"));
+        Assert.assertTrue("a milk bucket must return its own item so the comparison is true",
+                barrel.contains("? fullContainer.getItem()"));
+        Assert.assertTrue("a non-milk bucket must return null so the comparison is false",
+                barrel.contains(": null;"));
+        Assert.assertFalse("the handler must not substitute the wooden milk constant",
+                barrel.contains("? TFCItems.woodenBucketMilk")
+                        || barrel.contains(": fullContainer.getItem()"));
     }
 
     @Test
