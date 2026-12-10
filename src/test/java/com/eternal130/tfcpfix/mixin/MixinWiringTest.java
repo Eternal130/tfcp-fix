@@ -213,12 +213,17 @@ public class MixinWiringTest {
                         "MetalUnitMath.units(", "MetalUnitMath.isHotRow(",
                         "MetalUnitMath.emptyDamage(", "MetalUnitMath.addedUnits(",
                         "MetalUnitMath.damageAfterAdd(", "MetalUnitMath.maxDamage(",
-                        "boolean hot = TFC_ItemHeat.hasTemp(i)",
+                        "boolean hot = TFC_ItemHeat.isCookable(i) > 0",
+                        "&& TFC_ItemHeat.hasTemp(i)",
+                        "TFC_ItemHeat.isCookable(is) > 0",
                         "TFC_ItemHeat.getTemp(i) >= TFC_ItemHeat.isCookable(i)",
                         "boolean effectiveHotFull = isHotFull(i)",
                         "hot && MetalUnitMath.isHotRow(damage, baseDamage, counter)",
+                        "public int getPossibleUnits(ItemStack i)",
+                        "return maxUnits - MetalUnitMath.units(i.getItemDamage(), baseDamage, counter, maxUnits,",
+                        "isHotFull(i));",
                         "else if (hot && !isHotFull(is))",
-                        "onUpdate", "getUnits", "setToMinimumUnits", "addUnits",
+                        "onUpdate", "getUnits", "getPossibleUnits", "setToMinimumUnits", "addUnits",
                         "updateMaxDamage", "setBaseDamage", "setCounter", "setMaxUnits"));
         REQUIRED.put("gameplay.MixinItemPotteryBase",
                 Arrays.asList("ItemPotteryBase", "onSmashed", "canSmash",
@@ -780,9 +785,9 @@ public class MixinWiringTest {
                 "MetalUnitMath.damageAfterAdd(", "MetalUnitMath.maxDamage(")) {
             Assert.assertTrue(call + " is not used", text.contains(call));
         }
-        Assert.assertEquals("every mold method must be overwritten", 7, count(text, "@Overwrite"));
-        for (String target : Arrays.asList("onUpdate", "getUnits", "setToMinimumUnits", "addUnits",
-                "setBaseDamage", "setCounter", "setMaxUnits")) {
+        Assert.assertEquals("every mold method must be overwritten", 8, count(text, "@Overwrite"));
+        for (String target : Arrays.asList("onUpdate", "getUnits", "getPossibleUnits",
+                "setToMinimumUnits", "addUnits", "setBaseDamage", "setCounter", "setMaxUnits")) {
             Assert.assertTrue(target + " is not overwritten", text.contains(" " + target + "("));
         }
         // The full row shifts up only while hot, and the marker is the only
@@ -792,21 +797,47 @@ public class MixinWiringTest {
         Assert.assertTrue(text.contains("if (!hot && isHotFull(is))"));
         Assert.assertFalse("the shift must not depend on solid/liquid states",
                 text.contains("hasSolidLiquidStates"));
-        Assert.assertTrue("the minimum-units reset must clear the hot marker",
-                text.indexOf("setToMinimumUnits") < text.indexOf("setHotFull(i, false)"));
+        // Both statements must be inside the reset body, with the marker clear
+        // after the canonical empty damage is written.
+        int resetStart = text.indexOf("public ItemStack setToMinimumUnits");
+        int resetEnd = text.indexOf("public ItemStack addUnits", resetStart);
+        Assert.assertTrue(resetStart >= 0 && resetEnd > resetStart);
+        String resetBody = text.substring(resetStart, resetEnd);
+        int resetDamage = resetBody.indexOf(
+                "i.setItemDamage(MetalUnitMath.emptyDamage(baseDamage, counter, maxUnits, metal));");
+        int resetMarker = resetBody.indexOf("setHotFull(i, false);");
+        Assert.assertTrue("the reset must write the empty row", resetDamage >= 0);
+        Assert.assertTrue("the reset must clear the marker after writing the empty row",
+                resetMarker > resetDamage);
         // A legacy hot full mold saved without the marker is read as hot-full
         // only while heat proves it; a cold 99 stays 99.
+        Assert.assertTrue("the hot read must require a registered heat index",
+                text.contains("boolean hot = TFC_ItemHeat.isCookable(i) > 0"));
         Assert.assertTrue("the hot read must require heat",
-                text.contains("boolean hot = TFC_ItemHeat.hasTemp(i)"));
+                text.contains("&& TFC_ItemHeat.hasTemp(i)"));
         Assert.assertTrue("the hot read must compare the temperature to the cookable point",
                 text.contains("TFC_ItemHeat.getTemp(i) >= TFC_ItemHeat.isCookable(i)"));
+        Assert.assertTrue("the onUpdate heat read must use the item stack and the cookable guard",
+                text.contains("TFC_ItemHeat.isCookable(is) > 0")
+                        && text.contains("&& TFC_ItemHeat.hasTemp(is)"));
         Assert.assertTrue("a hot markerless shared row must read as hot-full",
                 text.contains("boolean effectiveHotFull = isHotFull(i)")
                         && text.contains("|| (hot && MetalUnitMath.isHotRow(damage, baseDamage, counter))"));
-        Assert.assertTrue("the heat heuristic must feed the unit arithmetic",
+        Assert.assertTrue("the heat heuristic must feed the display unit arithmetic",
                 text.contains("maxUnits, effectiveHotFull);"));
         Assert.assertTrue("a hot markerless shared row must adopt the marker",
                 text.contains("else if (hot && !isHotFull(is))"));
+        // The pour gate must stay on the strict marker-only read so a legacy
+        // hot row cannot accept an extra unit or report itself invalid.
+        int gateStart = text.indexOf("public int getPossibleUnits");
+        int gateEnd = text.indexOf("public ItemStack setToMinimumUnits", gateStart);
+        Assert.assertTrue(gateStart >= 0 && gateEnd > gateStart);
+        String gateBody = text.substring(gateStart, gateEnd);
+        Assert.assertTrue("the pour gate must subtract the strict unit count",
+                gateBody.contains("return maxUnits - MetalUnitMath.units(i.getItemDamage(),"
+                        + " baseDamage, counter, maxUnits,"));
+        Assert.assertTrue("the pour gate must read only the hot-full marker",
+                gateBody.contains("isHotFull(i));") && !gateBody.contains("effectiveHotFull"));
     }
 
     @Test

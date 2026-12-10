@@ -55,7 +55,8 @@ public abstract class MixinItemPotteryMoldBase extends ItemPotteryBase {
     @Overwrite
     public void onUpdate(ItemStack is, World world, Entity entity, int i, boolean isSelected) {
         int damage = is.getItemDamage();
-        boolean hot = TFC_ItemHeat.hasTemp(is)
+        boolean hot = TFC_ItemHeat.isCookable(is) > 0
+                && TFC_ItemHeat.hasTemp(is)
                 && TFC_ItemHeat.getTemp(is) >= TFC_ItemHeat.isCookable(is);
         if (damage >= baseDamage && damage < baseDamage + counter) {
             // Only a full mold gets the shifted row, and the marker says so.
@@ -78,7 +79,9 @@ public abstract class MixinItemPotteryMoldBase extends ItemPotteryBase {
     /**
      * Returns the units left in the mold, folding the shared row back onto the
      * full row when the hot-full marker is present, or when the item is still
-     * hot enough to prove a markerless legacy mold is hot-full.
+     * hot enough to prove a markerless legacy mold is hot-full. Pour capacity
+     * deliberately uses {@link #getPossibleUnits(ItemStack)} instead, which
+     * reads only the marker.
      *
      * @author TFCP Fix
      * @reason A cold mold one unit short must not read as a full mold, while a
@@ -87,11 +90,26 @@ public abstract class MixinItemPotteryMoldBase extends ItemPotteryBase {
     @Overwrite
     public int getUnits(ItemStack i) {
         int damage = i.getItemDamage();
-        boolean hot = TFC_ItemHeat.hasTemp(i)
+        boolean hot = TFC_ItemHeat.isCookable(i) > 0
+                && TFC_ItemHeat.hasTemp(i)
                 && TFC_ItemHeat.getTemp(i) >= TFC_ItemHeat.isCookable(i);
         boolean effectiveHotFull = isHotFull(i)
                 || (hot && MetalUnitMath.isHotRow(damage, baseDamage, counter));
         return MetalUnitMath.units(damage, baseDamage, counter, maxUnits, effectiveHotFull);
+    }
+
+    /**
+     * Returns the free capacity using only the strict hot-full marker. The
+     * legacy heat read in {@link #getUnits(ItemStack)} is a display/read
+     * heuristic and must not let a hot legacy row accept an extra unit.
+     *
+     * @author TFCP Fix
+     * @reason The pour gate needs the reference capacity, not the legacy read.
+     */
+    @Overwrite
+    public int getPossibleUnits(ItemStack i) {
+        return maxUnits - MetalUnitMath.units(i.getItemDamage(), baseDamage, counter, maxUnits,
+                isHotFull(i));
     }
 
     /**
