@@ -19,7 +19,7 @@ Crash, stability, data-loss, gameplay and performance fixes for TerraFirmaCraft+
 - Breaking a support beam now drops the same wood type that was placed.
 - Hostile mobs spawn normally again in valid spawn areas.
 - Zero-weight or negative-size items in food-preparation slots are cleared instead of blocking the slot and duplicating bowls.
-- Partial drinks count the sips actually consumed, so a sip of a strong spirit no longer applies the whole bottle's alcohol and cannot kill the player alone. (`crash.alcoholDeath`)
+- Partial drinks count the sips actually consumed, so a sip of a strong spirit no longer applies the whole bottle's alcohol and cannot kill the player alone. A full drink of a very strong spirit is capped to a safe number of sips and leaves the rest in the bottle. (`crash.alcoholDeath`)
 - Creative middle-click pick block now selects the correct hotbar slot, so the picked block can be placed immediately.
 - Detailed blocks and stairs render normally when a shader pack is active instead of appearing black.
 - Grass under leaf litter no longer flips between grass and dirt, and dry grass stays dry while the temperature is at or below freezing.
