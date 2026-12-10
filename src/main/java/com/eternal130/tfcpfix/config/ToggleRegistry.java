@@ -80,8 +80,10 @@ public final class ToggleRegistry {
                 "Zero-weight or invalid food-preparation stacks are cleared instead of blocking the slot.",
                 mixin("crash.MixinTEFoodPrep")));
         features.add(Feature.of("crash.alcoholDeath", "crash",
-                "A sip of a strong spirit no longer applies the whole bottle's alcohol.",
-                mixin("crash.MixinItemAlcohol"), mixin("crash.MixinItemDrinkAccess")));
+                "Partial drinks count the sips actually consumed, so a sip of a strong spirit "
+                        + "no longer applies the whole bottle.",
+                mixin("crash.MixinItemAlcohol"), mixin("crash.MixinItemDrinkAccess"),
+                mixin("crash.MixinItemDrinkSips"), mixin("crash.MixinItemSetupDrinkParts")));
         features.add(Feature.of("crash.pickBlock", "crash",
                 "Creative middle-click pick block selects the correct hotbar slot.",
                 mixin("crash.client.MixinMinecraftPickBlock")));

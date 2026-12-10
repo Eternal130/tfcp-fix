@@ -24,6 +24,8 @@
     "crash.MixinInventoryPlayerTFC",
     "crash.MixinItemAlcohol",
     "crash.MixinItemDrinkAccess",
+    "crash.MixinItemDrinkSips",
+    "crash.MixinItemSetupDrinkParts",
     "crash.MixinTEDetailed",
     "crash.MixinTEFoodPrep",
     "crash.MixinTFC_Climate",

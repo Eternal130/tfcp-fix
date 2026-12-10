@@ -53,8 +53,16 @@ public class MixinWiringTest {
         REQUIRED.put("crash.MixinBlockWoodSupport", Arrays.asList("BlockWoodSupport", "harvestBlock"));
         REQUIRED.put("crash.MixinTFCChunkProviderGenerate", Arrays.asList("TFCChunkProviderGenerate", "getPossibleCreatures"));
         REQUIRED.put("crash.MixinTEFoodPrep", Arrays.asList("TEFoodPrep", "updateEntity"));
-        REQUIRED.put("crash.MixinItemAlcohol", Arrays.asList("ItemAlcohol", "drinking", "fullDrink"));
+        REQUIRED.put("crash.MixinItemAlcohol",
+                Arrays.asList("ItemAlcohol", "drinking", "DrinkSips.cap", "SipsConsumed"));
         REQUIRED.put("crash.MixinItemDrinkAccess", Arrays.asList("ItemDrink", "canDrinkInParts", "tier"));
+        REQUIRED.put("crash.MixinItemDrinkSips",
+                Arrays.asList("ItemDrink", "drinking", "postDrink", "DrinkSips.sips",
+                        "SipsConsumed", "WaterConsumed"));
+        REQUIRED.put("crash.MixinItemSetupDrinkParts",
+                Arrays.asList("ItemSetup", "method = \"setup\"", "@At(\"TAIL\")",
+                        "TFCItems.mead", "TFCItems.milk", "TFCItems.coconutJuice",
+                        "setCanDrinkInParts(true)"));
         REQUIRED.put("crash.client.MixinMinecraftPickBlock", Arrays.asList("Minecraft", "func_147112_ai", "PickBlockHandler"));
         REQUIRED.put("crash.client.MixinTFC_CoreRenderShaders", Arrays.asList("TFC_CoreRender", "renderBlockStairs", "ShadersCompat"));
         REQUIRED.put("crash.client.MixinRenderDetailedShaders", Arrays.asList("RenderDetailed", "renderBlockDetailed", "ShadersCompat"));
@@ -1287,6 +1295,71 @@ public class MixinWiringTest {
         Assert.assertFalse("the milk fix must stay off the drain call", milk.contains("drain("));
         Assert.assertFalse("the drain fix must stay off the milk field",
                 text.contains("woodenBucketMilk"));
+    }
+
+    @Test
+    public void alcoholDeathOwnsTheFourSipsMixins() {
+        assertFeatureMixins("crash.alcoholDeath",
+                "crash.MixinItemAlcohol",
+                "crash.MixinItemDrinkAccess",
+                "crash.MixinItemDrinkSips",
+                "crash.MixinItemSetupDrinkParts");
+        Feature feature = ToggleRegistry.byKey("crash.alcoholDeath");
+        Assert.assertEquals("Partial drinks count the sips actually consumed, "
+                + "so a sip of a strong spirit no longer applies the whole bottle.",
+                feature.description());
+    }
+
+    @Test
+    public void drinkSipsUsesTheSipsConsumedModelAndDropsTheOldWaterKey() throws Exception {
+        String text = readMixin("crash/MixinItemDrinkSips");
+        Assert.assertEquals(2, count(text, "@Overwrite"));
+        Assert.assertTrue(text.contains("protected ItemStack drinking("));
+        Assert.assertTrue(text.contains("protected ItemStack postDrink("));
+        Assert.assertTrue("the drinking body must use the pure sip helper",
+                text.replaceAll("\\s+", " ").contains("DrinkSips.sips(getMaxDamage(is), "
+                        + "is.getItemDamage(), maxSips, canDrinkInParts, volume)"));
+        Assert.assertTrue("the first new-model drink must record the sip count",
+                text.contains("setInteger(\"SipsConsumed\", sips)"));
+        Assert.assertTrue("the old water counter must be removed on first use",
+                text.contains("removeTag(\"WaterConsumed\")"));
+        Assert.assertFalse("the new model must not read the old water counter",
+                text.contains("getInteger(\"WaterConsumed\")"));
+        Assert.assertTrue("postDrink must add the consumed sips to damage",
+                text.contains("is.getItemDamage() "
+                        + "+ is.stackTagCompound.getInteger(\"SipsConsumed\")"));
+        Assert.assertTrue("the remaining stack must clear its sip count",
+                text.contains("removeTag(\"SipsConsumed\")"));
+    }
+
+    @Test
+    public void alcoholCapIsComputedBeforeTheParentDrink() throws Exception {
+        String text = readMixin("crash/MixinItemAlcohol");
+        Assert.assertFalse("the old full-drink flag is gone", text.contains("fullDrink"));
+        Assert.assertTrue("the cap must come from the pure helper",
+                text.contains("DrinkSips.cap(alcoholContent, getVolume())"));
+        int cap = text.indexOf("DrinkSips.cap(alcoholContent, getVolume())");
+        int parent = text.indexOf("super.drinking(");
+        Assert.assertTrue("the cap must precede super.drinking", cap >= 0 && parent > cap);
+        Assert.assertTrue("the alcohol body must read the recorded sips",
+                text.contains("getInteger(\"SipsConsumed\")"));
+        Assert.assertTrue("a partial drink must scale the alcohol by the consumed volume",
+                text.contains("fs.consumeAlcohol(alcoholContent * ((float) deltaDrink / 250f))"));
+    }
+
+    @Test
+    public void setupEnablesTheThreeMissingPartDrinks() throws Exception {
+        String text = readMixin("crash/MixinItemSetupDrinkParts");
+        Assert.assertTrue("the TFC setup method must stay unremapped",
+                text.contains("@Mixin(value = ItemSetup.class, remap = false)"));
+        Assert.assertTrue(text.contains("method = \"setup\""));
+        Assert.assertTrue(text.contains("@At(\"TAIL\")"));
+        Assert.assertEquals("mead, milk and coconut juice must all be enabled",
+                3, count(text, "setCanDrinkInParts(true)"));
+        for (String drink : Arrays.asList("TFCItems.mead", "TFCItems.milk",
+                "TFCItems.coconutJuice")) {
+            Assert.assertTrue(drink + " is not enabled", text.contains(drink));
+        }
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {
