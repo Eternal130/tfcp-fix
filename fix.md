@@ -1,6 +1,6 @@
 # TFCP Fix
 
-Crash, stability, data-loss and performance fixes for TerraFirmaCraft+ 0.89.1.
+Crash, stability, data-loss, gameplay and performance fixes for TerraFirmaCraft+ 0.89.1.
 
 ## Fixes
 
@@ -26,6 +26,13 @@ Crash, stability, data-loss and performance fixes for TerraFirmaCraft+ 0.89.1.
 - Log piles render every log with the correct wood type and no longer write block metadata while rendering. (`performance.logPile`)
 - Quern and bellows use the world lightmap and proper face shading instead of leaking GL state between renderers. (`performance.tesrLighting`)
 - Plank and roof highlights, clothing and the coracle restore the GL state they change, and the item renderers no longer pop a matrix they never pushed when an icon is missing. (`performance.itemRendererMatrix`, `performance.renderStateCull`, `performance.clothingRescale`, `performance.coracleLighting`)
+
+## Gameplay
+
+- (`gameplay.sewingRepairs`) Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.
+- (`gameplay.sewingGui`) Sewing no longer crashes on missing recipes or broken needles, and the canvas guides update while stitching.
+- (`gameplay.leatherScraps`) Cutting leather clothing and bags returns the correct scraps, and the duplicate bag pattern no longer crafts boot soles.
+- (`gameplay.sewingCanvas`) Indexed-colour clothing canvases load with correct transparency so leather, fur and hide patchwork is usable.
 
 ## Performance
 
@@ -70,5 +77,7 @@ Old saves are not migrated. Batch 1 changes saved data only in these cases:
 - **Detailed-block selection:** The selected voxel is runtime state stored on the tile entity and is not written to saves. It resets when the world is re-entered, so there is no save impact.
 
 Batch 2 adds no NBT tags, packets, blocks, items or world-format changes. Its renderers, light caches, climate caches and collision caches are runtime-only. Log-pile rendering no longer writes block metadata, but that changes only render-time behaviour, not saved data. Old saves load without migration, and no blocks or items are deleted.
+
+Batch 3A changes only sewing, clothing and leather recipes and GUI code. It adds no NBT tags, packets, blocks, items or world-format changes. The repair recipe list is rebuilt at runtime each world load; the idempotent registration only stops it from growing. Removing the dead vertical bag pattern does not delete existing items. Old saves load without migration.
 
 No other fix changes saved data.
