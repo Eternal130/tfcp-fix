@@ -213,6 +213,11 @@ public class MixinWiringTest {
                         "MetalUnitMath.units(", "MetalUnitMath.isHotRow(",
                         "MetalUnitMath.emptyDamage(", "MetalUnitMath.addedUnits(",
                         "MetalUnitMath.damageAfterAdd(", "MetalUnitMath.maxDamage(",
+                        "boolean hot = TFC_ItemHeat.hasTemp(i)",
+                        "TFC_ItemHeat.getTemp(i) >= TFC_ItemHeat.isCookable(i)",
+                        "boolean effectiveHotFull = isHotFull(i)",
+                        "hot && MetalUnitMath.isHotRow(damage, baseDamage, counter)",
+                        "else if (hot && !isHotFull(is))",
                         "onUpdate", "getUnits", "setToMinimumUnits", "addUnits",
                         "updateMaxDamage", "setBaseDamage", "setCounter", "setMaxUnits"));
         REQUIRED.put("gameplay.MixinItemPotteryBase",
@@ -789,6 +794,19 @@ public class MixinWiringTest {
                 text.contains("hasSolidLiquidStates"));
         Assert.assertTrue("the minimum-units reset must clear the hot marker",
                 text.indexOf("setToMinimumUnits") < text.indexOf("setHotFull(i, false)"));
+        // A legacy hot full mold saved without the marker is read as hot-full
+        // only while heat proves it; a cold 99 stays 99.
+        Assert.assertTrue("the hot read must require heat",
+                text.contains("boolean hot = TFC_ItemHeat.hasTemp(i)"));
+        Assert.assertTrue("the hot read must compare the temperature to the cookable point",
+                text.contains("TFC_ItemHeat.getTemp(i) >= TFC_ItemHeat.isCookable(i)"));
+        Assert.assertTrue("a hot markerless shared row must read as hot-full",
+                text.contains("boolean effectiveHotFull = isHotFull(i)")
+                        && text.contains("|| (hot && MetalUnitMath.isHotRow(damage, baseDamage, counter))"));
+        Assert.assertTrue("the heat heuristic must feed the unit arithmetic",
+                text.contains("maxUnits, effectiveHotFull);"));
+        Assert.assertTrue("a hot markerless shared row must adopt the marker",
+                text.contains("else if (hot && !isHotFull(is))"));
     }
 
     @Test

@@ -18,9 +18,11 @@ import org.spongepowered.asm.mixin.Unique;
 /**
  * A mold stores one damage row per metal. The row directly above the full row
  * also encodes a cold mold one unit short, so a hot full mold is moved into
- * that row only together with the {@code TFC_HotFull} marker. Unit counts,
- * the minimum-units state and the durability limit all use the shared
- * arithmetic, and the limit leaves room for the per-metal empty row.
+ * that row only together with the {@code TFC_HotFull} marker. A legacy mold
+ * saved before the marker existed is read as hot-full only while heat proves
+ * it, and a cold mold one unit short still reads as such. Unit counts, the
+ * minimum-units state and the durability limit all use the shared arithmetic,
+ * and the limit leaves room for the per-metal empty row.
  */
 @Mixin(value = ItemPotteryMoldBase.class, remap = false)
 public abstract class MixinItemPotteryMoldBase extends ItemPotteryBase {
@@ -65,20 +67,31 @@ public abstract class MixinItemPotteryMoldBase extends ItemPotteryBase {
             if (!hot && isHotFull(is)) {
                 is.setItemDamage(damage - counter);
                 setHotFull(is, false);
+            } else if (hot && !isHotFull(is)) {
+                // A mold saved before the marker existed is still hot: adopt
+                // the row as a hot full mold so cooling shifts it back down.
+                setHotFull(is, true);
             }
         }
     }
 
     /**
      * Returns the units left in the mold, folding the shared row back onto the
-     * full row only when the hot-full marker is present.
+     * full row when the hot-full marker is present, or when the item is still
+     * hot enough to prove a markerless legacy mold is hot-full.
      *
      * @author TFCP Fix
-     * @reason A cold mold one unit short must not read as a full mold.
+     * @reason A cold mold one unit short must not read as a full mold, while a
+     *         legacy hot full mold without the marker must.
      */
     @Overwrite
     public int getUnits(ItemStack i) {
-        return MetalUnitMath.units(i.getItemDamage(), baseDamage, counter, maxUnits, isHotFull(i));
+        int damage = i.getItemDamage();
+        boolean hot = TFC_ItemHeat.hasTemp(i)
+                && TFC_ItemHeat.getTemp(i) >= TFC_ItemHeat.isCookable(i);
+        boolean effectiveHotFull = isHotFull(i)
+                || (hot && MetalUnitMath.isHotRow(damage, baseDamage, counter));
+        return MetalUnitMath.units(damage, baseDamage, counter, maxUnits, effectiveHotFull);
     }
 
     /**
