@@ -19,7 +19,7 @@ Crash, stability, data-loss, gameplay and performance fixes for TerraFirmaCraft+
 - Breaking a support beam now drops the same wood type that was placed.
 - Hostile mobs spawn normally again in valid spawn areas.
 - Zero-weight or negative-size items in food-preparation slots are cleared instead of blocking the slot and duplicating bowls.
-- A sip of a strong spirit no longer applies the whole bottle's alcohol, so a single sip cannot kill the player.
+- Partial drinks count the sips actually consumed, so a sip of a strong spirit no longer applies the whole bottle's alcohol and cannot kill the player alone. A full drink of a very strong spirit is capped to a safe number of sips and leaves the rest in the bottle. (`crash.alcoholDeath`)
 - Creative middle-click pick block now selects the correct hotbar slot, so the picked block can be placed immediately.
 - Detailed blocks and stairs render normally when a shader pack is active instead of appearing black.
 - Grass under leaf litter no longer flips between grass and dirt, and dry grass stays dry while the temperature is at or below freezing.
@@ -33,6 +33,9 @@ Crash, stability, data-loss, gameplay and performance fixes for TerraFirmaCraft+
 - (`gameplay.sewingGui`) Sewing no longer crashes on missing recipes or broken needles, and the canvas guides update while stitching.
 - (`gameplay.leatherScraps`) Cutting leather clothing and bags returns the correct scraps, and the duplicate bag pattern no longer crafts boot soles.
 - (`gameplay.sewingCanvas`) Indexed-colour clothing canvases load with correct transparency so leather, fur and hide patchwork is usable.
+- (`gameplay.metalUnits`) Metal units, molds and smashing use the correct counts, including hot-full molds.
+- (`gameplay.ceramicBuckets`) Ceramic buckets smash on landing, stack as normal empty buckets and carry milk freshness.
+- (`gameplay.liquidContainers`) Freshwater refills, cross-world drink limits and lamp draining use the actual amounts.
 
 ## Performance
 
@@ -79,5 +82,7 @@ Old saves are not migrated. Batch 1 changes saved data only in these cases:
 Batch 2 adds no NBT tags, packets, blocks, items or world-format changes. Its renderers, light caches, climate caches and collision caches are runtime-only. Log-pile rendering no longer writes block metadata, but that changes only render-time behaviour, not saved data. Old saves load without migration, and no blocks or items are deleted.
 
 Batch 3A changes only sewing, clothing and leather recipes and GUI code. It adds no NBT tags, packets, blocks, items or world-format changes. The repair recipe list is rebuilt at runtime each world load; the idempotent registration only stops it from growing. Removing the dead vertical bag pattern does not delete existing items. Old saves load without migration.
+
+Batch 3B adds two item NBT keys: `TFC_HotFull` on metal molds and `SipsConsumed` on drinks. Old molds without the marker are read as hot-full only when their heat data proves they are still hot; otherwise they stay cold 99-unit molds. Old partial drink bottles keep their remaining volume through item damage; the obsolete `WaterConsumed` key is removed the first time the new drinking code handles the bottle. Old ceramic buckets with damage 1 are normalized to damage 0 on update. Old ceramic milk buckets without freshness data receive the default 20 oz tag the first time they are drunk. No world format changes, and no blocks or items are deleted.
 
 No other fix changes saved data.

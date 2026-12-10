@@ -76,6 +76,9 @@ gameplay.sewingRepairs
 gameplay.sewingGui
 gameplay.leatherScraps
 gameplay.sewingCanvas
+gameplay.metalUnits
+gameplay.ceramicBuckets
+gameplay.liquidContainers
 ```
 
 The performance keys in this version are:
@@ -114,6 +117,10 @@ Missing or invalid values stay enabled: only a value equal to `false`
 writing `no`, `0`, or a typo, keeps the fix enabled. Existing keys and comments
 are never overwritten; when an update adds switches, their keys and comments
 are appended to the existing file. Changes take effect after a restart.
+
+`crash.alcoholDeath` now also controls partial-drink accounting for mead, milk
+and coconut juice, because all drinks share the same sip model. Disabling it
+returns those drinks to the original 0.89.1 behaviour.
 
 For a one-off override, pass a comma-separated disable list as a JVM flag:
 

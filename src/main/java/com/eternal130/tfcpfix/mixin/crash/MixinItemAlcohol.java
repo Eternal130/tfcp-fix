@@ -7,6 +7,7 @@ import com.dunk.tfc.Core.TFC_Time;
 import com.dunk.tfc.Core.Player.FoodStatsTFC;
 import com.dunk.tfc.Items.ItemAlcohol;
 import com.dunk.tfc.Items.ItemDrink;
+import com.eternal130.tfcpfix.core.DrinkSips;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -22,8 +23,10 @@ import org.spongepowered.asm.mixin.Shadow;
  * TFC+ calculates the alcohol amount from the bottle's full volume even when
  * the player only takes a few sips. A single sip of a strong spirit therefore
  * applies the whole bottle's alcohol and can push the player straight past the
- * lethal sober-time threshold. Remember whether this is a full drink before
- * the parent call, then scale partial drinks by the sips actually taken.
+ * lethal sober-time threshold. The sip cap is applied before the parent drink
+ * so the parent only consumes the sips that may actually be taken, and the
+ * alcohol and experience are then scaled by the exact sip count recorded by
+ * the drink model.
  */
 @Mixin(value = ItemAlcohol.class, remap = false)
 public abstract class MixinItemAlcohol extends ItemDrink {
@@ -39,44 +42,46 @@ public abstract class MixinItemAlcohol extends ItemDrink {
      * effects for the amount actually consumed.
      *
      * @author TFCP Fix
-     * @reason A partial drink must not apply the alcohol of the full bottle.
+     * @reason A partial or capped drink must not apply the alcohol of the full
+     *         bottle, and the cap must be known before the parent consumes it.
      */
     @Overwrite
     protected ItemStack drinking(ItemStack is, World world, EntityPlayer player, int maxSips) {
         MixinItemDrinkAccess access = (MixinItemDrinkAccess) (Object) this;
-        boolean canDrinkInParts = access.tfcpfix$canDrinkInParts();
-        int tier = access.tfcpfix$tier();
-        float volume = getVolume();
-        boolean fullDrink = (maxSips == -1);
-        is = super.drinking(is, world, player, maxSips);
-        if (maxSips == -1) {
-            maxSips = (int) Math.min(2f / Math.max(0.000001f, alcoholContent), (volume / 50));
+        int cap = DrinkSips.cap(alcoholContent, getVolume());
+        if (maxSips == -1 || maxSips > cap) {
+            maxSips = cap;
         }
+        is = super.drinking(is, world, player, maxSips);
         if (!world.isRemote) {
-            int deltaDrink = fullDrink ? (int) volume : Math.min(maxSips, (int) (volume / 50)) * 50;
-            if (canDrinkInParts && is != null && is.hasTagCompound() && is.stackTagCompound.hasKey("WaterConsumed")
-                    && is.stackTagCompound.getInteger("WaterConsumed") < getScaledWaterRestore(is)) {
-                deltaDrink = Math.min(maxSips, (int) Math.max(1, (getMaxDamage(is)
-                        * ((float) is.stackTagCompound.getInteger("WaterConsumed") / (volume * 8f))))) * 50;
+            int sips = 0;
+            if (access.tfcpfix$canDrinkInParts()) {
+                if (is != null && is.hasTagCompound()
+                        && is.stackTagCompound.hasKey("SipsConsumed")) {
+                    sips = is.stackTagCompound.getInteger("SipsConsumed");
+                }
+            } else {
+                sips = (int) (getVolume() / 50f);
             }
-            int sips = deltaDrink / 50;
             if (sips == 0) {
                 return is;
             }
+            int deltaDrink = sips * 50;
             // Give experience
-            if (tier > 0 && !world.isRemote) {
-                float xpCount = (float) (tier * tier) * (0.5f * (float) sips);
+            if (access.tfcpfix$tier() > 0 && !world.isRemote) {
+                float xpCount = (float) (access.tfcpfix$tier() * access.tfcpfix$tier())
+                        * (0.5f * (float) sips);
                 int i = (int) xpCount;
 
                 while (i > 0) {
                     int j = EntityXPOrb.getXPSplit(i);
                     i -= j;
-                    world.spawnEntityInWorld(new EntityXPOrb(world, player.posX, player.posY, player.posZ, j));
+                    world.spawnEntityInWorld(
+                            new EntityXPOrb(world, player.posX, player.posY, player.posZ, j));
                 }
             }
             Random rand = new Random();
             FoodStatsTFC fs = TFC_Core.getPlayerFoodStats(player);
-            // fs.restoreWater(player, 800);
             int time = 400 + rand.nextInt(1000);
 
             fs.consumeAlcohol(alcoholContent * ((float) deltaDrink / 250f));

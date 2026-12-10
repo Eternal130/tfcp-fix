@@ -80,8 +80,10 @@ public final class ToggleRegistry {
                 "Zero-weight or invalid food-preparation stacks are cleared instead of blocking the slot.",
                 mixin("crash.MixinTEFoodPrep")));
         features.add(Feature.of("crash.alcoholDeath", "crash",
-                "A sip of a strong spirit no longer applies the whole bottle's alcohol.",
-                mixin("crash.MixinItemAlcohol"), mixin("crash.MixinItemDrinkAccess")));
+                "Partial drinks count the sips actually consumed, so a sip of a strong spirit "
+                        + "no longer applies the whole bottle.",
+                mixin("crash.MixinItemAlcohol"), mixin("crash.MixinItemDrinkAccess"),
+                mixin("crash.MixinItemDrinkSips"), mixin("crash.MixinItemSetupDrinkParts")));
         features.add(Feature.of("crash.pickBlock", "crash",
                 "Creative middle-click pick block selects the correct hotbar slot.",
                 mixin("crash.client.MixinMinecraftPickBlock")));
@@ -191,6 +193,32 @@ public final class ToggleRegistry {
         features.add(Feature.of("gameplay.sewingCanvas", "gameplay",
                 "Indexed-color clothing canvases load with correct transparency so leather, fur and hide patchwork is usable.",
                 mixin("gameplay.client.MixinTFC_TexturesCanvas")));
+        features.add(Feature.of("gameplay.metalUnits", "gameplay",
+                "Metal units, molds and smashing use the correct counts, including hot-full molds.",
+                mixin("gameplay.MixinItemPotteryMoldBase"),
+                mixin("gameplay.MixinItemPotteryBase"),
+                mixin("gameplay.MixinItemPotterySheetMold"),
+                mixin("gameplay.MixinItemPotteryBlowpipe"),
+                mixin("gameplay.MixinItemPotterySmallVessel"),
+                mixin("gameplay.MixinContainerMold"),
+                mixin("gameplay.MixinContainerLiquidVessel"),
+                mixin("gameplay.MixinSlotLiquidVessel"),
+                mixin("gameplay.MixinTECrucible"),
+                mixin("gameplay.MixinItemMeltedMetal")));
+        features.add(Feature.of("gameplay.ceramicBuckets", "gameplay",
+                "Ceramic buckets smash on landing, stack as normal empty buckets and carry milk freshness.",
+                mixin("gameplay.MixinItemCustomBucket"),
+                mixin("gameplay.MixinItemCustomBucketMilk"),
+                mixin("gameplay.MixinItemCustomBucketHoney"),
+                mixin("gameplay.MixinItemPlasterBucket"),
+                mixin("gameplay.MixinRecipesKilnBucket"),
+                mixin("gameplay.MixinTEBarrelMilk"),
+                mixin("gameplay.MixinEntityItemTFC")));
+        features.add(Feature.of("gameplay.liquidContainers", "gameplay",
+                "Freshwater refills, cross-world drink limits and lamp draining use the actual amounts.",
+                mixin("gameplay.MixinPlayerInteractHandler"),
+                mixin("gameplay.MixinTEBarrelDrain"),
+                mixin("gameplay.MixinItemDrinkFreshwater")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

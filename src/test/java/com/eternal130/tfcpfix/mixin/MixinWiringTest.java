@@ -53,8 +53,16 @@ public class MixinWiringTest {
         REQUIRED.put("crash.MixinBlockWoodSupport", Arrays.asList("BlockWoodSupport", "harvestBlock"));
         REQUIRED.put("crash.MixinTFCChunkProviderGenerate", Arrays.asList("TFCChunkProviderGenerate", "getPossibleCreatures"));
         REQUIRED.put("crash.MixinTEFoodPrep", Arrays.asList("TEFoodPrep", "updateEntity"));
-        REQUIRED.put("crash.MixinItemAlcohol", Arrays.asList("ItemAlcohol", "drinking", "fullDrink"));
+        REQUIRED.put("crash.MixinItemAlcohol",
+                Arrays.asList("ItemAlcohol", "drinking", "DrinkSips.cap", "SipsConsumed"));
         REQUIRED.put("crash.MixinItemDrinkAccess", Arrays.asList("ItemDrink", "canDrinkInParts", "tier"));
+        REQUIRED.put("crash.MixinItemDrinkSips",
+                Arrays.asList("ItemDrink", "drinking", "postDrink", "DrinkSips.sips",
+                        "SipsConsumed", "WaterConsumed"));
+        REQUIRED.put("crash.MixinItemSetupDrinkParts",
+                Arrays.asList("ItemSetup", "method = \"setup\"", "@At(\"TAIL\")",
+                        "TFCItems.mead", "TFCItems.milk", "TFCItems.coconutJuice",
+                        "setCanDrinkInParts(true)"));
         REQUIRED.put("crash.client.MixinMinecraftPickBlock", Arrays.asList("Minecraft", "func_147112_ai", "PickBlockHandler"));
         REQUIRED.put("crash.client.MixinTFC_CoreRenderShaders", Arrays.asList("TFC_CoreRender", "renderBlockStairs", "ShadersCompat"));
         REQUIRED.put("crash.client.MixinRenderDetailedShaders", Arrays.asList("RenderDetailed", "renderBlockDetailed", "ShadersCompat"));
@@ -208,6 +216,122 @@ public class MixinWiringTest {
                 Arrays.asList("TFC_Textures", "loadClothingPattern",
                         "CanvasAlpha.fixedAlpha", "CallbackInfoReturnable<boolean[][]>",
                         "@Local(name = \"image\")", "ordinal = 1"));
+        REQUIRED.put("gameplay.MixinItemPotteryMoldBase",
+                Arrays.asList("ItemPotteryMoldBase", "HOT_FULL_TAG = \"TFC_HotFull\"",
+                        "MetalUnitMath.units(", "MetalUnitMath.isHotRow(",
+                        "MetalUnitMath.emptyDamage(", "MetalUnitMath.addedUnits(",
+                        "MetalUnitMath.damageAfterAdd(", "MetalUnitMath.maxDamage(",
+                        "boolean hot = TFC_ItemHeat.isCookable(i) > 0",
+                        "&& TFC_ItemHeat.hasTemp(i)",
+                        "TFC_ItemHeat.isCookable(is) > 0",
+                        "TFC_ItemHeat.getTemp(i) >= TFC_ItemHeat.isCookable(i)",
+                        "boolean effectiveHotFull = isHotFull(i)",
+                        "hot && MetalUnitMath.isHotRow(damage, baseDamage, counter)",
+                        "public int getPossibleUnits(ItemStack i)",
+                        "return maxUnits - MetalUnitMath.units(i.getItemDamage(), baseDamage, counter, maxUnits,",
+                        "isHotFull(i));",
+                        "else if (hot && !isHotFull(is))",
+                        "onUpdate", "getUnits", "getPossibleUnits", "setToMinimumUnits", "addUnits",
+                        "updateMaxDamage", "setBaseDamage", "setCounter", "setMaxUnits",
+                        "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinItemPotteryBase",
+                Arrays.asList("ItemPotteryBase", "onSmashed", "canSmash",
+                        "MetalRegistry.instance.getMetalFromItem(stack.getItem())",
+                        "m != null && m != Global.GARBAGE && amount > 0",
+                        "item.getItem() instanceof ItemMeltedMetal"));
+        REQUIRED.put("gameplay.MixinItemPotterySheetMold",
+                Arrays.asList("ItemPotterySheetMold", "addItemInformation",
+                        "getMetalReturnAmount", "getUnits", "getMaxUnits",
+                        "onUpdate", "super.onUpdate(is, world, entity, i, isSelected)",
+                        "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinItemPotteryBlowpipe",
+                Arrays.asList("ItemPotteryBlowpipe", "addItemInformation",
+                        "int units = getUnits(is);", "getMaxUnits()"));
+        REQUIRED.put("gameplay.MixinItemPotterySmallVessel",
+                Arrays.asList("ItemPotterySmallVessel", "onSmashed", "MetalType", "MetalAmount",
+                        "ItemMetalChunk.setItemMetal", "ItemMetalChunk.setItemReturnAmount",
+                        "Math.min(amount, Short.MAX_VALUE)"));
+        REQUIRED.put("gameplay.MixinContainerMold",
+                Arrays.asList("ContainerMold", "detectAndSendChanges", "ItemPotteryMoldBase",
+                        "((ItemPotteryMoldBase) is.getItem()).setToMinimumUnits(is);",
+                        "int sourceUnits = sourceMold.getUnits(sourceStack);",
+                        "int inputUnits = inputMold.getUnits(inputStack);",
+                        "if (sourceUnits > 0 && inputUnits < inputMold.getMaxUnits())",
+                        "sourceMold.addUnits(sourceStack, sourceUnits - 1);",
+                        "inputMold.addUnits(inputStack, inputUnits + 1);",
+                        "if (sourceUnits - 1 <= 0)",
+                        "int leftover = sourceUnits - unitsAdded;",
+                        "((ItemPotteryMoldBase) sourceItem).addUnits(sourceStack, leftover);",
+                        "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinContainerLiquidVessel",
+                Arrays.asList("ContainerLiquidVessel", "detectAndSendChanges",
+                        "int added = Math.min(2, metalAmount);",
+                        "addUnits(is, added)",
+                        "int remaining = metalAmount - added;",
+                        "nbt.setInteger(\"MetalAmount\", remaining);",
+                        "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinSlotLiquidVessel",
+                Arrays.asList("SlotLiquidVessel", "isItemValid",
+                        "getUnits(itemstack)", "getMaxUnits()",
+                        "itemstack.getItemDamage() == 1", "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinTECrucible",
+                Arrays.asList("TECrucible", "updateEntity",
+                        "int units = ((ItemPotteryMoldBase) itemToSmelt).getUnits(stackToSmelt);",
+                        "if (units > 1)",
+                        "((ItemPotteryMoldBase) itemToSmelt).setToMinimumUnits(stackToSmelt);",
+                        "((ItemPotteryMoldBase) itemToSmelt).addUnits(stackToSmelt, units - 1);",
+                        "this.addMetal(inputMetal, (short) Math.max(0, units));",
+                        "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinItemMeltedMetal",
+                Arrays.asList("ItemMeltedMetal", "addItemInformation", "onUpdate",
+                        "int units = getUnits(is);", "units < getMaxUnits()",
+                        "super.onUpdate(is, world, entity, i, isSelected);",
+                        "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinItemCustomBucket",
+                Arrays.asList("ItemCustomBucket", "implements ISmashable",
+                        "canSmash", "onSmashed", "smashAnimate",
+                        "CeramicBucketSmash.canSmash(", "onUpdate", "setItemDamage(0)"));
+        REQUIRED.put("gameplay.MixinItemCustomBucketMilk",
+                Arrays.asList("ItemCustomBucketMilk", "implements ISmashable",
+                        "canSmash", "onSmashed", "smashAnimate",
+                        "onEaten", "createTag(is, 20f)",
+                        "new ItemStack(TFCItems.clayBucketEmpty)",
+                        "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinItemCustomBucketHoney",
+                Arrays.asList("ItemCustomBucketHoney", "implements ISmashable",
+                        "canSmash", "onSmashed", "smashAnimate",
+                        "CeramicBucketSmash.smashAnimate("));
+        REQUIRED.put("gameplay.MixinItemPlasterBucket",
+                Arrays.asList("ItemPlasterBucket", "implements ISmashable",
+                        "canSmash", "onSmashed", "smashAnimate",
+                        "CeramicBucketSmash.smashAnimate("));
+        REQUIRED.put("gameplay.MixinRecipesKilnBucket",
+                Arrays.asList("Recipes", "registerKilnRecipes", "clayBucketEmpty",
+                        "setItemDamage(0)"));
+        REQUIRED.put("gameplay.MixinTEBarrelMilk",
+                Arrays.asList("TEBarrel", "updateEntity",
+                        "instanceof ItemCustomBucketMilk", "TFCItems;woodenBucketMilk",
+                        "@Local(index = 5)"));
+        REQUIRED.put("gameplay.MixinEntityItemTFC",
+                Arrays.asList("EntityItemTFC", "instanceof ISmashable", "canSmash",
+                        "isImmuneToFire", "@At(\"RETURN\")", "<init>"));
+        REQUIRED.put("gameplay.MixinPlayerInteractHandler",
+                Arrays.asList("PlayerInteractHandler", "handleDrinkingWater",
+                        "lastCheck > now", "lastCheck + 20 > now",
+                        "lastDrink.remove", "TFC_Time.getTotalTicks()",
+                        "@Overwrite(remap = false)"));
+        REQUIRED.put("gameplay.MixinTEBarrelDrain",
+                Arrays.asList("TEBarrel", "@Redirect", "IFluidContainerItem;drain",
+                        "addLiquid(Lnet/minecraft/item/ItemStack;)"
+                                + "Lnet/minecraft/item/ItemStack;",
+                        "updateEntity", "amount - isfs.amount",
+                        "@Share(\"drainAmount\") LocalIntRef"));
+        REQUIRED.put("gameplay.MixinItemDrinkFreshwater",
+                Arrays.asList("ItemDrink", "onItemRightClick",
+                        "FluidStack heldFluid", "boolean freshWater",
+                        "heldFluid != null",
+                        "heldFluid.getFluid() == TFCFluids.FRESHWATER",
+                        "@Overwrite(remap = true)"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -725,6 +849,517 @@ public class MixinWiringTest {
         Assert.assertEquals(2, count(gui, "require = 2"));
         Assert.assertEquals(1, count(gui, "method = \"drawGuiContainerBackgroundLayer(FII)V\""));
         Assert.assertEquals(1, count(gui, "method = \"setSewingRecipe(I)V\""));
+    }
+
+    @Test
+    public void metalUnitsOwnsTheMoldContainerAndCrucibleMixins() {
+        assertFeatureMixins("gameplay.metalUnits",
+                "gameplay.MixinItemPotteryMoldBase",
+                "gameplay.MixinItemPotteryBase",
+                "gameplay.MixinItemPotterySheetMold",
+                "gameplay.MixinItemPotteryBlowpipe",
+                "gameplay.MixinItemPotterySmallVessel",
+                "gameplay.MixinContainerMold",
+                "gameplay.MixinContainerLiquidVessel",
+                "gameplay.MixinSlotLiquidVessel",
+                "gameplay.MixinTECrucible",
+                "gameplay.MixinItemMeltedMetal");
+        Feature feature = ToggleRegistry.byKey("gameplay.metalUnits");
+        Assert.assertEquals("Metal units, molds and smashing use the correct counts, "
+                + "including hot-full molds.", feature.description());
+    }
+
+    @Test
+    public void containerMoldMovesUnitsWithoutPhantomMetal() throws Exception {
+        String text = readMixin("gameplay/MixinContainerMold");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the vanilla container override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains("public void detectAndSendChanges()"));
+        Assert.assertTrue("the fill must start at the canonical empty row",
+                text.contains("((ItemPotteryMoldBase) is.getItem()).setToMinimumUnits(is);"));
+        Assert.assertTrue("the transfer must read the source as units",
+                text.contains("int sourceUnits = sourceMold.getUnits(sourceStack);"));
+        Assert.assertTrue("the transfer must read the target as units",
+                text.contains("int inputUnits = inputMold.getUnits(inputStack);"));
+        Assert.assertTrue("the transfer must guard both sides",
+                text.contains("if (sourceUnits > 0 && inputUnits < inputMold.getMaxUnits())"));
+        Assert.assertTrue("one unit must leave the source",
+                text.contains("sourceMold.addUnits(sourceStack, sourceUnits - 1);"));
+        Assert.assertTrue("one unit must enter the target",
+                text.contains("inputMold.addUnits(inputStack, inputUnits + 1);"));
+        Assert.assertTrue("an empty source must become a ceramic mold",
+                text.contains("if (sourceUnits - 1 <= 0)"));
+        Assert.assertTrue("recipe leftovers must use unit arithmetic",
+                text.contains("int leftover = sourceUnits - unitsAdded;"));
+        Assert.assertTrue("the mold copy must describe the unit API",
+                text.contains("Expose the mold through the unit API"));
+        Assert.assertFalse("the copied recipe comment must not describe damage-1 arithmetic",
+                text.contains("Match recipes against one unit"));
+        Assert.assertFalse("damage must not be used as a unit count", text.contains("101 -"));
+    }
+
+    @Test
+    public void liquidVesselPourConsumesOnlyTheAddedUnits() throws Exception {
+        String text = readMixin("gameplay/MixinContainerLiquidVessel");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the vanilla container override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains("public void detectAndSendChanges()"));
+        Assert.assertEquals("each pour branch must use both validity checks", 4,
+                count(text, "isValidMold(input)"));
+        Assert.assertTrue("the base mold gate must use the strict validity path",
+                text.contains("((ItemPotteryMoldBase) (input.getItem())).isValidMold(input)"));
+        Assert.assertTrue("the metal gate must use the strict validity path",
+                text.contains("m.isValidMold(input)"));
+        Assert.assertTrue("the first pour must add at most the stored metal",
+                text.contains("int added = Math.min(2, metalAmount);"));
+        Assert.assertTrue("the first pour must add the same amount it consumes",
+                text.contains("addUnits(is, added)"));
+        Assert.assertTrue("the remaining metal must subtract the added units",
+                text.contains("int remaining = metalAmount - added;"));
+        Assert.assertTrue(text.contains("nbt.setInteger(\"MetalAmount\", remaining);"));
+        Assert.assertTrue(text.contains("if (remaining <= 0)"));
+        Assert.assertFalse("damage must not be used as a unit count", text.contains("101 -"));
+        Assert.assertFalse("the first pour must not seed an extra unit",
+                text.contains("metalAmount - 2"));
+    }
+
+    @Test
+    public void liquidVesselSlotAcceptsPartlyFilledMoldsByUnits() throws Exception {
+        String text = readMixin("gameplay/MixinSlotLiquidVessel");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the vanilla slot override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains("public boolean isItemValid(ItemStack itemstack)"));
+        Assert.assertTrue("the slot must read the stored unit count",
+                text.contains("getUnits(itemstack)"));
+        Assert.assertTrue("the slot must read the mold capacity",
+                text.contains("getMaxUnits()"));
+        Assert.assertFalse("a 99-unit item must not be rejected by raw damage",
+                text.contains("getItemDamage() > 1"));
+    }
+
+    @Test
+    public void crucibleConsumesOneUnitAndStopsCleanly() throws Exception {
+        String text = readMixin("gameplay/MixinTECrucible");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the vanilla tile-entity override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains("public void updateEntity()"));
+        Assert.assertEquals("both output gates must use isValidMold", 2,
+                count(text, "isValidMold(storage[1])"));
+        Assert.assertTrue("the metal gate must use the strict validity path",
+                text.contains("currentAlloy.outputType.isValidMold(storage[1])"));
+        Assert.assertTrue("the base mold gate must use the strict validity path",
+                text.contains("((ItemPotteryMoldBase) (storage[1].getItem())).isValidMold(storage[1])"));
+        Assert.assertTrue("the crucible must read units before consuming",
+                text.contains("int units = ((ItemPotteryMoldBase) itemToSmelt).getUnits(stackToSmelt);"));
+        Assert.assertTrue(text.contains("if (units > 1)"));
+        Assert.assertTrue("the remainder must be written through the canonical empty row",
+                text.contains("((ItemPotteryMoldBase) itemToSmelt).setToMinimumUnits(stackToSmelt);"));
+        Assert.assertTrue("one unit must be consumed",
+                text.contains("((ItemPotteryMoldBase) itemToSmelt).addUnits(stackToSmelt, units - 1);"));
+        Assert.assertTrue("the last unit must be accepted exactly once",
+                text.contains("this.addMetal(inputMetal, (short) Math.max(0, units));"));
+        Assert.assertFalse("the old damage step is gone", text.contains("newDamage"));
+        Assert.assertFalse("the old durability limit is gone", text.contains("getMaxDamage() - 1"));
+    }
+
+    @Test
+    public void meltedMetalDelegatesToTheBaseUnitArithmetic() throws Exception {
+        String text = readMixin("gameplay/MixinItemMeltedMetal");
+        Assert.assertEquals(2, count(text, "@Overwrite"));
+        Assert.assertEquals("only the vanilla onUpdate override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue("the vanilla onUpdate override must declare remap",
+                text.contains("@Overwrite(remap = true)\n    public void onUpdate("));
+        Assert.assertFalse("the TFC-internal display override must stay unremapped",
+                text.contains("@Overwrite(remap = true)\n    public void addItemInformation"));
+        Assert.assertTrue(text.contains("public void addItemInformation("));
+        Assert.assertTrue(text.contains("public void onUpdate(ItemStack is, World world, Entity entity, "
+                + "int i, boolean isSelected)"));
+        Assert.assertTrue("the display must read the base unit count",
+                text.contains("int units = getUnits(is);"));
+        Assert.assertTrue("the display must use the configured capacity",
+                text.contains("is.getItemDamage() != 0 && units < getMaxUnits()"));
+        Assert.assertTrue("the update must delegate to the base mold",
+                text.contains("super.onUpdate(is, world, entity, i, isSelected);"));
+        Assert.assertFalse("the old damage display is gone", text.contains("101 -"));
+        Assert.assertFalse("the old hot/cold damage shift is gone", text.contains("setItemDamage(1)"));
+    }
+
+    @Test
+    public void moldBaseUsesTheHotFullMarkerAndUnitMath() throws Exception {
+        String text = readMixin("gameplay/MixinItemPotteryMoldBase");
+        // The marker distinguishes a hot full mold from the cold one-unit-short
+        // row that shares the same damage values.
+        Assert.assertTrue("the hot-full NBT key must stay TFC_HotFull",
+                text.contains("HOT_FULL_TAG = \"TFC_HotFull\""));
+        for (String call : Arrays.asList("MetalUnitMath.units(", "MetalUnitMath.isHotRow(",
+                "MetalUnitMath.emptyDamage(", "MetalUnitMath.addedUnits(",
+                "MetalUnitMath.damageAfterAdd(", "MetalUnitMath.maxDamage(")) {
+            Assert.assertTrue(call + " is not used", text.contains(call));
+        }
+        Assert.assertEquals("every mold method must be overwritten", 8, count(text, "@Overwrite"));
+        Assert.assertEquals("only the vanilla onUpdate override must remap", 1,
+                count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue("the vanilla onUpdate override must declare remap",
+                text.contains("@Overwrite(remap = true)\n    public void onUpdate("));
+        for (String target : Arrays.asList("onUpdate", "getUnits", "getPossibleUnits",
+                "setToMinimumUnits", "addUnits", "setBaseDamage", "setCounter", "setMaxUnits")) {
+            Assert.assertTrue(target + " is not overwritten", text.contains(" " + target + "("));
+        }
+        // The full row shifts up only while hot, and the marker is the only
+        // reason the shared row shifts back down.
+        Assert.assertTrue(text.contains("setHotFull(is, true)"));
+        Assert.assertTrue(text.contains("setHotFull(is, false)"));
+        Assert.assertTrue(text.contains("if (!hot && isHotFull(is))"));
+        Assert.assertFalse("the shift must not depend on solid/liquid states",
+                text.contains("hasSolidLiquidStates"));
+        // Both statements must be inside the reset body, with the marker clear
+        // after the canonical empty damage is written.
+        int resetStart = text.indexOf("public ItemStack setToMinimumUnits");
+        int resetEnd = text.indexOf("public ItemStack addUnits", resetStart);
+        Assert.assertTrue(resetStart >= 0 && resetEnd > resetStart);
+        String resetBody = text.substring(resetStart, resetEnd);
+        int resetDamage = resetBody.indexOf(
+                "i.setItemDamage(MetalUnitMath.emptyDamage(baseDamage, counter, maxUnits, metal));");
+        int resetMarker = resetBody.indexOf("setHotFull(i, false);");
+        Assert.assertTrue("the reset must write the empty row", resetDamage >= 0);
+        Assert.assertTrue("the reset must clear the marker after writing the empty row",
+                resetMarker > resetDamage);
+        // A legacy hot full mold saved without the marker is read as hot-full
+        // only while heat proves it; a cold 99 stays 99.
+        Assert.assertTrue("the hot read must require a registered heat index",
+                text.contains("boolean hot = TFC_ItemHeat.isCookable(i) > 0"));
+        Assert.assertTrue("the hot read must require heat",
+                text.contains("&& TFC_ItemHeat.hasTemp(i)"));
+        Assert.assertTrue("the hot read must compare the temperature to the cookable point",
+                text.contains("TFC_ItemHeat.getTemp(i) >= TFC_ItemHeat.isCookable(i)"));
+        Assert.assertTrue("the onUpdate heat read must use the item stack and the cookable guard",
+                text.contains("TFC_ItemHeat.isCookable(is) > 0")
+                        && text.contains("&& TFC_ItemHeat.hasTemp(is)"));
+        Assert.assertTrue("a hot markerless shared row must read as hot-full",
+                text.contains("boolean effectiveHotFull = isHotFull(i)")
+                        && text.contains("|| (hot && MetalUnitMath.isHotRow(damage, baseDamage, counter))"));
+        Assert.assertTrue("the heat heuristic must feed the display unit arithmetic",
+                text.contains("maxUnits, effectiveHotFull);"));
+        Assert.assertTrue("a hot markerless shared row must adopt the marker",
+                text.contains("else if (hot && !isHotFull(is))"));
+        // The pour gate must stay on the strict marker-only read so a legacy
+        // hot row cannot accept an extra unit or report itself invalid.
+        int gateStart = text.indexOf("public int getPossibleUnits");
+        int gateEnd = text.indexOf("public ItemStack setToMinimumUnits", gateStart);
+        Assert.assertTrue(gateStart >= 0 && gateEnd > gateStart);
+        String gateBody = text.substring(gateStart, gateEnd);
+        Assert.assertTrue("the pour gate must subtract the strict unit count",
+                gateBody.contains("return maxUnits - MetalUnitMath.units(i.getItemDamage(),"
+                        + " baseDamage, counter, maxUnits,"));
+        Assert.assertTrue("the pour gate must read only the hot-full marker",
+                gateBody.contains("isHotFull(i));") && !gateBody.contains("effectiveHotFull"));
+    }
+
+    @Test
+    public void smashMixinsUseTheMetalFallbacks() throws Exception {
+        String base = readMixin("gameplay/MixinItemPotteryBase");
+        Assert.assertEquals(2, count(base, "@Overwrite"));
+        Assert.assertTrue("unshaped metal must resolve its metal from the item",
+                base.contains("MetalRegistry.instance.getMetalFromItem(stack.getItem())"));
+        Assert.assertTrue("garbage must not become a metal chunk",
+                base.contains("m != null && m != Global.GARBAGE && amount > 0"));
+        Assert.assertTrue("a full cold unshaped item must still smash",
+                base.contains("item.getItem() instanceof ItemMeltedMetal"));
+
+        String vessel = readMixin("gameplay/MixinItemPotterySmallVessel");
+        Assert.assertTrue("the vessel must read its stored metal type",
+                vessel.contains("stack.stackTagCompound.hasKey(\"MetalType\")"));
+        Assert.assertTrue("the vessel must read its stored metal amount",
+                vessel.contains("stack.stackTagCompound.hasKey(\"MetalAmount\")"));
+        Assert.assertTrue("the stored amount must be clamped to the chunk range",
+                vessel.contains("Math.min(amount, Short.MAX_VALUE)"));
+        Assert.assertTrue("the chunk must carry the stored metal",
+                vessel.contains("ItemMetalChunk.setItemMetal(chunk, metal)"));
+        Assert.assertTrue("the vessel helper must be unique", vessel.contains("@Unique"));
+        Assert.assertEquals("the vessel only injects the stored-metal return", 1,
+                count(vessel, "@Inject"));
+        Assert.assertEquals(0, count(vessel, "@Overwrite"));
+    }
+
+    @Test
+    public void sheetMoldAndBlowpipeReadTheBaseUnitCount() throws Exception {
+        String sheet = readMixin("gameplay/MixinItemPotterySheetMold");
+        Assert.assertEquals(3, count(sheet, "@Overwrite"));
+        Assert.assertEquals("only the vanilla onUpdate override must remap", 1,
+                count(sheet, "@Overwrite(remap = true)"));
+        Assert.assertTrue("the vanilla onUpdate override must declare remap",
+                sheet.contains("@Overwrite(remap = true)\n    public void onUpdate("));
+        Assert.assertTrue("the sheet mold must delegate its update to the base class",
+                sheet.contains("super.onUpdate(is, world, entity, i, isSelected)"));
+        Assert.assertFalse("the sheet mold must not shift the damage by a hidden counter",
+                sheet.contains("is.getItemDamage() + 5") || sheet.contains("is.getItemDamage() - 5"));
+        Assert.assertTrue("the sheet mold must return the base unit count",
+                sheet.contains("return (short) getUnits(is);"));
+
+        String blowpipe = readMixin("gameplay/MixinItemPotteryBlowpipe");
+        Assert.assertEquals(1, count(blowpipe, "@Overwrite"));
+        Assert.assertFalse("the blowpipe must not compute units from damage",
+                blowpipe.contains("100 - (is.getItemDamage()"));
+        Assert.assertTrue("the blowpipe must read the base unit count",
+                blowpipe.contains("int units = getUnits(is);"));
+        Assert.assertTrue("the blowpipe must show the configured maximum",
+                blowpipe.contains("getMaxUnits()"));
+    }
+
+    @Test
+    public void ceramicBucketsOwnsTheSevenMixins() {
+        assertFeatureMixins("gameplay.ceramicBuckets",
+                "gameplay.MixinItemCustomBucket",
+                "gameplay.MixinItemCustomBucketMilk",
+                "gameplay.MixinItemCustomBucketHoney",
+                "gameplay.MixinItemPlasterBucket",
+                "gameplay.MixinRecipesKilnBucket",
+                "gameplay.MixinTEBarrelMilk",
+                "gameplay.MixinEntityItemTFC");
+        Feature feature = ToggleRegistry.byKey("gameplay.ceramicBuckets");
+        Assert.assertEquals("Ceramic buckets smash on landing, stack as normal empty buckets "
+                + "and carry milk freshness.", feature.description());
+    }
+
+    @Test
+    public void ceramicBucketMixinsAddTheSmashContract() throws Exception {
+        for (String name : Arrays.asList("MixinItemCustomBucket", "MixinItemCustomBucketMilk",
+                "MixinItemCustomBucketHoney", "MixinItemPlasterBucket")) {
+            String text = readMixin("gameplay/" + name);
+            Assert.assertTrue(name + " must implement ISmashable", text.contains("implements ISmashable"));
+            Assert.assertTrue(name + " must delegate canSmash", text.contains("CeramicBucketSmash.canSmash("));
+            Assert.assertTrue(name + " must delegate onSmashed", text.contains("CeramicBucketSmash.onSmashed("));
+            Assert.assertTrue(name + " must delegate smashAnimate", text.contains("CeramicBucketSmash.smashAnimate("));
+        }
+    }
+
+    @Test
+    public void ceramicBucketMilkKeepsFreshnessAndReturnsMetaZero() throws Exception {
+        String text = readMixin("gameplay/MixinItemCustomBucketMilk");
+        Assert.assertEquals(1, count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains("public ItemStack onEaten("));
+        Assert.assertTrue("an old milk bucket must get the default freshness tag",
+                text.contains("createTag(is, 20f)"));
+        Assert.assertTrue(text.contains("new ItemStack(TFCItems.clayBucketEmpty)"));
+        Assert.assertFalse("the empty bucket must not carry legacy damage 1",
+                text.contains("clayBucketEmpty, 1, 1"));
+        Assert.assertTrue("the empty wooden bucket path must stay",
+                text.contains("new ItemStack(TFCItems.woodenBucketEmpty)"));
+    }
+
+    @Test
+    public void ceramicBucketFireImmunityRequiresCanSmash() throws Exception {
+        String text = readMixin("gameplay/MixinEntityItemTFC");
+        Assert.assertTrue(text.contains("EntityItemTFC"));
+        Assert.assertTrue(text.contains("instanceof ISmashable"));
+        Assert.assertTrue(text.contains("canSmash(stack)"));
+        Assert.assertTrue(text.contains("isImmuneToFire"));
+        Assert.assertTrue(text.contains("@At(\"RETURN\")"));
+        Assert.assertTrue(text.contains("<init>"));
+        Assert.assertTrue(text.contains("@Inject"));
+    }
+
+    @Test
+    public void kilnBucketOutputAndBarrelMilkArePinned() throws Exception {
+        String recipes = readMixin("gameplay/MixinRecipesKilnBucket");
+        Assert.assertTrue(recipes.contains("registerKilnRecipes"));
+        Assert.assertTrue(recipes.contains("TFCItems.clayBucketEmpty"));
+        Assert.assertTrue(recipes.contains("setItemDamage(0)"));
+        Assert.assertTrue(recipes.contains("KilnCraftingManager"));
+        Assert.assertTrue(recipes.contains("addRecipe"));
+        Assert.assertTrue("the TFC recipe selectors must stay unremapped",
+                recipes.contains("remap = false"));
+
+        String barrel = readMixin("gameplay/MixinTEBarrelMilk");
+        Assert.assertTrue(barrel.contains("updateEntity"));
+        Assert.assertTrue(barrel.contains("instanceof ItemCustomBucketMilk"));
+        Assert.assertTrue(barrel.contains("getItem"));
+        Assert.assertTrue("the unique wooden milk field access is the anchor",
+                barrel.contains("TFCItems;woodenBucketMilk"));
+        Assert.assertTrue(barrel.contains("value = \"FIELD\""));
+        Assert.assertTrue("the captured container local is the bucket stack",
+                barrel.contains("@Local(index = 5)"));
+        Assert.assertTrue("the vanilla method selector must remap",
+                barrel.contains("remap = true"));
+        Assert.assertTrue("a milk bucket must return its own item so the comparison is true",
+                barrel.contains("? fullContainer.getItem()"));
+        Assert.assertTrue("a non-milk bucket must return null so the comparison is false",
+                barrel.contains(": null;"));
+        Assert.assertFalse("the handler must not substitute the wooden milk constant",
+                barrel.contains("? TFCItems.woodenBucketMilk")
+                        || barrel.contains(": fullContainer.getItem()"));
+    }
+
+    @Test
+    public void ceramicBucketOnUpdateHasNoOverwriteOnAnInheritedMethod() throws Exception {
+        String text = readMixin("gameplay/MixinItemCustomBucket");
+        Assert.assertTrue("the legacy bucket row must normalize in onUpdate",
+                text.contains("public void onUpdate(ItemStack"));
+        Assert.assertTrue(text.contains("setItemDamage(0)"));
+        Assert.assertFalse("ItemCustomBucket does not declare onUpdate, so @Overwrite would fail",
+                text.contains("@Overwrite"));
+        Assert.assertTrue("the mixin must sit in the ItemTerra hierarchy so reobf maps onUpdate",
+                text.contains("extends ItemTerra"));
+    }
+
+    @Test
+    public void liquidContainersOwnsTheThreeMixins() {
+        assertFeatureMixins("gameplay.liquidContainers",
+                "gameplay.MixinPlayerInteractHandler",
+                "gameplay.MixinTEBarrelDrain",
+                "gameplay.MixinItemDrinkFreshwater");
+        Feature feature = ToggleRegistry.byKey("gameplay.liquidContainers");
+        Assert.assertEquals("Freshwater refills, cross-world drink limits and lamp draining "
+                + "use the actual amounts.", feature.description());
+    }
+
+    @Test
+    public void drinkingWaterLimitResetsWhenTheWorldClockMovesBack() throws Exception {
+        String text = readMixin("gameplay/MixinPlayerInteractHandler");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertEquals("the TFC-internal method must not be remapped", 1,
+                count(text, "@Overwrite(remap = false)"));
+        Assert.assertTrue(text.contains(
+                "private void handleDrinkingWater(EntityPlayer entityPlayer)"));
+        Assert.assertTrue("a stored tick from another world must be cleared",
+                text.contains("if (lastCheck > now)"));
+        Assert.assertTrue(text.contains("lastDrink.remove(entityPlayer.getUniqueID());"));
+        Assert.assertTrue("the normal limit must stay twenty ticks",
+                text.contains("else if (lastCheck + 20 > now)"));
+        Assert.assertEquals("the new tick must be stored exactly once",
+                1, count(text, "lastDrink.put"));
+        Assert.assertEquals("only the method body is replaced", 0, count(text, "@Inject"));
+        Assert.assertEquals(0, count(text, "@Redirect"));
+    }
+
+    @Test
+    public void freshwaterRefillGuardReadsWaterAndHeldFluidExplicitly() throws Exception {
+        String text = readMixin("gameplay/MixinItemDrinkFreshwater");
+        Assert.assertEquals(1, count(text, "@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains("public ItemStack onItemRightClick("));
+        Assert.assertTrue("the held fluid must be read once into an explicit local",
+                text.contains("FluidStack heldFluid = "
+                        + "FluidContainerRegistry.getFluidForFilledItem(itemstack);"));
+        Assert.assertTrue("the block and the flowing block must both be checked",
+                text.contains("boolean freshWater = "
+                        + "TFC_Core.isFreshWater(world.getBlock(x, y, z))"
+                        + " || TFC_Core.isFreshWater(world.getBlock(flowX, flowY, flowZ));"));
+        Assert.assertTrue("the guard must require both fresh water and the held fluid",
+                text.contains("if (!player.isSneaking() && !world.isRemote && freshWater"
+                        + " && heldFluid != null"
+                        + " && heldFluid.getFluid() == TFCFluids.FRESHWATER)"));
+        Assert.assertFalse("the old unparenthesised fallback must be gone",
+                text.contains("!world.isRemote && TFC_Core.isFreshWater"));
+    }
+
+    @Test
+    public void barrelDrainUsesOnlyTheAcceptedAmountAtBothSites() throws Exception {
+        String text = readMixin("gameplay/MixinTEBarrelDrain");
+        Assert.assertFalse("the barrel drain must not overwrite updateEntity",
+                text.contains("@Overwrite"));
+        Assert.assertFalse("the barrel drain must not use a field anchor", text.contains("GETSTATIC"));
+        Assert.assertEquals("both drain calls must be redirected", 2,
+                count(text, "IFluidContainerItem;drain"));
+        Assert.assertEquals("both drain sites need a redirect handler", 2,
+                count(text, "@Redirect"));
+        Assert.assertTrue("the container path must use the actual accepted amount",
+                text.contains("drain(is, amount - isfs.amount, doDrain)"));
+        Assert.assertTrue("the update path must use the actual accepted amount",
+                text.contains("drain(container, amount - isfs.amount, doDrain)"));
+        Assert.assertTrue("the vanilla updateEntity selector must remap",
+                text.contains("method = \"updateEntity\""));
+        Assert.assertEquals("only the vanilla updateEntity selectors must remap", 2,
+                count(text, "remap = true"));
+        Assert.assertTrue("the TFC addLiquid selector must not remap",
+                text.contains("method = \"addLiquid(Lnet/minecraft/item/ItemStack;)"
+                        + "Lnet/minecraft/item/ItemStack;\""));
+        Assert.assertEquals("both sites capture the amount before addLiquid", 4,
+                count(text, "@Share(\"drainAmount\") LocalIntRef"));
+        Assert.assertTrue("the container site captures the local isfs",
+                text.contains("@Local(index = 2) FluidStack isfs"));
+        Assert.assertTrue("the update site captures the local isfs",
+                text.contains("@Local(index = 6) FluidStack isfs"));
+        Assert.assertEquals("the update capture must select the input-mode addLiquid call",
+                1, count(text, "ordinal = 0"));
+        Assert.assertEquals("the container capture must select the fluid-item addLiquid call",
+                1, count(text, "ordinal = 1"));
+        Assert.assertEquals("the non-void addLiquid injection needs a returnable callback",
+                1, count(text, "CallbackInfoReturnable<ItemStack>"));
+
+        String milk = readMixin("gameplay/MixinTEBarrelMilk");
+        Assert.assertFalse("the milk fix must stay off the drain call", milk.contains("drain("));
+        Assert.assertFalse("the drain fix must stay off the milk field",
+                text.contains("woodenBucketMilk"));
+    }
+
+    @Test
+    public void alcoholDeathOwnsTheFourSipsMixins() {
+        assertFeatureMixins("crash.alcoholDeath",
+                "crash.MixinItemAlcohol",
+                "crash.MixinItemDrinkAccess",
+                "crash.MixinItemDrinkSips",
+                "crash.MixinItemSetupDrinkParts");
+        Feature feature = ToggleRegistry.byKey("crash.alcoholDeath");
+        Assert.assertEquals("Partial drinks count the sips actually consumed, "
+                + "so a sip of a strong spirit no longer applies the whole bottle.",
+                feature.description());
+    }
+
+    @Test
+    public void drinkSipsUsesTheSipsConsumedModelAndDropsTheOldWaterKey() throws Exception {
+        String text = readMixin("crash/MixinItemDrinkSips");
+        Assert.assertEquals(2, count(text, "@Overwrite"));
+        Assert.assertTrue(text.contains("protected ItemStack drinking("));
+        Assert.assertTrue(text.contains("protected ItemStack postDrink("));
+        Assert.assertTrue("the drinking body must use the pure sip helper",
+                text.replaceAll("\\s+", " ").contains("DrinkSips.sips(getMaxDamage(is), "
+                        + "is.getItemDamage(), maxSips, canDrinkInParts, volume)"));
+        Assert.assertTrue("the first new-model drink must record the sip count",
+                text.contains("setInteger(\"SipsConsumed\", sips)"));
+        Assert.assertTrue("the old water counter must be removed on first use",
+                text.contains("removeTag(\"WaterConsumed\")"));
+        Assert.assertFalse("the new model must not read the old water counter",
+                text.contains("getInteger(\"WaterConsumed\")"));
+        Assert.assertTrue("postDrink must add the consumed sips to damage",
+                text.contains("is.getItemDamage() "
+                        + "+ is.stackTagCompound.getInteger(\"SipsConsumed\")"));
+        Assert.assertTrue("the remaining stack must clear its sip count",
+                text.contains("removeTag(\"SipsConsumed\")"));
+    }
+
+    @Test
+    public void alcoholCapIsComputedBeforeTheParentDrink() throws Exception {
+        String text = readMixin("crash/MixinItemAlcohol");
+        Assert.assertFalse("the old full-drink flag is gone", text.contains("fullDrink"));
+        Assert.assertTrue("the cap must come from the pure helper",
+                text.contains("DrinkSips.cap(alcoholContent, getVolume())"));
+        int cap = text.indexOf("DrinkSips.cap(alcoholContent, getVolume())");
+        int parent = text.indexOf("super.drinking(");
+        Assert.assertTrue("the cap must precede super.drinking", cap >= 0 && parent > cap);
+        Assert.assertTrue("the alcohol body must read the recorded sips",
+                text.contains("getInteger(\"SipsConsumed\")"));
+        Assert.assertTrue("a partial drink must scale the alcohol by the consumed volume",
+                text.contains("fs.consumeAlcohol(alcoholContent * ((float) deltaDrink / 250f))"));
+    }
+
+    @Test
+    public void setupEnablesTheThreeMissingPartDrinks() throws Exception {
+        String text = readMixin("crash/MixinItemSetupDrinkParts");
+        Assert.assertTrue("the TFC setup method must stay unremapped",
+                text.contains("@Mixin(value = ItemSetup.class, remap = false)"));
+        Assert.assertTrue(text.contains("method = \"setup\""));
+        Assert.assertTrue(text.contains("@At(\"TAIL\")"));
+        Assert.assertEquals("mead, milk and coconut juice must all be enabled",
+                3, count(text, "setCanDrinkInParts(true)"));
+        for (String drink : Arrays.asList("TFCItems.mead", "TFCItems.milk",
+                "TFCItems.coconutJuice")) {
+            Assert.assertTrue(drink + " is not enabled", text.contains(drink));
+        }
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {
