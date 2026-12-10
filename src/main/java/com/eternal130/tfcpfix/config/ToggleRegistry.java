@@ -197,7 +197,12 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinItemPotteryBase"),
                 mixin("gameplay.MixinItemPotterySheetMold"),
                 mixin("gameplay.MixinItemPotteryBlowpipe"),
-                mixin("gameplay.MixinItemPotterySmallVessel")));
+                mixin("gameplay.MixinItemPotterySmallVessel"),
+                mixin("gameplay.MixinContainerMold"),
+                mixin("gameplay.MixinContainerLiquidVessel"),
+                mixin("gameplay.MixinSlotLiquidVessel"),
+                mixin("gameplay.MixinTECrucible"),
+                mixin("gameplay.MixinItemMeltedMetal")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

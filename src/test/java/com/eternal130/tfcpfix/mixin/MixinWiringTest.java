@@ -241,6 +241,38 @@ public class MixinWiringTest {
                 Arrays.asList("ItemPotterySmallVessel", "onSmashed", "MetalType", "MetalAmount",
                         "ItemMetalChunk.setItemMetal", "ItemMetalChunk.setItemReturnAmount",
                         "Math.min(amount, Short.MAX_VALUE)"));
+        REQUIRED.put("gameplay.MixinContainerMold",
+                Arrays.asList("ContainerMold", "detectAndSendChanges", "ItemPotteryMoldBase",
+                        "((ItemPotteryMoldBase) is.getItem()).setToMinimumUnits(is);",
+                        "int sourceUnits = sourceMold.getUnits(sourceStack);",
+                        "int inputUnits = inputMold.getUnits(inputStack);",
+                        "if (sourceUnits > 0 && inputUnits < inputMold.getMaxUnits())",
+                        "sourceMold.addUnits(sourceStack, sourceUnits - 1);",
+                        "inputMold.addUnits(inputStack, inputUnits + 1);",
+                        "if (sourceUnits - 1 <= 0)",
+                        "int leftover = sourceUnits - unitsAdded;",
+                        "((ItemPotteryMoldBase) sourceItem).addUnits(sourceStack, leftover);"));
+        REQUIRED.put("gameplay.MixinContainerLiquidVessel",
+                Arrays.asList("ContainerLiquidVessel", "detectAndSendChanges",
+                        "int added = Math.min(2, metalAmount);",
+                        "addUnits(is, added)",
+                        "int remaining = metalAmount - added;",
+                        "nbt.setInteger(\"MetalAmount\", remaining);"));
+        REQUIRED.put("gameplay.MixinSlotLiquidVessel",
+                Arrays.asList("SlotLiquidVessel", "isItemValid",
+                        "getUnits(itemstack)", "getMaxUnits()",
+                        "itemstack.getItemDamage() == 1"));
+        REQUIRED.put("gameplay.MixinTECrucible",
+                Arrays.asList("TECrucible", "updateEntity",
+                        "int units = ((ItemPotteryMoldBase) itemToSmelt).getUnits(stackToSmelt);",
+                        "if (units > 1)",
+                        "((ItemPotteryMoldBase) itemToSmelt).setToMinimumUnits(stackToSmelt);",
+                        "((ItemPotteryMoldBase) itemToSmelt).addUnits(stackToSmelt, units - 1);",
+                        "this.addMetal(inputMetal, (short) Math.max(0, units));"));
+        REQUIRED.put("gameplay.MixinItemMeltedMetal",
+                Arrays.asList("ItemMeltedMetal", "addItemInformation", "onUpdate",
+                        "int units = getUnits(is);", "units < getMaxUnits()",
+                        "super.onUpdate(is, world, entity, i, isSelected);"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -761,16 +793,111 @@ public class MixinWiringTest {
     }
 
     @Test
-    public void metalUnitsOwnsTheMoldAndPotteryMixins() {
+    public void metalUnitsOwnsTheMoldContainerAndCrucibleMixins() {
         assertFeatureMixins("gameplay.metalUnits",
                 "gameplay.MixinItemPotteryMoldBase",
                 "gameplay.MixinItemPotteryBase",
                 "gameplay.MixinItemPotterySheetMold",
                 "gameplay.MixinItemPotteryBlowpipe",
-                "gameplay.MixinItemPotterySmallVessel");
+                "gameplay.MixinItemPotterySmallVessel",
+                "gameplay.MixinContainerMold",
+                "gameplay.MixinContainerLiquidVessel",
+                "gameplay.MixinSlotLiquidVessel",
+                "gameplay.MixinTECrucible",
+                "gameplay.MixinItemMeltedMetal");
         Feature feature = ToggleRegistry.byKey("gameplay.metalUnits");
         Assert.assertEquals("Metal units, molds and smashing use the correct counts, "
                 + "including hot-full molds.", feature.description());
+    }
+
+    @Test
+    public void containerMoldMovesUnitsWithoutPhantomMetal() throws Exception {
+        String text = readMixin("gameplay/MixinContainerMold");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertTrue(text.contains("public void detectAndSendChanges()"));
+        Assert.assertTrue("the fill must start at the canonical empty row",
+                text.contains("((ItemPotteryMoldBase) is.getItem()).setToMinimumUnits(is);"));
+        Assert.assertTrue("the transfer must read the source as units",
+                text.contains("int sourceUnits = sourceMold.getUnits(sourceStack);"));
+        Assert.assertTrue("the transfer must read the target as units",
+                text.contains("int inputUnits = inputMold.getUnits(inputStack);"));
+        Assert.assertTrue("the transfer must guard both sides",
+                text.contains("if (sourceUnits > 0 && inputUnits < inputMold.getMaxUnits())"));
+        Assert.assertTrue("one unit must leave the source",
+                text.contains("sourceMold.addUnits(sourceStack, sourceUnits - 1);"));
+        Assert.assertTrue("one unit must enter the target",
+                text.contains("inputMold.addUnits(inputStack, inputUnits + 1);"));
+        Assert.assertTrue("an empty source must become a ceramic mold",
+                text.contains("if (sourceUnits - 1 <= 0)"));
+        Assert.assertTrue("recipe leftovers must use unit arithmetic",
+                text.contains("int leftover = sourceUnits - unitsAdded;"));
+        Assert.assertFalse("damage must not be used as a unit count", text.contains("101 -"));
+    }
+
+    @Test
+    public void liquidVesselPourConsumesOnlyTheAddedUnits() throws Exception {
+        String text = readMixin("gameplay/MixinContainerLiquidVessel");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertTrue(text.contains("public void detectAndSendChanges()"));
+        Assert.assertTrue("the first pour must add at most the stored metal",
+                text.contains("int added = Math.min(2, metalAmount);"));
+        Assert.assertTrue("the first pour must add the same amount it consumes",
+                text.contains("addUnits(is, added)"));
+        Assert.assertTrue("the remaining metal must subtract the added units",
+                text.contains("int remaining = metalAmount - added;"));
+        Assert.assertTrue(text.contains("nbt.setInteger(\"MetalAmount\", remaining);"));
+        Assert.assertTrue(text.contains("if (remaining <= 0)"));
+        Assert.assertFalse("damage must not be used as a unit count", text.contains("101 -"));
+        Assert.assertFalse("the first pour must not seed an extra unit",
+                text.contains("metalAmount - 2"));
+    }
+
+    @Test
+    public void liquidVesselSlotAcceptsPartlyFilledMoldsByUnits() throws Exception {
+        String text = readMixin("gameplay/MixinSlotLiquidVessel");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertTrue(text.contains("public boolean isItemValid(ItemStack itemstack)"));
+        Assert.assertTrue("the slot must read the stored unit count",
+                text.contains("getUnits(itemstack)"));
+        Assert.assertTrue("the slot must read the mold capacity",
+                text.contains("getMaxUnits()"));
+        Assert.assertFalse("a 99-unit item must not be rejected by raw damage",
+                text.contains("getItemDamage() > 1"));
+    }
+
+    @Test
+    public void crucibleConsumesOneUnitAndStopsCleanly() throws Exception {
+        String text = readMixin("gameplay/MixinTECrucible");
+        Assert.assertEquals(1, count(text, "@Overwrite"));
+        Assert.assertTrue(text.contains("public void updateEntity()"));
+        Assert.assertTrue("the crucible must read units before consuming",
+                text.contains("int units = ((ItemPotteryMoldBase) itemToSmelt).getUnits(stackToSmelt);"));
+        Assert.assertTrue(text.contains("if (units > 1)"));
+        Assert.assertTrue("the remainder must be written through the canonical empty row",
+                text.contains("((ItemPotteryMoldBase) itemToSmelt).setToMinimumUnits(stackToSmelt);"));
+        Assert.assertTrue("one unit must be consumed",
+                text.contains("((ItemPotteryMoldBase) itemToSmelt).addUnits(stackToSmelt, units - 1);"));
+        Assert.assertTrue("the last unit must be accepted exactly once",
+                text.contains("this.addMetal(inputMetal, (short) Math.max(0, units));"));
+        Assert.assertFalse("the old damage step is gone", text.contains("newDamage"));
+        Assert.assertFalse("the old durability limit is gone", text.contains("getMaxDamage() - 1"));
+    }
+
+    @Test
+    public void meltedMetalDelegatesToTheBaseUnitArithmetic() throws Exception {
+        String text = readMixin("gameplay/MixinItemMeltedMetal");
+        Assert.assertEquals(2, count(text, "@Overwrite"));
+        Assert.assertTrue(text.contains("public void addItemInformation("));
+        Assert.assertTrue(text.contains("public void onUpdate(ItemStack is, World world, Entity entity, "
+                + "int i, boolean isSelected)"));
+        Assert.assertTrue("the display must read the base unit count",
+                text.contains("int units = getUnits(is);"));
+        Assert.assertTrue("the display must use the configured capacity",
+                text.contains("is.getItemDamage() != 0 && units < getMaxUnits()"));
+        Assert.assertTrue("the update must delegate to the base mold",
+                text.contains("super.onUpdate(is, world, entity, i, isSelected);"));
+        Assert.assertFalse("the old damage display is gone", text.contains("101 -"));
+        Assert.assertFalse("the old hot/cold damage shift is gone", text.contains("setItemDamage(1)"));
     }
 
     @Test

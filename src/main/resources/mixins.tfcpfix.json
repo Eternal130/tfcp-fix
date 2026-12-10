@@ -49,7 +49,12 @@
     "gameplay.MixinItemPotteryBlowpipe",
     "gameplay.MixinItemPotteryMoldBase",
     "gameplay.MixinItemPotterySheetMold",
-    "gameplay.MixinItemPotterySmallVessel"
+    "gameplay.MixinItemPotterySmallVessel",
+    "gameplay.MixinContainerMold",
+    "gameplay.MixinContainerLiquidVessel",
+    "gameplay.MixinSlotLiquidVessel",
+    "gameplay.MixinTECrucible",
+    "gameplay.MixinItemMeltedMetal"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
