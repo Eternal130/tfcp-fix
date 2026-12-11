@@ -323,6 +323,12 @@ public class FixConfigTest {
                                 + "MixinPlayerRenderHandlerMatrix"));
         Assert.assertTrue("the avatar lighting feature must stay enabled",
                 FixConfig.isFeatureEnabled("gameplay.inventoryAvatarLighting"));
+        Assert.assertTrue("the clothing depth feature must stay enabled",
+                FixConfig.isFeatureEnabled("gameplay.clothingDepth"));
+        Assert.assertTrue("the clothing depth Mixin must stay enabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client."
+                                + "MixinRenderClothingDepth"));
         for (String mixin : Arrays.asList(
                 "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar",
                 "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerLighting")) {

@@ -5,7 +5,12 @@ import com.eternal130.tfcpfix.config.ToggleRegistry;
 
 import org.junit.Assert;
 import org.junit.Test;
+import org.spongepowered.asm.lib.ClassReader;
+import org.spongepowered.asm.lib.ClassVisitor;
+import org.spongepowered.asm.lib.MethodVisitor;
+import org.spongepowered.asm.lib.Opcodes;
 
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -462,7 +467,7 @@ public class MixinWiringTest {
                         "remap = false", "require = 1"));
         REQUIRED.put("gameplay.client.MixinGuiInventoryTFCAvatar",
                 Arrays.asList("@Mixin(value = GuiInventoryTFC.class, remap = false)",
-                        "drawPlayerModel(IIFFFLnet/minecraft/entity/EntityLivingBase;)V",
+                        "drawPlayerModel(IIIFFLnet/minecraft/entity/EntityLivingBase;)V",
                         "OpenGlHelper.lastBrightnessX",
                         "OpenGlHelper.lastBrightnessY",
                         "OpenGlHelper.setLightmapTextureCoords("
@@ -2504,7 +2509,7 @@ public class MixinWiringTest {
         Assert.assertTrue("the Mixin must target GuiInventoryTFC without remapping",
                 text.contains("@Mixin(value = GuiInventoryTFC.class, remap = false)"));
         Assert.assertTrue("the static avatar descriptor is missing",
-                text.contains("drawPlayerModel(IIFFFLnet/minecraft/entity/EntityLivingBase;)V"));
+                text.contains("drawPlayerModel(IIIFFLnet/minecraft/entity/EntityLivingBase;)V"));
         Assert.assertTrue("the previous X brightness must be read",
                 text.contains("OpenGlHelper.lastBrightnessX"));
         Assert.assertTrue("the previous Y brightness must be read",
@@ -2522,6 +2527,37 @@ public class MixinWiringTest {
                 text.contains("@At(\"RETURN\")"));
         Assert.assertEquals("both injections must require their single site",
                 2, count(text, "require = 1"));
+    }
+
+    @Test
+    public void avatarLightingTargetsTheRealDrawPlayerModelDescriptor() throws Exception {
+        InputStream stream = ClassLoader.getSystemResourceAsStream(
+                "com/dunk/tfc/GUI/GuiInventoryTFC.class");
+        Assert.assertNotNull("TFC+ GuiInventoryTFC.class is missing from the test classpath; "
+                + "the avatar descriptor cannot be validated", stream);
+        final Set<String> descriptors = new LinkedHashSet<String>();
+        try {
+            new ClassReader(stream).accept(new ClassVisitor(Opcodes.ASM5) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String descriptor,
+                        String signature, String[] exceptions) {
+                    if ("drawPlayerModel".equals(name)) {
+                        descriptors.add(descriptor);
+                    }
+                    return null;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        } finally {
+            stream.close();
+        }
+        Assert.assertEquals("GuiInventoryTFC must declare exactly one drawPlayerModel overload",
+                1, descriptors.size());
+        String descriptor = descriptors.iterator().next();
+        Assert.assertEquals("GuiInventoryTFC.drawPlayerModel changed; update the avatar Mixin",
+                "(IIIFFLnet/minecraft/entity/EntityLivingBase;)V", descriptor);
+        String text = readMixin("gameplay/client/MixinGuiInventoryTFCAvatar");
+        Assert.assertTrue("the avatar Mixin does not target drawPlayerModel" + descriptor,
+                text.contains("drawPlayerModel" + descriptor));
     }
 
     @Test

@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = GuiInventoryTFC.class, remap = false)
 public class MixinGuiInventoryTFCAvatar {
     private static final String DRAW_PLAYER_MODEL =
-            "drawPlayerModel(IIFFFLnet/minecraft/entity/EntityLivingBase;)V";
+            "drawPlayerModel(IIIFFLnet/minecraft/entity/EntityLivingBase;)V";
 
     @Unique private static float tfcpfix$lastBrightnessX;
     @Unique private static float tfcpfix$lastBrightnessY;

@@ -20,7 +20,7 @@ public class MixinPlayerRenderHandlerLighting {
     @Inject(method = "onPlayerRenderTickPost",
             at = @At(value = "INVOKE",
                     target = "Lorg/lwjgl/opengl/GL11;glEnable(I)V",
-                    ordinal = 0, shift = At.Shift.BEFORE),
+                    ordinal = 0, shift = At.Shift.BEFORE, remap = false),
             require = 1, remap = false)
     private void tfcpfix$enableStandardLighting(CallbackInfo ci) {
         RenderHelper.enableStandardItemLighting();
@@ -29,7 +29,7 @@ public class MixinPlayerRenderHandlerLighting {
     @Inject(method = "onPlayerRenderTickPost",
             at = @At(value = "INVOKE",
                     target = "Lorg/lwjgl/opengl/GL11;glDisable(I)V",
-                    ordinal = 1, shift = At.Shift.AFTER),
+                    ordinal = 1, shift = At.Shift.AFTER, remap = false),
             require = 1, remap = false)
     private void tfcpfix$restoreCullFace(CallbackInfo ci) {
         GL11.glEnable(GL11.GL_CULL_FACE);

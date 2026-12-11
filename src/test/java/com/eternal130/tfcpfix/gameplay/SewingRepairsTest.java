@@ -186,7 +186,9 @@ public class SewingRepairsTest {
         reader.join();
         // The reader can finish its fixed sample count before the writers
         // reach the full batch under load. Sample the settled state so the
-        // max check proves the live count never exceeded the stable size.
+        // observed max is at least the stable size. This does not prove every
+        // transient was observed, but a sampled spike above the stable size
+        // still fails.
         noteMax(maxRepairs, countRepairs(manager));
         Assert.assertNull(failure.get());
         Assert.assertEquals(RACE_REPAIRS, countRepairs(manager));
