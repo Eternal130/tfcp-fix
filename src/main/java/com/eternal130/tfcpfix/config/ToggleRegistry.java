@@ -292,6 +292,11 @@ public final class ToggleRegistry {
         features.add(Feature.of("gameplay.clothingDepth", "gameplay",
                 "Clothing is drawn slightly behind armor so the two no longer z-fight.",
                 mixin("gameplay.client.MixinRenderClothingDepth")));
+        features.add(Feature.of("gameplay.inventoryAvatarLighting", "gameplay",
+                "The inventory avatar is fully lit at night and restores its lightmap "
+                        + "and cull state afterwards.",
+                mixin("gameplay.client.MixinGuiInventoryTFCAvatar"),
+                mixin("gameplay.client.MixinPlayerRenderHandlerLighting")));
         features.add(Feature.of("assets.iconFilenames", "assets",
                 "Coconut shell and solidified glass use the icon files already present in "
                         + "TFC+ 0.89.1 without shipping textures.",

@@ -291,6 +291,26 @@ public class FixConfigTest {
     }
 
     @Test
+    public void inventoryAvatarLightingSwitchGatesBothMixins() throws IOException {
+        write("gameplay.inventoryAvatarLighting=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("the avatar lighting feature must be disabled",
+                FixConfig.isFeatureEnabled("gameplay.inventoryAvatarLighting"));
+        Assert.assertFalse("the avatar Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar"));
+        Assert.assertFalse("the lighting Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client."
+                                + "MixinPlayerRenderHandlerLighting"));
+        Assert.assertTrue("the clothing depth feature must stay enabled",
+                FixConfig.isFeatureEnabled("gameplay.clothingDepth"));
+        Assert.assertTrue("the clothing depth Mixin must stay enabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth"));
+    }
+
+    @Test
     public void loadingTwiceDoesNotDuplicateKeys() throws IOException {
         FixConfig.load(dir);
         File file = new File(dir, FixConfig.FILE_NAME);
