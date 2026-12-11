@@ -94,6 +94,9 @@ gameplay.craftingFixes
 gameplay.blocksAndItems
 gameplay.tooltips
 gameplay.healthGui
+gameplay.clothingDepth
+gameplay.inventoryAvatarLighting
+gameplay.playerRenderMatrix
 ```
 
 `gameplay.crucibleHeat` works independently of `gameplay.metalUnits`: turning
@@ -102,6 +105,12 @@ check, and turning off `gameplay.crucibleHeat` keeps the metal-unit fixes.
 The jug and bed tooltips are code fixes under `gameplay.tooltips`; the addon's
 language keys are always loaded and feature switches only skip Mixins, so the
 straw help remains visible even when `gameplay.tooltips` is disabled.
+
+The three client-visual keys are independent: `gameplay.clothingDepth` only
+changes clothing depth, `gameplay.inventoryAvatarLighting` controls the
+inventory avatar lightmap and the 180° standard lighting/cull restore, and
+`gameplay.playerRenderMatrix` only changes the third-person shoe/boot matrix
+undo. Setting `gameplay=false` disables all three.
 
 The performance keys in this version are:
 
