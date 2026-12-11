@@ -1,6 +1,6 @@
 # TFCP Fix
 
-Crash, stability, data-loss, gameplay and performance fixes for TerraFirmaCraft+ 0.89.1.
+Crash, stability, data-loss, gameplay, performance and resource fixes for TerraFirmaCraft+ 0.89.1.
 
 ## Requirements
 
@@ -125,6 +125,22 @@ performance.renderStateCull
 performance.clothingRescale
 performance.coracleLighting
 ```
+
+The resource keys in this version are:
+
+```text
+assets.iconFilenames
+assets.scrapCanvases      (requires gameplay.sewingCanvas)
+```
+
+Both resource features are client-only: they change which icon and canvas files the
+client looks up, and their Mixins are never applied on a dedicated server. Setting
+`assets=false` skips both. `assets.scrapCanvases` requires
+`gameplay.sewingCanvas`, so disabling the sewing-canvas alpha fix also disables the
+scrap-canvas mapping; `assets.iconFilenames` stays independent. The addon ships no
+copies of TFC+ textures or language files. The jar only adds the straw and drink help
+keys under `assets/tfcpfix/lang`, and a resource pack can still replace the resolved
+textures.
 
 Set a category to `false` to skip every feature in it. Set a feature to
 `false` to skip only that feature's Mixins:
