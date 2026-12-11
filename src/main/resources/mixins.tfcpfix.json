@@ -144,7 +144,8 @@
     "gameplay.client.MixinGuiSewing",
     "gameplay.client.MixinTFC_TexturesCanvas",
     "gameplay.client.MixinItemDrinkTooltip",
-    "gameplay.client.MixinGuiHealth"
+    "gameplay.client.MixinGuiHealth",
+    "assets.client.MixinItemTerraIcons"
   ],
   "injectors": {
     "defaultRequire": 1,

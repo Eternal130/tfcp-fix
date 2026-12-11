@@ -289,6 +289,10 @@ public final class ToggleRegistry {
                 "The health screen shows the actual fracture severity and treatment, "
                         + "and piercing wounds show their own elapsed time.",
                 mixin("gameplay.client.MixinGuiHealth")));
+        features.add(Feature.of("assets.iconFilenames", "assets",
+                "Coconut shell and solidified glass use the icon files already present in "
+                        + "TFC+ 0.89.1 without shipping textures.",
+                mixin("assets.client.MixinItemTerraIcons")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

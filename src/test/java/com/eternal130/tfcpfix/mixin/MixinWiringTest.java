@@ -433,6 +433,12 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.client.MixinGuiHealth",
                 Arrays.asList("GuiHealth", "drawGuiContainerForegroundLayer",
                         "crushWoundSev", "crushWoundTreat", "pierceWound"));
+        REQUIRED.put("assets.client.MixinItemTerraIcons",
+                Arrays.asList("@Mixin(value = ItemTerra.class, remap = false)",
+                        "registerIcons",
+                        "Lnet/minecraft/client/renderer/texture/IIconRegister;registerIcon"
+                                + "(Ljava/lang/String;)Lnet/minecraft/util/IIcon;",
+                        "AssetRedirects.iconName(name)", "require = 3"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -2281,6 +2287,34 @@ public class MixinWiringTest {
                 common.contains("gameplay.MixinBlockBedTooHot"));
         Assert.assertFalse("the bed Mixin must not be client-only",
                 client.contains("gameplay.MixinBlockBedTooHot"));
+    }
+
+    @Test
+    public void iconFilenamesOwnsItsClientMixinWithoutRequirements() throws Exception {
+        assertFeatureMixins("assets.iconFilenames",
+                "assets.client.MixinItemTerraIcons");
+        Feature feature = ToggleRegistry.byKey("assets.iconFilenames");
+        Assert.assertNotNull("the icon feature is not registered", feature);
+        Assert.assertEquals("Coconut shell and solidified glass use the icon files already "
+                + "present in TFC+ 0.89.1 without shipping textures.", feature.description());
+        Assert.assertEquals("assets", feature.category());
+        Assert.assertTrue("the icon feature must not require another feature",
+                feature.requires().isEmpty());
+
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertFalse("the icon Mixin must not load on the server",
+                commonEnd > commonStart
+                        && json.substring(commonStart, commonEnd)
+                                .contains("assets.client.MixinItemTerraIcons"));
+        Assert.assertTrue("the icon Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("assets.client.MixinItemTerraIcons"));
     }
 
     @Test
