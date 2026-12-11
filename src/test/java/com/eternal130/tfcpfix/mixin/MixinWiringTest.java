@@ -379,6 +379,17 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.MixinEntityLivingLeash",
                 Arrays.asList("EntityLivingHandler", "onEntityDeath", "EntityLeashKnot",
                         "clearLeashed"));
+        REQUIRED.put("gameplay.MixinEntityDamageArmorDT",
+                Arrays.asList("EntityDamageHandler", "onEntityHurt", "\"cactus\"",
+                        "applyArmorCalculations",
+                        "Lnet/minecraft/util/DamageSource;getSourceOfDamage()",
+                        "return attacker != null ? attacker : entity;"));
+        REQUIRED.put("gameplay.MixinEntityLivingRoadProbe",
+                Arrays.asList("EntityLivingHandler", "onEntityLivingUpdate",
+                        "MathHelper.floor_double", "0.05D", "ordinal = 1"));
+        REQUIRED.put("gameplay.MixinBlockTeepee",
+                Arrays.asList("BlockTeepee", "public boolean isNormalCube()",
+                        "public boolean isNormalCube(IBlockAccess world, int x, int y, int z)"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -1796,6 +1807,101 @@ public class MixinWiringTest {
                 text.contains("getLeashedToEntity() instanceof EntityLeashKnot"));
         Assert.assertTrue("the lead must be dropped and the knot cleared",
                 text.contains("clearLeashed(true, true);"));
+    }
+
+    @Test
+    public void armorRoadAndTentFixesOwnTheirMixins() {
+        assertFeatureMixins("gameplay.armorDurability",
+                "gameplay.MixinEntityDamageArmorDT");
+        Feature armor = ToggleRegistry.byKey("gameplay.armorDurability");
+        Assert.assertEquals("Cactus and berry-bush damage uses TFC armor durability "
+                + "instead of bypassing it.", armor.description());
+
+        assertFeatureMixins("gameplay.roadSpeed",
+                "gameplay.MixinEntityLivingRoadProbe");
+        Feature road = ToggleRegistry.byKey("gameplay.roadSpeed");
+        Assert.assertEquals("The road speed probe reads the block actually underfoot, "
+                + "so roads on sand keep their speed bonus.", road.description());
+
+        assertFeatureMixins("gameplay.teepeeSuffocation",
+                "gameplay.MixinBlockTeepee");
+        Feature teepee = ToggleRegistry.byKey("gameplay.teepeeSuffocation");
+        Assert.assertEquals("Tents are not normal cubes, so animals inside no longer "
+                + "take suffocation damage.", teepee.description());
+    }
+
+    @Test
+    public void armorDurabilityOverwriteKeepsTheReferenceBranches() throws Exception {
+        String text = readMixin("gameplay/MixinEntityDamageArmorDT");
+        Assert.assertTrue("the Mixin must target the TFC damage handler without remapping",
+                text.contains("@Mixin(value = EntityDamageHandler.class, remap = false)"));
+        Assert.assertTrue("the Forge event handler must be overwritten without remapping",
+                text.contains("@Overwrite(remap = false)\n"
+                        + "    public void onEntityHurt(LivingHurtEvent event)"));
+        Assert.assertTrue("cactus damage must use the TFC armor path",
+                text.contains("|| \"cactus\".equals(event.source.damageType)"));
+        for (String branch : Arrays.asList("DamageSource.onFire", "DamageSource.fall",
+                "DamageSource.drown", "DamageSource.lava", "DamageSource.inWall",
+                "DamageSource.fallingBlock", "isExplosion()", "DamageSource.magic",
+                "EntityJavelin", "EntityHorseTFC", "FoodStatsTFC.getMaxHealth")) {
+            Assert.assertTrue(branch + " must stay in the overwritten body", text.contains(branch));
+        }
+        Assert.assertTrue("the armor call must stay on the overwritten path",
+                text.contains("applyArmorCalculations(entity, event.source, event.ammount)"));
+        Assert.assertTrue("the null attacker must fall back to the victim",
+                text.contains("return attacker != null ? attacker : entity;"));
+        Assert.assertTrue("the redirect must select the vanilla source call",
+                text.contains("target = \"Lnet/minecraft/util/DamageSource;getSourceOfDamage()\"")
+                        && text.contains("remap = true"));
+        Assert.assertTrue("the redirect must hook applyArmorCalculations without remapping",
+                text.contains("method = \"applyArmorCalculations\"")
+                        && text.contains("remap = false"));
+        Assert.assertEquals("the armor call is redirected exactly once", 1,
+                count(text, "@Redirect"));
+        Assert.assertTrue("the redirect must require its single site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void roadProbeReadsTheBlockUnderfoot() throws Exception {
+        String text = readMixin("gameplay/MixinEntityLivingRoadProbe");
+        Assert.assertTrue("the Mixin must target the TFC living handler without remapping",
+                text.contains("@Mixin(value = EntityLivingHandler.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the event handler",
+                text.contains("method = \"onEntityLivingUpdate\"")
+                        && text.contains("@Redirect"));
+        Assert.assertTrue("the event handler selector must stay unremapped",
+                text.contains("remap = false"));
+        Assert.assertTrue("the vanilla getBlock call must remap",
+                text.contains("Lnet/minecraft/world/World;getBlock(III)Lnet/minecraft/block/Block;")
+                        && text.contains("remap = true"));
+        Assert.assertTrue("the support probe must be the second getBlock call",
+                text.contains("ordinal = 1"));
+        Assert.assertTrue("the support probe must read the player's block",
+                text.contains("MathHelper.floor_double(entity.posX)"));
+        Assert.assertTrue("the support probe must read just below the feet",
+                text.contains("MathHelper.floor_double(entity.posY - 0.05D)"));
+        Assert.assertTrue("the support probe must read the player's column",
+                text.contains("MathHelper.floor_double(entity.posZ)"));
+        Assert.assertTrue("a non-player entity must keep the original probe",
+                text.contains("return world.getBlock(x, y, z);"));
+        Assert.assertFalse("the old north offset must be gone", text.contains("posZ - 1"));
+        Assert.assertTrue("the redirect must require its single site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void teepeeIsNotANormalCube() throws Exception {
+        String text = readMixin("gameplay/MixinBlockTeepee");
+        Assert.assertTrue("the Mixin must target BlockTeepee without remapping",
+                text.contains("@Mixin(value = BlockTeepee.class, remap = false)"));
+        Assert.assertTrue("the mixin must sit in the block hierarchy so the no-arg override is remapped",
+                text.contains("extends BlockTerra"));
+        Assert.assertTrue("the no-arg normal-cube override must be a plain inherited method",
+                text.contains("public boolean isNormalCube() {\n        return false;\n    }"));
+        Assert.assertTrue("the world-based normal-cube override must be a plain inherited method",
+                text.contains("public boolean isNormalCube(IBlockAccess world, int x, int y, int z) {\n"
+                        + "        return false;\n    }"));
+        Assert.assertFalse("both methods are inherited overrides, not overwrites",
+                text.contains("@Overwrite"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

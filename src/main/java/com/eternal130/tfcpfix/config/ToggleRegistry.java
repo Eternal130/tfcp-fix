@@ -254,6 +254,15 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinEntityFishDespawn"),
                 mixin("gameplay.MixinEntityBearDimorphism"),
                 mixin("gameplay.MixinEntityLivingLeash")));
+        features.add(Feature.of("gameplay.armorDurability", "gameplay",
+                "Cactus and berry-bush damage uses TFC armor durability instead of bypassing it.",
+                mixin("gameplay.MixinEntityDamageArmorDT")));
+        features.add(Feature.of("gameplay.roadSpeed", "gameplay",
+                "The road speed probe reads the block actually underfoot, so roads on sand keep their speed bonus.",
+                mixin("gameplay.MixinEntityLivingRoadProbe")));
+        features.add(Feature.of("gameplay.teepeeSuffocation", "gameplay",
+                "Tents are not normal cubes, so animals inside no longer take suffocation damage.",
+                mixin("gameplay.MixinBlockTeepee")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

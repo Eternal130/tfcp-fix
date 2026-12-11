@@ -82,7 +82,10 @@
     "gameplay.MixinTEFoodPrepWeight",
     "gameplay.MixinEntityFishDespawn",
     "gameplay.MixinEntityBearDimorphism",
-    "gameplay.MixinEntityLivingLeash"
+    "gameplay.MixinEntityLivingLeash",
+    "gameplay.MixinEntityDamageArmorDT",
+    "gameplay.MixinEntityLivingRoadProbe",
+    "gameplay.MixinBlockTeepee"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
