@@ -325,7 +325,7 @@ public final class FixConfig {
     }
 
     private static boolean resolveFeature(Feature feature, Set<String> visiting) {
-        if (!isFeatureEnabled(feature.key())) {
+        if (!isEnabled(feature.category()) || !isFeatureEnabled(feature.key())) {
             return false;
         }
         if (!visiting.add(feature.key())) {

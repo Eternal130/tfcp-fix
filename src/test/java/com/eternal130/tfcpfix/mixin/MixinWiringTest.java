@@ -435,12 +435,14 @@ public class MixinWiringTest {
                         "crushWoundSev", "crushWoundTreat", "pierceWound"));
         REQUIRED.put("assets.client.MixinItemTerraIcons",
                 Arrays.asList("@Mixin(value = ItemTerra.class, remap = false)",
+                        "@Redirect", "value = \"INVOKE\"",
                         "registerIcons",
                         "Lnet/minecraft/client/renderer/texture/IIconRegister;registerIcon"
                                 + "(Ljava/lang/String;)Lnet/minecraft/util/IIcon;",
                         "AssetRedirects.iconName(name)", "require = 3"));
         REQUIRED.put("assets.client.MixinItemLeatherScrapCanvas",
                 Arrays.asList("@Mixin(value = ItemLeather.class, remap = false)",
+                        "@ModifyArg", "value = \"INVOKE\"",
                         "method = \"registerIcons\"",
                         "Lnet/minecraft/util/ResourceLocation;<init>"
                                 + "(Ljava/lang/String;Ljava/lang/String;)V",
@@ -2322,6 +2324,11 @@ public class MixinWiringTest {
                 clientEnd > clientStart
                         && json.substring(clientStart, clientEnd)
                                 .contains("assets.client.MixinItemTerraIcons"));
+
+        String mixin = readMixin("assets/client/MixinItemTerraIcons");
+        Assert.assertTrue("the icon hook must be a redirect", mixin.contains("@Redirect"));
+        Assert.assertTrue("the icon hook must target an invoke",
+                mixin.contains("value = \"INVOKE\""));
     }
 
     @Test
@@ -2338,6 +2345,10 @@ public class MixinWiringTest {
         String mixin = readMixin("assets/client/MixinItemLeatherScrapCanvas");
         Assert.assertTrue("the Mixin must target ItemLeather without remapping",
                 mixin.contains("@Mixin(value = ItemLeather.class, remap = false)"));
+        Assert.assertTrue("the hook must modify the constructor argument",
+                mixin.contains("@ModifyArg"));
+        Assert.assertTrue("the hook must target an invoke",
+                mixin.contains("value = \"INVOKE\""));
         Assert.assertTrue("the hook must target the vanilla registerIcons override",
                 mixin.contains("method = \"registerIcons\"")
                         && mixin.contains("remap = true"));
@@ -2351,7 +2362,7 @@ public class MixinWiringTest {
         Assert.assertTrue("the hook must require its single constructor call",
                 mixin.contains("require = 1"));
         Assert.assertEquals("both the constructor target and the hook must remap",
-                2, count(mixin, "remap = true"));
+                2, count(mixin.replaceAll("\\s+", " "), "remap = true"));
     }
 
     @Test
