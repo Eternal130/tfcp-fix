@@ -267,6 +267,13 @@ public final class ToggleRegistry {
         features.add(Feature.of("gameplay.teepeeSuffocation", "gameplay",
                 "Tents are not normal cubes, so animals inside no longer take suffocation damage.",
                 mixin("gameplay.MixinBlockTeepee")));
+        features.add(Feature.of("gameplay.craftingFixes", "gameplay",
+                "Eggs cannot be cut with a knife, quern shift-clicking no longer duplicates output, "
+                        + "malting rejects underweight inputs, and pewter sheets make trapdoors.",
+                mixin("gameplay.MixinRecipesKnifeEgg"),
+                mixin("gameplay.MixinRecipesPewterTrapdoor"),
+                mixin("gameplay.MixinContainerQuernShift"),
+                mixin("gameplay.MixinBarrelFireRecipeWeight")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

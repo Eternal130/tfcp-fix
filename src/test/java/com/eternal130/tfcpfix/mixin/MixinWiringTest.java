@@ -397,6 +397,18 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.MixinBlockTeepee",
                 Arrays.asList("BlockTeepee", "public boolean isNormalCube()",
                         "public boolean isNormalCube(IBlockAccess world, int x, int y, int z)"));
+        REQUIRED.put("gameplay.MixinRecipesKnifeEgg",
+                Arrays.asList("Recipes", "registerFoodRecipes", "TFCItems.egg",
+                        "TFCItems.eggCooked", "GameRegistry.addRecipe", "require = 1"));
+        REQUIRED.put("gameplay.MixinRecipesPewterTrapdoor",
+                Arrays.asList("Recipes", "registerAnvilRecipes", "pewterSheet",
+                        "addTrapDoor", "ordinal = 12", "index = 0", "require = 1"));
+        REQUIRED.put("gameplay.MixinContainerQuernShift",
+                Arrays.asList("ContainerQuern", "transferStackInSlot", "mergeItemStack",
+                        "5", "index = 1", "require = 1"));
+        REQUIRED.put("gameplay.MixinBarrelFireRecipeWeight",
+                Arrays.asList("BarrelFireRecipe", "matches", "Food.getWeight",
+                        "baseWeight", "ItemFoodTFC", "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -1921,6 +1933,103 @@ public class MixinWiringTest {
                         + "        return false;\n    }"));
         Assert.assertFalse("both methods are inherited overrides, not overwrites",
                 text.contains("@Overwrite"));
+    }
+
+    @Test
+    public void craftingFixesOwnsTheFourMixins() {
+        assertFeatureMixins("gameplay.craftingFixes",
+                "gameplay.MixinRecipesKnifeEgg",
+                "gameplay.MixinRecipesPewterTrapdoor",
+                "gameplay.MixinContainerQuernShift",
+                "gameplay.MixinBarrelFireRecipeWeight");
+        Feature feature = ToggleRegistry.byKey("gameplay.craftingFixes");
+        Assert.assertEquals("Eggs cannot be cut with a knife, quern shift-clicking no longer duplicates "
+                + "output, malting rejects underweight inputs, and pewter sheets make trapdoors.",
+                feature.description());
+    }
+
+    @Test
+    public void knifeEggRedirectSkipsOnlyTheEggRecipe() throws Exception {
+        String text = readMixin("gameplay/MixinRecipesKnifeEgg");
+        Assert.assertTrue("the Mixin must target the TFC recipe table without remapping",
+                text.contains("@Mixin(value = Recipes.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the food registration",
+                text.contains("method = \"registerFoodRecipes()V\"")
+                        && text.contains("@Redirect"));
+        Assert.assertTrue("the redirect must target the Forge recipe call",
+                text.contains("Lcpw/mods/fml/common/registry/GameRegistry;")
+                        && text.contains("addRecipe(Lnet/minecraft/item/crafting/IRecipe;)V"));
+        Assert.assertTrue("the loop item must be captured by name",
+                text.contains("@Local(name = \"i\") Item i"));
+        Assert.assertTrue("only the two egg items may lose the knife recipe",
+                text.contains("i != TFCItems.egg && i != TFCItems.eggCooked"));
+        Assert.assertEquals("the whole food loop must run through one redirect", 1,
+                count(text, "@Redirect"));
+        Assert.assertTrue("the redirect must require its single call site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void pewterTrapdoorReplacesTheDuplicateNickelCall() throws Exception {
+        String text = readMixin("gameplay/MixinRecipesPewterTrapdoor");
+        Assert.assertTrue("the Mixin must target the TFC recipe table without remapping",
+                text.contains("@Mixin(value = Recipes.class, remap = false)"));
+        Assert.assertTrue("the hook must target the anvil registration",
+                text.contains("method = \"registerAnvilRecipes"));
+        Assert.assertTrue("the hook must target the trapdoor helper",
+                text.contains("Lcom/dunk/tfc/Core/Recipes;addTrapDoor(Lnet/minecraft/item/Item;I)V"));
+        Assert.assertTrue("the duplicate nickel call is the thirteenth trapdoor call",
+                text.contains("ordinal = 12"));
+        Assert.assertTrue("the sheet argument is the first argument",
+                text.contains("index = 0"));
+        Assert.assertTrue("the first argument must become pewter",
+                text.contains("return TFCItems.pewterSheet;"));
+        Assert.assertEquals("one argument replacement is enough", 1, count(text, "@ModifyArg"));
+        Assert.assertTrue("the replacement must require its single call site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void quernShiftLandingRangeSkipsTheBlockedSlots() throws Exception {
+        String text = readMixin("gameplay/MixinContainerQuernShift");
+        Assert.assertTrue("the Mixin must target the quern container without remapping",
+                text.contains("@Mixin(value = ContainerQuern.class, remap = false)"));
+        Assert.assertTrue("the TFC transfer method must be hooked",
+                text.contains("method = \"transferStackInSlotTFC"));
+        Assert.assertTrue("the hook must target the base merge helper",
+                text.contains("Lcom/dunk/tfc/Containers/ContainerTFC;")
+                        && text.contains("mergeItemStack(Lnet/minecraft/item/ItemStack;IIZ)Z"));
+        Assert.assertTrue("only the first merge call may be redirected",
+                text.contains("ordinal = 0"));
+        Assert.assertTrue("the start index is the second merge argument",
+                text.contains("index = 1"));
+        Assert.assertTrue("the merge must start at the player inventory", text.contains("return 5;"));
+        Assert.assertTrue("the argument change must require its single call site",
+                text.contains("require = 1"));
+    }
+
+    @Test
+    public void maltingRejectsUnderweightFoodBeforeMatching() throws Exception {
+        String text = readMixin("gameplay/MixinBarrelFireRecipeWeight");
+        Assert.assertTrue("the Mixin must target the TFC fire recipe without remapping",
+                text.contains("@Mixin(value = BarrelFireRecipe.class, remap = false)"));
+        Assert.assertTrue("the hook must run at the head of matches",
+                text.contains("method = \"matches\"")
+                        && text.contains("at = @At(\"HEAD\")"));
+        Assert.assertTrue("the early rejection must cancel matches", text.contains("cancellable = true"));
+        Assert.assertTrue("the boolean match result must be returned through the callback",
+                text.contains("CallbackInfoReturnable<Boolean>"));
+        Assert.assertTrue("both the item and the recipe input must be food",
+                text.contains("item.getItem() instanceof ItemFoodTFC")
+                        && text.contains("recipeItem.getItem() instanceof ItemFoodTFC"));
+        Assert.assertTrue("the recipe getters must provide the input item",
+                text.contains("ItemStack recipeItem = getInItem();"));
+        Assert.assertTrue("the recipe getters must provide the input fluid",
+                text.contains("getInFluid() != null"));
+        Assert.assertTrue("the item weight must be read", text.contains("Food.getWeight(item)"));
+        Assert.assertTrue("the recipe weight must be named", text.contains("float baseWeight = "));
+        Assert.assertTrue("only underweight items may be rejected",
+                text.contains("weight < baseWeight"));
+        Assert.assertTrue("the rejection must return false", text.contains("cir.setReturnValue(false)"));
+        Assert.assertTrue("the injection must require its single call site", text.contains("require = 1"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

@@ -86,7 +86,11 @@
     "gameplay.MixinEntityLivingLeash",
     "gameplay.MixinEntityDamageArmorDT",
     "gameplay.MixinEntityLivingRoadProbe",
-    "gameplay.MixinBlockTeepee"
+    "gameplay.MixinBlockTeepee",
+    "gameplay.MixinRecipesKnifeEgg",
+    "gameplay.MixinRecipesPewterTrapdoor",
+    "gameplay.MixinContainerQuernShift",
+    "gameplay.MixinBarrelFireRecipeWeight"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
