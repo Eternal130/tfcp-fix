@@ -78,7 +78,9 @@ public final class FixConfig {
 
     /**
      * Returns the effective state of a feature after the file, environment and
-     * requirement checks. Unknown keys stay enabled.
+     * requirement checks. A disabled category records its features as disabled
+     * during {@code resolveRequirements}, so this also reflects the category
+     * switch. Unknown keys stay enabled.
      */
     public static boolean isFeatureEnabled(String key) {
         Boolean enabled = FEATURES.get(key);
@@ -295,8 +297,10 @@ public final class FixConfig {
     /**
      * Reports every switch that is explicitly off after the file and the
      * environment override, so the startup log proves which mixins were
-     * skipped. Features disabled later by {@code resolveRequirements} print
-     * their own line with the requirement suffix and are not repeated here.
+     * skipped. A disabled category is reported once here; its features are
+     * recorded as disabled later by {@code resolveRequirements} and do not
+     * print a second line. Features disabled by a missing requirement print
+     * their own line with the requirement suffix.
      */
     private static void logDisabledSwitches() {
         for (String category : ToggleRegistry.categories()) {
@@ -324,8 +328,17 @@ public final class FixConfig {
         }
     }
 
+    /**
+     * Resolves one feature against its category and requirements. A disabled
+     * category records the feature as disabled in the effective state even
+     * when its own key is on. Returns whether the feature is effective.
+     */
     private static boolean resolveFeature(Feature feature, Set<String> visiting) {
-        if (!isEnabled(feature.category()) || !isFeatureEnabled(feature.key())) {
+        if (!isEnabled(feature.category())) {
+            FEATURES.put(feature.key(), Boolean.FALSE);
+            return false;
+        }
+        if (!isFeatureEnabled(feature.key())) {
             return false;
         }
         if (!visiting.add(feature.key())) {

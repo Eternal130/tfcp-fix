@@ -5,7 +5,12 @@ import com.eternal130.tfcpfix.config.ToggleRegistry;
 
 import org.junit.Assert;
 import org.junit.Test;
+import org.spongepowered.asm.lib.ClassReader;
+import org.spongepowered.asm.lib.ClassVisitor;
+import org.spongepowered.asm.lib.MethodVisitor;
+import org.spongepowered.asm.lib.Opcodes;
 
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -448,6 +453,54 @@ public class MixinWiringTest {
                                 + "(Ljava/lang/String;Ljava/lang/String;)V",
                         "AssetRedirects.patternPath(path)",
                         "index = 1", "require = 1"));
+        REQUIRED.put("gameplay.client.MixinRenderClothingDepth",
+                Arrays.asList("@Mixin(value = RenderClothing.class, remap = false)",
+                        "doRender(Lnet/minecraft/entity/EntityLivingBase;"
+                                + "Lnet/minecraft/item/ItemStack;F"
+                                + "Lnet/minecraft/client/renderer/entity/RenderPlayer;"
+                                + "[Lnet/minecraft/item/ItemStack;)V",
+                        "GL11.glPushAttrib(GL11.GL_POLYGON_BIT)",
+                        "GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL)",
+                        "GL11.glPolygonOffset(1.0F, 1.0F)",
+                        "GL11.glPopAttrib()",
+                        "@At(\"HEAD\")", "@At(\"RETURN\")",
+                        "remap = false", "require = 1"));
+        REQUIRED.put("gameplay.client.MixinGuiInventoryTFCAvatar",
+                Arrays.asList("@Mixin(value = GuiInventoryTFC.class, remap = false)",
+                        "drawPlayerModel(IIIFFLnet/minecraft/entity/EntityLivingBase;)V",
+                        "OpenGlHelper.lastBrightnessX",
+                        "OpenGlHelper.lastBrightnessY",
+                        "OpenGlHelper.setLightmapTextureCoords("
+                                + "OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);",
+                        "tfcpfix$lastBrightnessX",
+                        "tfcpfix$lastBrightnessY",
+                        "@At(\"HEAD\")", "@At(\"RETURN\")",
+                        "require = 1"));
+        REQUIRED.put("gameplay.client.MixinPlayerRenderHandlerLighting",
+                Arrays.asList("@Mixin(value = PlayerRenderHandler.class, remap = false)",
+                        "method = \"onPlayerRenderTickPost\"",
+                        "target = \"Lorg/lwjgl/opengl/GL11;glEnable(I)V\"",
+                        "ordinal = 0",
+                        "RenderHelper.enableStandardItemLighting()",
+                        "target = \"Lorg/lwjgl/opengl/GL11;glDisable(I)V\"",
+                        "ordinal = 1",
+                        "GL11.glEnable(GL11.GL_CULL_FACE)",
+                        "require = 1"));
+        REQUIRED.put("gameplay.client.MixinPlayerRenderHandlerMatrix",
+                Arrays.asList("@Mixin(value = PlayerRenderHandler.class, remap = false)",
+                        "method = \"onPlayerRenderTickPost\"",
+                        "@ModifyArg",
+                        "target = \"Lorg/lwjgl/opengl/GL11;glTranslatef(FFF)V\"",
+                        "ordinal = 5",
+                        "index = 1",
+                        "return -0.5F / 16F;",
+                        "target = \"Lnet/minecraft/entity/player/EntityPlayer;isPlayerSleeping()Z\"",
+                        "ordinal = 2",
+                        "RenderPlayerEvent.Post e",
+                        "e.entityPlayer.getCurrentArmor(0) != null",
+                        "!e.entityPlayer.isSneaking()",
+                        "GL11.glTranslatef(0, -0.5F / 16F, 0);",
+                        "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -2381,6 +2434,233 @@ public class MixinWiringTest {
                 clientEnd > clientStart
                         && json.substring(clientStart, clientEnd)
                                 .contains("assets.client.MixinItemLeatherScrapCanvas"));
+    }
+
+    @Test
+    public void clothingDepthOwnsItsClientMixin() {
+        assertFeatureMixins("gameplay.clothingDepth",
+                "gameplay.client.MixinRenderClothingDepth");
+        Feature feature = ToggleRegistry.byKey("gameplay.clothingDepth");
+        Assert.assertEquals("gameplay", feature.category());
+        Assert.assertEquals("Clothing is drawn slightly behind armor so the two no longer z-fight.",
+                feature.description());
+    }
+
+    @Test
+    public void clothingDepthMixinUsesPolygonBitAndRestoresIt() throws Exception {
+        String text = readMixin("gameplay/client/MixinRenderClothingDepth");
+        Assert.assertTrue("the Mixin must target RenderClothing without remapping",
+                text.contains("@Mixin(value = RenderClothing.class, remap = false)"));
+        Assert.assertTrue("the float-before-renderer descriptor is missing",
+                text.contains("doRender(Lnet/minecraft/entity/EntityLivingBase;"
+                        + "Lnet/minecraft/item/ItemStack;F"
+                        + "Lnet/minecraft/client/renderer/entity/RenderPlayer;"
+                        + "[Lnet/minecraft/item/ItemStack;)V"));
+        Assert.assertTrue("the polygon state must be saved",
+                text.contains("GL11.glPushAttrib(GL11.GL_POLYGON_BIT)"));
+        Assert.assertTrue("polygon offset fill must be enabled",
+                text.contains("GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL)"));
+        Assert.assertTrue("the clothing must be pushed away from the camera",
+                text.contains("GL11.glPolygonOffset(1.0F, 1.0F)"));
+        Assert.assertTrue("the polygon state must be restored",
+                text.contains("GL11.glPopAttrib()"));
+        Assert.assertTrue("the push must run at the head",
+                text.contains("@At(\"HEAD\")"));
+        Assert.assertTrue("the restore must run at the return",
+                text.contains("@At(\"RETURN\")"));
+        Assert.assertEquals("both injections must require their single site",
+                2, count(text, "require = 1"));
+        Assert.assertFalse("0x8000 is the hint bit, not the polygon bit",
+                text.contains("0x8000"));
+    }
+
+    @Test
+    public void clothingDepthMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertFalse("the clothing depth Mixin must not load on the server",
+                commonEnd > commonStart
+                        && json.substring(commonStart, commonEnd)
+                                .contains("gameplay.client.MixinRenderClothingDepth"));
+        Assert.assertTrue("the clothing depth Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("gameplay.client.MixinRenderClothingDepth"));
+    }
+
+    @Test
+    public void inventoryAvatarLightingOwnsItsTwoClientMixins() {
+        assertFeatureMixins("gameplay.inventoryAvatarLighting",
+                "gameplay.client.MixinGuiInventoryTFCAvatar",
+                "gameplay.client.MixinPlayerRenderHandlerLighting");
+        Feature feature = ToggleRegistry.byKey("gameplay.inventoryAvatarLighting");
+        Assert.assertEquals("gameplay", feature.category());
+        Assert.assertEquals("The inventory avatar is fully lit at night and restores its "
+                + "lightmap and cull state afterwards.", feature.description());
+    }
+
+    @Test
+    public void avatarLightingMixinRestoresTheLightmap() throws Exception {
+        String text = readMixin("gameplay/client/MixinGuiInventoryTFCAvatar");
+        Assert.assertTrue("the Mixin must target GuiInventoryTFC without remapping",
+                text.contains("@Mixin(value = GuiInventoryTFC.class, remap = false)"));
+        Assert.assertTrue("the static avatar descriptor is missing",
+                text.contains("drawPlayerModel(IIIFFLnet/minecraft/entity/EntityLivingBase;)V"));
+        Assert.assertTrue("the previous X brightness must be read",
+                text.contains("OpenGlHelper.lastBrightnessX"));
+        Assert.assertTrue("the previous Y brightness must be read",
+                text.contains("OpenGlHelper.lastBrightnessY"));
+        Assert.assertTrue("the avatar must be lit at full brightness",
+                text.contains("OpenGlHelper.setLightmapTextureCoords("
+                        + "OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);"));
+        Assert.assertTrue("the X brightness must be saved",
+                text.contains("tfcpfix$lastBrightnessX"));
+        Assert.assertTrue("the Y brightness must be saved",
+                text.contains("tfcpfix$lastBrightnessY"));
+        Assert.assertTrue("the brightening must run at the head",
+                text.contains("@At(\"HEAD\")"));
+        Assert.assertTrue("the lightmap must be restored at the return",
+                text.contains("@At(\"RETURN\")"));
+        Assert.assertEquals("both injections must require their single site",
+                2, count(text, "require = 1"));
+    }
+
+    @Test
+    public void avatarLightingTargetsTheRealDrawPlayerModelDescriptor() throws Exception {
+        InputStream stream = ClassLoader.getSystemResourceAsStream(
+                "com/dunk/tfc/GUI/GuiInventoryTFC.class");
+        Assert.assertNotNull("TFC+ GuiInventoryTFC.class is missing from the test classpath; "
+                + "the avatar descriptor cannot be validated", stream);
+        final Set<String> descriptors = new LinkedHashSet<String>();
+        try {
+            new ClassReader(stream).accept(new ClassVisitor(Opcodes.ASM5) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String descriptor,
+                        String signature, String[] exceptions) {
+                    if ("drawPlayerModel".equals(name)) {
+                        descriptors.add(descriptor);
+                    }
+                    return null;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        } finally {
+            stream.close();
+        }
+        Assert.assertEquals("GuiInventoryTFC must declare exactly one drawPlayerModel overload",
+                1, descriptors.size());
+        String descriptor = descriptors.iterator().next();
+        Assert.assertEquals("GuiInventoryTFC.drawPlayerModel changed; update the avatar Mixin",
+                "(IIIFFLnet/minecraft/entity/EntityLivingBase;)V", descriptor);
+        String text = readMixin("gameplay/client/MixinGuiInventoryTFCAvatar");
+        Assert.assertTrue("the avatar Mixin does not target drawPlayerModel" + descriptor,
+                text.contains("drawPlayerModel" + descriptor));
+    }
+
+    @Test
+    public void playerRenderHandlerLightingUsesStandardLightingAndRestoresCull() throws Exception {
+        String text = readMixin("gameplay/client/MixinPlayerRenderHandlerLighting");
+        Assert.assertTrue("the Mixin must target PlayerRenderHandler without remapping",
+                text.contains("@Mixin(value = PlayerRenderHandler.class, remap = false)"));
+        Assert.assertTrue("the render tick handler is missing",
+                text.contains("method = \"onPlayerRenderTickPost\""));
+        Assert.assertTrue("standard item lighting must be enabled",
+                text.contains("RenderHelper.enableStandardItemLighting()"));
+        Assert.assertTrue("the first enable must anchor the lighting",
+                text.contains("target = \"Lorg/lwjgl/opengl/GL11;glEnable(I)V\""));
+        Assert.assertTrue("the lighting anchor must select the first enable",
+                text.contains("ordinal = 0"));
+        Assert.assertTrue("the second disable must anchor the cull restore",
+                text.contains("target = \"Lorg/lwjgl/opengl/GL11;glDisable(I)V\""));
+        Assert.assertTrue("the cull anchor must select the second disable",
+                text.contains("ordinal = 1"));
+        Assert.assertTrue("cull face must be restored",
+                text.contains("GL11.glEnable(GL11.GL_CULL_FACE)"));
+        Assert.assertEquals("both injections must require their single site",
+                2, count(text, "require = 1"));
+    }
+
+    @Test
+    public void avatarLightingMixinsAreClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        for (String name : Arrays.asList("gameplay.client.MixinGuiInventoryTFCAvatar",
+                "gameplay.client.MixinPlayerRenderHandlerLighting")) {
+            Assert.assertFalse(name + " must not load on the server",
+                    commonEnd > commonStart
+                            && json.substring(commonStart, commonEnd).contains(name));
+            Assert.assertTrue(name + " is missing from the client list",
+                    clientEnd > clientStart
+                            && json.substring(clientStart, clientEnd).contains(name));
+        }
+    }
+
+    @Test
+    public void playerRenderMatrixOwnsItsClientMixin() {
+        assertFeatureMixins("gameplay.playerRenderMatrix",
+                "gameplay.client.MixinPlayerRenderHandlerMatrix");
+        Feature feature = ToggleRegistry.byKey("gameplay.playerRenderMatrix");
+        Assert.assertEquals("gameplay", feature.category());
+        Assert.assertEquals("Clothing shoes and armor boots undo their model raise separately "
+                + "so third-person ground items stay visible.", feature.description());
+    }
+
+    @Test
+    public void playerRenderMatrixUndoesShoesAndBootsSeparately() throws Exception {
+        String text = readMixin("gameplay/client/MixinPlayerRenderHandlerMatrix");
+        Assert.assertTrue("the Mixin must target PlayerRenderHandler without remapping",
+                text.contains("@Mixin(value = PlayerRenderHandler.class, remap = false)"));
+        Assert.assertTrue("the render tick handler is missing",
+                text.contains("method = \"onPlayerRenderTickPost\""));
+        Assert.assertTrue("the shoes raise is not modified through an argument",
+                text.contains("@ModifyArg"));
+        Assert.assertTrue("the shoes translate call is not targeted",
+                text.contains("target = \"Lorg/lwjgl/opengl/GL11;glTranslatef(FFF)V\""));
+        Assert.assertTrue("the shoes undo must select the sixth translate",
+                text.contains("ordinal = 5"));
+        Assert.assertTrue("the shoes undo must replace the Y argument",
+                text.contains("index = 1"));
+        Assert.assertTrue("the shoes undo must lower by half a pixel",
+                text.contains("return -0.5F / 16F;"));
+        Assert.assertTrue("the sleep check is not targeted",
+                text.contains("target = \"Lnet/minecraft/entity/player/EntityPlayer;isPlayerSleeping()Z\""));
+        Assert.assertTrue("the armor boot undo must select the third sleep check",
+                text.contains("ordinal = 2"));
+        Assert.assertTrue("the render event is missing",
+                text.contains("RenderPlayerEvent.Post e"));
+        Assert.assertTrue("the armor boots must be checked",
+                text.contains("e.entityPlayer.getCurrentArmor(0) != null"));
+        Assert.assertTrue("the sneaking guard is missing",
+                text.contains("!e.entityPlayer.isSneaking()"));
+        Assert.assertTrue("the armor boots must be lowered by half a pixel",
+                text.contains("GL11.glTranslatef(0, -0.5F / 16F, 0);"));
+        Assert.assertEquals("both injections must require their single site",
+                2, count(text, "require = 1"));
+    }
+
+    @Test
+    public void playerRenderMatrixMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertFalse("the player render matrix Mixin must not load on the server",
+                commonEnd > commonStart
+                        && json.substring(commonStart, commonEnd)
+                                .contains("gameplay.client.MixinPlayerRenderHandlerMatrix"));
+        Assert.assertTrue("the player render matrix Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("gameplay.client.MixinPlayerRenderHandlerMatrix"));
     }
 
     @Test

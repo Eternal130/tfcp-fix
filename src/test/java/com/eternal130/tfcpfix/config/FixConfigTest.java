@@ -13,6 +13,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.Arrays;
 
 public class FixConfigTest {
     private final File dir = new File("build/tmp/fixconfig-test");
@@ -272,6 +273,112 @@ public class FixConfigTest {
         Assert.assertTrue(FixConfig.isFeatureEnabled("assets.iconFilenames"));
         Assert.assertTrue(FixConfig.isMixinEnabled(
                 "com.eternal130.tfcpfix.mixin.assets.client.MixinItemTerraIcons"));
+    }
+
+    @Test
+    public void clothingDepthSwitchGatesOnlyItsMixin() throws IOException {
+        write("gameplay.clothingDepth=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("the clothing depth feature must be disabled",
+                FixConfig.isFeatureEnabled("gameplay.clothingDepth"));
+        Assert.assertFalse("the clothing depth Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth"));
+        Assert.assertTrue("the health GUI feature must stay enabled",
+                FixConfig.isFeatureEnabled("gameplay.healthGui"));
+        Assert.assertTrue("the health GUI Mixin must stay enabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiHealth"));
+    }
+
+    @Test
+    public void inventoryAvatarLightingSwitchGatesBothMixins() throws IOException {
+        write("gameplay.inventoryAvatarLighting=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("the avatar lighting feature must be disabled",
+                FixConfig.isFeatureEnabled("gameplay.inventoryAvatarLighting"));
+        Assert.assertFalse("the avatar Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar"));
+        Assert.assertFalse("the lighting Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client."
+                                + "MixinPlayerRenderHandlerLighting"));
+        Assert.assertTrue("the clothing depth feature must stay enabled",
+                FixConfig.isFeatureEnabled("gameplay.clothingDepth"));
+        Assert.assertTrue("the clothing depth Mixin must stay enabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth"));
+    }
+
+    @Test
+    public void playerRenderMatrixSwitchGatesOnlyItsMixin() throws IOException {
+        write("gameplay.playerRenderMatrix=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("the player render matrix feature must be disabled",
+                FixConfig.isFeatureEnabled("gameplay.playerRenderMatrix"));
+        Assert.assertFalse("the player render matrix Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client."
+                                + "MixinPlayerRenderHandlerMatrix"));
+        Assert.assertTrue("the avatar lighting feature must stay enabled",
+                FixConfig.isFeatureEnabled("gameplay.inventoryAvatarLighting"));
+        Assert.assertTrue("the clothing depth feature must stay enabled",
+                FixConfig.isFeatureEnabled("gameplay.clothingDepth"));
+        Assert.assertTrue("the clothing depth Mixin must stay enabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client."
+                                + "MixinRenderClothingDepth"));
+        for (String mixin : Arrays.asList(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar",
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerLighting")) {
+            Assert.assertTrue(mixin + " must stay enabled", FixConfig.isMixinEnabled(mixin));
+        }
+    }
+
+    @Test
+    public void gameplayCategoryDisablesAllBatch5VisualFeatures() throws IOException {
+        write("gameplay=false\n");
+        FixConfig.load(dir);
+        for (String feature : Arrays.asList("gameplay.clothingDepth",
+                "gameplay.inventoryAvatarLighting", "gameplay.playerRenderMatrix")) {
+            Assert.assertFalse(feature + " must be disabled",
+                    FixConfig.isFeatureEnabled(feature));
+        }
+        for (String mixin : Arrays.asList(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth",
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar",
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerLighting",
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerMatrix")) {
+            Assert.assertFalse(mixin + " must be disabled", FixConfig.isMixinEnabled(mixin));
+        }
+        Assert.assertTrue("independent asset fixes must stay enabled",
+                FixConfig.isFeatureEnabled("assets.iconFilenames"));
+    }
+
+    @Test
+    public void environmentGameplayDisableSkipsBatch5VisualMixins() throws IOException {
+        write("gameplay=true\n");
+        System.setProperty(FixConfig.DISABLE_PROPERTY, "gameplay");
+        try {
+            FixConfig.load(dir);
+            for (String feature : Arrays.asList("gameplay.clothingDepth",
+                    "gameplay.inventoryAvatarLighting", "gameplay.playerRenderMatrix")) {
+                Assert.assertFalse(feature + " must be disabled",
+                        FixConfig.isFeatureEnabled(feature));
+            }
+            for (String mixin : Arrays.asList(
+                    "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth",
+                    "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar",
+                    "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerLighting",
+                    "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerMatrix")) {
+                Assert.assertFalse(mixin + " must be disabled", FixConfig.isMixinEnabled(mixin));
+            }
+            Assert.assertTrue("independent asset fixes must stay enabled",
+                    FixConfig.isFeatureEnabled("assets.iconFilenames"));
+        } finally {
+            System.clearProperty(FixConfig.DISABLE_PROPERTY);
+        }
     }
 
     @Test

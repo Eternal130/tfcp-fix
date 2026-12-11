@@ -53,6 +53,9 @@ The feature key is shown in parentheses after each item. All gameplay features a
 - (`gameplay.blocksAndItems`) Mud bricks check for water in rain, vertical log piles burn, honey buckets no longer stack, and a firepit vessel drops at its drawn height.
 - (`gameplay.tooltips`) Filled pottery jugs show the drink tooltip and beds use the correct too-hot message. This controls only the jug and bed code; the straw help comes from always-loaded language keys and remains when the feature is disabled.
 - (`gameplay.healthGui`) The health screen shows the actual fracture severity and treatment, and piercing wounds show their own elapsed time.
+- (`gameplay.clothingDepth`) Clothing is drawn slightly behind armor so the two no longer z-fight.
+- (`gameplay.inventoryAvatarLighting`) The inventory avatar is fully lit at night and its lightmap/cull state is restored afterwards.
+- (`gameplay.playerRenderMatrix`) Clothing shoes and armor boots undo their model raise separately so third-person ground items stay visible.
 
 ## Performance
 
@@ -114,5 +117,9 @@ Batch 3B adds two item NBT keys: `TFC_HotFull` on metal molds and `SipsConsumed`
 Batch 3C adds no NBT keys, blocks, items or world-format changes. Fuel ordinals 0–31 keep their 0.89.1 meaning; no new enum constants are added. A world written by a version with the six newer trees can contain fuel ordinals 32–37, which map to Mahogany, Acacia, Kapok, Teak, Palm and Douglas Fir profiles respectively; ordinals 38 and above read as a neutral taste instead of an out-of-range value. Old stacked slings and honey buckets are not auto-split; split them manually or craft new ones. Old bears keep their saved size and sex; only newly spawned bears use the corrected roll. Old crops, branches, mud bricks and snow may change on their first update under the corrected rules, but no blocks or items are deleted. The addon's language keys for the straw and drink help are always loaded, so disabling `gameplay.tooltips` only skips the jug and bed Mixins and does not remove the straw help.
 
 Batch 4 adds no NBT keys, packets, blocks, items, recipes or world-format changes. Its icon and canvas mappings are runtime resource lookups that do not touch saved data. No TFC+ textures or language files are copied or replaced; only the addon's two help keys are added. Disabling `gameplay.sewingCanvas` also disables `assets.scrapCanvases`; this is a configuration dependency, not a data migration. Old saves load without migration, and no blocks or items are deleted.
+
+Batch 5 adds no NBT keys, packets, blocks, items, recipes or world-format
+changes. Its three fixes are client render and GL-state changes only; old
+saves load without migration, and no blocks or items are deleted.
 
 No other fix changes saved data.

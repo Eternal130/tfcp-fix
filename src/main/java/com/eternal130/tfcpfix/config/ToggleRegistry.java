@@ -289,6 +289,18 @@ public final class ToggleRegistry {
                 "The health screen shows the actual fracture severity and treatment, "
                         + "and piercing wounds show their own elapsed time.",
                 mixin("gameplay.client.MixinGuiHealth")));
+        features.add(Feature.of("gameplay.clothingDepth", "gameplay",
+                "Clothing is drawn slightly behind armor so the two no longer z-fight.",
+                mixin("gameplay.client.MixinRenderClothingDepth")));
+        features.add(Feature.of("gameplay.inventoryAvatarLighting", "gameplay",
+                "The inventory avatar is fully lit at night and restores its lightmap "
+                        + "and cull state afterwards.",
+                mixin("gameplay.client.MixinGuiInventoryTFCAvatar"),
+                mixin("gameplay.client.MixinPlayerRenderHandlerLighting")));
+        features.add(Feature.of("gameplay.playerRenderMatrix", "gameplay",
+                "Clothing shoes and armor boots undo their model raise separately so "
+                        + "third-person ground items stay visible.",
+                mixin("gameplay.client.MixinPlayerRenderHandlerMatrix")));
         features.add(Feature.of("assets.iconFilenames", "assets",
                 "Coconut shell and solidified glass use the icon files already present in "
                         + "TFC+ 0.89.1 without shipping textures.",
