@@ -55,7 +55,7 @@ The feature key is shown in parentheses after each item. All gameplay features a
 - (`gameplay.healthGui`) The health screen shows the actual fracture severity and treatment, and piercing wounds show their own elapsed time.
 - (`gameplay.clothingDepth`) Clothing is drawn slightly behind armor so the two no longer z-fight.
 - (`gameplay.inventoryAvatarLighting`) The inventory avatar is fully lit at night and its lightmap/cull state is restored afterwards.
-- (`gameplay.playerRenderMatrix`) Clothing shoes and armor boots undo their model raise separately so third-person ground items stay aligned.
+- (`gameplay.playerRenderMatrix`) Clothing shoes and armor boots undo their model raise separately so third-person ground items stay visible.
 
 ## Performance
 
