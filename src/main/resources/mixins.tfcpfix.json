@@ -66,7 +66,12 @@
     "gameplay.MixinEntityItemTFC",
     "gameplay.MixinPlayerInteractHandler",
     "gameplay.MixinTEBarrelDrain",
-    "gameplay.MixinItemDrinkFreshwater"
+    "gameplay.MixinItemDrinkFreshwater",
+    "gameplay.MixinBlockCustomSnow",
+    "gameplay.MixinEntityCreeperCanopySpawn",
+    "gameplay.MixinEntitySkeletonCanopySpawn",
+    "gameplay.MixinEntitySpiderCanopySpawn",
+    "gameplay.MixinEntityZombieCanopySpawn"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",

@@ -219,6 +219,14 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinPlayerInteractHandler"),
                 mixin("gameplay.MixinTEBarrelDrain"),
                 mixin("gameplay.MixinItemDrinkFreshwater")));
+        features.add(Feature.of("gameplay.snow", "gameplay",
+                "Yew leaves collect snow, falling branch snow stops at water, tent blocks stay snow-free, "
+                        + "snow rises beside branches and loose items, and yew canopies block hostile spawns.",
+                mixin("gameplay.MixinBlockCustomSnow"),
+                mixin("gameplay.MixinEntityCreeperCanopySpawn"),
+                mixin("gameplay.MixinEntitySkeletonCanopySpawn"),
+                mixin("gameplay.MixinEntitySpiderCanopySpawn"),
+                mixin("gameplay.MixinEntityZombieCanopySpawn")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

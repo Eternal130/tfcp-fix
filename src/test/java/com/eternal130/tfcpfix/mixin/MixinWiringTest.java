@@ -333,6 +333,18 @@ public class MixinWiringTest {
                         "heldFluid != null",
                         "heldFluid.getFluid() == TFCFluids.FRESHWATER",
                         "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinBlockCustomSnow",
+                Arrays.asList("BlockCustomSnow", "BlockInvisible", "TFCBlocks.leaves3",
+                        "getMaterial().isLiquid", "BlockWorldItem", "BlockLeafLitter",
+                        "meta < 3", "@Overwrite(remap = true)", "@Overwrite(remap = false)"));
+        REQUIRED.put("gameplay.MixinEntityCreeperCanopySpawn",
+                Arrays.asList("EntityCreeperTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
+        REQUIRED.put("gameplay.MixinEntitySkeletonCanopySpawn",
+                Arrays.asList("EntitySkeletonTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
+        REQUIRED.put("gameplay.MixinEntitySpiderCanopySpawn",
+                Arrays.asList("EntitySpiderTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
+        REQUIRED.put("gameplay.MixinEntityZombieCanopySpawn",
+                Arrays.asList("EntityZombieTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -1376,6 +1388,79 @@ public class MixinWiringTest {
         for (String drink : Arrays.asList("TFCItems.mead", "TFCItems.milk",
                 "TFCItems.coconutJuice")) {
             Assert.assertTrue(drink + " is not enabled", text.contains(drink));
+        }
+    }
+
+    @Test
+    public void snowFeatureOwnsItsFiveMixins() {
+        assertFeatureMixins("gameplay.snow",
+                "gameplay.MixinBlockCustomSnow",
+                "gameplay.MixinEntityCreeperCanopySpawn",
+                "gameplay.MixinEntitySkeletonCanopySpawn",
+                "gameplay.MixinEntitySpiderCanopySpawn",
+                "gameplay.MixinEntityZombieCanopySpawn");
+        Feature feature = ToggleRegistry.byKey("gameplay.snow");
+        Assert.assertEquals("Yew leaves collect snow, falling branch snow stops at water, "
+                + "tent blocks stay snow-free, snow rises beside branches and loose items, "
+                + "and yew canopies block hostile spawns.", feature.description());
+    }
+
+    @Test
+    public void snowMixinsKeepTheInvisibleLiquidAndCanopyGuards() throws Exception {
+        String snow = readMixin("gameplay/MixinBlockCustomSnow");
+        Assert.assertTrue("the Mixin must target the TFC snow block without remapping",
+                snow.contains("@Mixin(value = BlockCustomSnow.class, remap = false)"));
+        Assert.assertTrue("canPlaceBlockAt is a vanilla override and must remap",
+                snow.contains("@Overwrite(remap = true)\n    public boolean canPlaceBlockAt("));
+        Assert.assertTrue("canAddSnowCheckNeighbors is a TFC-private method and must not remap",
+                snow.contains("@Overwrite(remap = false)\n    private boolean canAddSnowCheckNeighbors("));
+        Assert.assertTrue("canPlaceBlockAt must reject invisible tent blocks",
+                snow.contains("block instanceof BlockInvisible"));
+        Assert.assertTrue("canPlaceBlockAt must allow yew leaves",
+                snow.contains("block == TFCBlocks.leaves3"));
+        Assert.assertEquals("placement and neighbour growth must both allow yew leaves",
+                2, count(snow, "TFCBlocks.leaves3"));
+        Assert.assertTrue("the falling-snow loop must skip liquid blocks",
+                snow.contains("!block.getMaterial().isLiquid()"));
+        Assert.assertEquals("canPlaceBlockAt, neighbour growth and both support checks "
+                + "must reject invisible blocks", 3, count(snow, "instanceof BlockInvisible"));
+        Assert.assertTrue("the replaceable redirect must target the Forge-added block call",
+                snow.contains("Lnet/minecraft/block/Block;isReplaceable(")
+                        && snow.contains("Lnet/minecraft/world/IBlockAccess;III)Z"));
+        Assert.assertTrue("the support redirect must target the Forge-added world call",
+                snow.contains("Lnet/minecraft/world/World;isSideSolid(")
+                        && snow.contains("Lnet/minecraftforge/common/util/ForgeDirection;)Z"));
+        for (String neighbor : Arrays.asList("BlockBranch", "BlockWorldItem", "BlockLeafLitter")) {
+            Assert.assertTrue("snow growth must treat " + neighbor + " like leaves",
+                    snow.contains("block instanceof " + neighbor));
+        }
+        Assert.assertEquals("leaves and non-cube neighbours share the same height cap",
+                2, count(snow, "return meta < 3;"));
+        Assert.assertEquals("updateTick needs one replaceable and one support redirect",
+                2, count(snow, "@Redirect"));
+        Assert.assertTrue("the support redirect must cover the falling and spread call sites",
+                snow.contains("require = 2"));
+
+        for (String[] entity : new String[][] {
+                {"Creeper", "EntityCreeperTFC"},
+                {"Skeleton", "EntitySkeletonTFC"},
+                {"Spider", "EntitySpiderTFC"},
+                {"Zombie", "EntityZombieTFC"}}) {
+            String text = readMixin("gameplay/MixinEntity" + entity[0] + "CanopySpawn");
+            Assert.assertTrue(entity[1] + " is not the target",
+                    text.contains("@Mixin(value = " + entity[1] + ".class, remap = false)"));
+            Assert.assertTrue(entity[0] + " must hook the vanilla spawn check",
+                    text.contains("method = \"getCanSpawnHere\""));
+            Assert.assertTrue(entity[0] + " must check the final spawn result",
+                    text.contains("at = @At(\"RETURN\")"));
+            Assert.assertTrue(entity[0] + " must be cancellable",
+                    text.contains("cancellable = true"));
+            Assert.assertTrue(entity[0] + " must remap the vanilla method",
+                    text.contains("remap = true"));
+            Assert.assertTrue(entity[0] + " must suppress yew-canopy spawns",
+                    text.contains("TFCBlocks.leaves3"));
+            Assert.assertTrue(entity[0] + " must require its injection",
+                    text.contains("require = 1"));
         }
     }
 
