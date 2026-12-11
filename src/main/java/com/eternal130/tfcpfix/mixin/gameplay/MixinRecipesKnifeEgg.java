@@ -14,10 +14,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
  * The food loop gives every food item a knife recipe that turns it into its
- * own tagged form so the food weight can be halved. Chicken and cooked eggs
- * are not food items in that sense: the recipe would replace the egg with an
- * egg tagged as raw food, which the game then refuses to use. Skip only the
- * two egg items and keep every other knife recipe in place.
+ * own tagged form so the food weight can be halved. The raw (chicken) egg and
+ * the cooked egg are not food items in that sense: the recipe would replace
+ * the egg with an egg tagged as raw food, which the game then refuses to use.
+ * Skip only those two egg items and keep every other knife recipe in place.
  */
 @Mixin(value = Recipes.class, remap = false)
 public class MixinRecipesKnifeEgg {

@@ -404,7 +404,7 @@ public class MixinWiringTest {
                 Arrays.asList("Recipes", "registerAnvilRecipes", "pewterSheet",
                         "addTrapDoor", "ordinal = 12", "index = 0", "require = 1"));
         REQUIRED.put("gameplay.MixinContainerQuernShift",
-                Arrays.asList("ContainerQuern", "transferStackInSlot", "mergeItemStack",
+                Arrays.asList("ContainerQuern", "transferStackInSlotTFC", "mergeItemStack",
                         "5", "index = 1", "require = 1"));
         REQUIRED.put("gameplay.MixinBarrelFireRecipeWeight",
                 Arrays.asList("BarrelFireRecipe", "matches", "Food.getWeight",
@@ -1994,9 +1994,11 @@ public class MixinWiringTest {
                 text.contains("@Mixin(value = ContainerQuern.class, remap = false)"));
         Assert.assertTrue("the TFC transfer method must be hooked",
                 text.contains("method = \"transferStackInSlotTFC"));
-        Assert.assertTrue("the hook must target the base merge helper",
-                text.contains("Lcom/dunk/tfc/Containers/ContainerTFC;")
+        Assert.assertTrue("the hook must target the quern's own merge call site",
+                text.contains("Lcom/dunk/tfc/Containers/ContainerQuern;")
                         && text.contains("mergeItemStack(Lnet/minecraft/item/ItemStack;IIZ)Z"));
+        Assert.assertFalse("the call site owner is ContainerQuern, not its superclass",
+                text.contains("Lcom/dunk/tfc/Containers/ContainerTFC;"));
         Assert.assertTrue("only the first merge call may be redirected",
                 text.contains("ordinal = 0"));
         Assert.assertTrue("the start index is the second merge argument",
@@ -2004,6 +2006,16 @@ public class MixinWiringTest {
         Assert.assertTrue("the merge must start at the player inventory", text.contains("return 5;"));
         Assert.assertTrue("the argument change must require its single call site",
                 text.contains("require = 1"));
+
+        Path refmap = Paths.get("build/resources/main/mixins.tfcpfix.refmap.json");
+        Assert.assertTrue("the generated refmap is missing: " + refmap, Files.exists(refmap));
+        String mappings = new String(Files.readAllBytes(refmap), StandardCharsets.UTF_8);
+        Assert.assertTrue("the quern merge target is absent from the generated refmap",
+                mappings.contains("Lcom/dunk/tfc/Containers/ContainerQuern;"
+                        + "mergeItemStack(Lnet/minecraft/item/ItemStack;IIZ)Z"));
+        Assert.assertTrue("the quern merge member must become the vanilla func_75135_a override",
+                mappings.contains("Lcom/dunk/tfc/Containers/ContainerQuern;"
+                        + "func_75135_a(Lnet/minecraft/item/ItemStack;IIZ)Z"));
     }
 
     @Test
