@@ -8,6 +8,8 @@ import com.dunk.tfc.Handlers.EntityDamageHandler;
 import com.dunk.tfc.api.Entities.IAnimal;
 import com.dunk.tfc.api.Enums.EnumDamageType;
 
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -51,6 +53,7 @@ public abstract class MixinEntityDamageArmorDT {
      * @author TFCP Fix
      * @reason Cactus damage skipped the TFC armor durability calculation.
      */
+    @SubscribeEvent
     @Overwrite(remap = false)
     public void onEntityHurt(LivingHurtEvent event) {
         EntityLivingBase entity = event.entityLiving;

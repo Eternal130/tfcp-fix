@@ -284,7 +284,10 @@ public class MixinWiringTest {
                         "@Overwrite(remap = true)"));
         REQUIRED.put("gameplay.MixinTECrucibleHeat",
                 Arrays.asList("TECrucible", "updateEntity",
+                        "priority = 1100",
                         "TFC_ItemHeat.isCookable",
+                        "Lcom/dunk/tfc/api/TFC_ItemHeat;isCookable"
+                                + "(Lnet/minecraft/item/ItemStack;)F",
                         "CrucibleMelt.resolve(cookable, smeltable, meltingPoint)",
                         "TFC_Climate.getHeightAdjustedTemp",
                         "tempTick = 0", "@At(\"RETURN\")",
@@ -388,7 +391,7 @@ public class MixinWiringTest {
                         "clearLeashed"));
         REQUIRED.put("gameplay.MixinEntityDamageArmorDT",
                 Arrays.asList("EntityDamageHandler", "onEntityHurt", "\"cactus\"",
-                        "applyArmorCalculations",
+                        "applyArmorCalculations", "@SubscribeEvent", "SubscribeEvent",
                         "Lnet/minecraft/util/DamageSource;getSourceOfDamage()",
                         "return attacker != null ? attacker : entity;"));
         REQUIRED.put("gameplay.MixinEntityLivingRoadProbe",
@@ -968,7 +971,7 @@ public class MixinWiringTest {
     }
 
     @Test
-    public void crucibleHeatOwnsItsMixinAndDoesNotRequireMetalUnits() {
+    public void crucibleHeatOwnsItsMixinAndDoesNotRequireMetalUnits() throws Exception {
         assertFeatureMixins("gameplay.crucibleHeat",
                 "gameplay.MixinTECrucibleHeat");
         Feature feature = ToggleRegistry.byKey("gameplay.crucibleHeat");
@@ -977,6 +980,17 @@ public class MixinWiringTest {
                 feature.description());
         Assert.assertTrue("the crucible heat fix must not require metal units",
                 feature.requires().isEmpty());
+
+        String text = readMixin("gameplay/MixinTECrucibleHeat");
+        Assert.assertTrue("the heat fix must apply after the metal-unit overwrite",
+                text.contains("priority = 1100"));
+        String descriptor = "Lcom/dunk/tfc/api/TFC_ItemHeat;isCookable"
+                + "(Lnet/minecraft/item/ItemStack;)F";
+        int call = text.indexOf(descriptor);
+        Assert.assertTrue("the redirect must target the typed isCookable call", call >= 0);
+        int atRemap = text.indexOf("remap = false)", call);
+        Assert.assertTrue("the TFC isCookable call must not be remapped",
+                atRemap > call);
     }
 
     @Test
@@ -1890,6 +1904,12 @@ public class MixinWiringTest {
         Assert.assertTrue("the Forge event handler must be overwritten without remapping",
                 text.contains("@Overwrite(remap = false)\n"
                         + "    public void onEntityHurt(LivingHurtEvent event)"));
+        Assert.assertTrue("the overwrite must keep the Forge event registration",
+                text.contains("@SubscribeEvent\n"
+                        + "    @Overwrite(remap = false)\n"
+                        + "    public void onEntityHurt(LivingHurtEvent event)"));
+        Assert.assertTrue("the Forge event annotation must be imported",
+                text.contains("import cpw.mods.fml.common.eventhandler.SubscribeEvent;"));
         Assert.assertTrue("cactus damage must use the TFC armor path",
                 text.contains("|| \"cactus\".equals(event.source.damageType)"));
         for (String branch : Arrays.asList("DamageSource.onFire", "DamageSource.fall",
@@ -2155,7 +2175,7 @@ public class MixinWiringTest {
                 text.contains("return dropY - 0.85D;"));
         Assert.assertTrue("the target method world local must be captured",
                 text.contains("@Local(index = 1) World world"));
-        for (int local : new int[] {2, 3, 4, 5}) {
+        for (int local : new int[] {2, 3, 4}) {
             Assert.assertTrue("target method local " + local + " must be captured",
                     text.contains("@Local(index = " + local + ") int "));
         }

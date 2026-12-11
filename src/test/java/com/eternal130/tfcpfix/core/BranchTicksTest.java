@@ -6,8 +6,11 @@ import org.junit.Test;
 public class BranchTicksTest {
     @Test
     public void alwaysDuePreservesTheBranchPhase() {
-        for (int z = -20; z <= 20; z++) {
-            Assert.assertEquals(z % 10, BranchTicks.alwaysDue(1234L, z) % 10);
+        for (long ticks = 0; ticks <= 100; ticks++) {
+            for (int z = -20; z <= 20; z++) {
+                Assert.assertTrue("the branch gate must be removed for every tick",
+                        BranchTicks.alwaysDue(ticks, z) % 10 == z % 10);
+            }
         }
     }
 

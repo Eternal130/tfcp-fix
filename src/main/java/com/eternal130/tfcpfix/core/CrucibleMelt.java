@@ -1,9 +1,9 @@
 package com.eternal130.tfcpfix.core;
 
 /**
- * Resolves the temperature at which a crucible item melts or cooks. A positive
- * cookable value wins; otherwise a smeltable item with a positive melting point
- * uses that point. Anything else has no melt result.
+ * Resolves the temperature at which a crucible item melts or cooks. A
+ * non-negative cookable value wins; otherwise a smeltable item with a positive
+ * melting point uses that point. Anything else has no melt result.
  */
 public final class CrucibleMelt {
     private CrucibleMelt() {

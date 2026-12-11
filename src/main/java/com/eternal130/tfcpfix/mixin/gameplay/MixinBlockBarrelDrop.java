@@ -33,8 +33,7 @@ public class MixinBlockBarrelDrop {
             @Local(index = 1) World world,
             @Local(index = 2) int x,
             @Local(index = 3) int y,
-            @Local(index = 4) int z,
-            @Local(index = 5) int meta) {
+            @Local(index = 4) int z) {
         if ((Block) (Object) this == TFCBlocks.vessel
                 && world.getBlock(x, y - 1, z) == TFCBlocks.firepit) {
             return dropY - 0.85D;
