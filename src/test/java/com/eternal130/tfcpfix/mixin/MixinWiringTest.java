@@ -366,6 +366,19 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.MixinBlockCustomLeavesSound",
                 Arrays.asList("BlockCustomLeaves", "updateTick", "BranchTicks.leafSoundTick",
                         "getTotalTicks()J", "require = 1"));
+        REQUIRED.put("gameplay.MixinItemSling",
+                Arrays.asList("ItemSling", "canStack", "destroyCurrentEquippedItem",
+                        "damageItem", "onPlayerStoppedUsing", "getHeldItem", "stackSize"));
+        REQUIRED.put("gameplay.MixinTEFoodPrepWeight",
+                Arrays.asList("TEFoodPrep", "createSandwich", "createSalad", "usedInputs",
+                        "consumeFoodWeight", "sandwichWeights", "saladWeights", "combineTastes"));
+        REQUIRED.put("gameplay.MixinEntityFishDespawn",
+                Arrays.asList("EntityFishTFC", "canDespawn"));
+        REQUIRED.put("gameplay.MixinEntityBearDimorphism",
+                Arrays.asList("EntityBear", "sizeMod", "sex", "nextInt"));
+        REQUIRED.put("gameplay.MixinEntityLivingLeash",
+                Arrays.asList("EntityLivingHandler", "onEntityDeath", "EntityLeashKnot",
+                        "clearLeashed"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -1636,6 +1649,153 @@ public class MixinWiringTest {
                 text.contains("TFC_Time.getDayFromTotalHours(tick / TFC_Time.HOUR_LENGTH)"));
         Assert.assertFalse("crop temperature must not repeat the first year",
                 text.contains("getDayOfYearFromTick(growthTimer)"));
+    }
+
+    @Test
+    public void slingFoodWeightAndAnimalFixesOwnTheirMixins() {
+        assertFeatureMixins("gameplay.sling",
+                "gameplay.MixinItemSling");
+        Feature sling = ToggleRegistry.byKey("gameplay.sling");
+        Assert.assertEquals("Slings no longer stack, and the last shot clears a broken sling "
+                + "from the held slot.", sling.description());
+
+        assertFeatureMixins("gameplay.foodWeight",
+                "gameplay.MixinTEFoodPrepWeight");
+        Feature foodWeight = ToggleRegistry.byKey("gameplay.foodWeight");
+        Assert.assertEquals("Sugarcane used in sandwiches and salads loses the weight "
+                + "it adds to the meal.", foodWeight.description());
+
+        assertFeatureMixins("gameplay.animalFixes",
+                "gameplay.MixinEntityFishDespawn",
+                "gameplay.MixinEntityBearDimorphism",
+                "gameplay.MixinEntityLivingLeash");
+        Feature animal = ToggleRegistry.byKey("gameplay.animalFixes");
+        Assert.assertEquals("Fish stay after chunk generation, bears use their rolled sex "
+                + "for size and strength, and tethered animals drop their lead on death.",
+                animal.description());
+    }
+
+    @Test
+    public void slingCannotStackAndClearsTheBrokenHeldItem() throws Exception {
+        String text = readMixin("gameplay/MixinItemSling");
+        Assert.assertTrue("the Mixin must target ItemSling without remapping",
+                text.contains("@Mixin(value = ItemSling.class, remap = false)"));
+        Assert.assertTrue("the inherited canStack method must be a plain override",
+                text.contains("@Override\n    public boolean canStack() {\n        return false;\n    }"));
+        Assert.assertFalse("canStack must not be an @Overwrite", text.contains("@Overwrite"));
+        Assert.assertTrue("the stop handler must hook the vanilla method with remapping",
+                text.contains("method = \"onPlayerStoppedUsing\"")
+                        && text.contains("remap = true"));
+        Assert.assertTrue("the injection must follow the durability damage",
+                text.contains("target = \"Lnet/minecraft/item/ItemStack;damageItem"
+                        + "(ILnet/minecraft/entity/EntityLivingBase;)V\"")
+                        && text.contains("shift = At.Shift.AFTER"));
+        Assert.assertTrue("the broken stack must be gone", text.contains("is.stackSize <= 0"));
+        Assert.assertTrue("only the still-held stack may be cleared",
+                text.contains("player.getHeldItem() == is"));
+        Assert.assertTrue("the broken sling must leave the held slot",
+                text.contains("player.destroyCurrentEquippedItem();"));
+        Assert.assertTrue("the injection must require its single site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void foodWeightPassesEveryUsedInputToTasteAndConsumption() throws Exception {
+        String text = readMixin("gameplay/MixinTEFoodPrepWeight");
+        Assert.assertTrue("the Mixin must target TEFoodPrep without remapping",
+                text.contains("@Mixin(value = TEFoodPrep.class, remap = false)"));
+        Assert.assertEquals("both meal methods must be overwritten without remapping",
+                2, count(text, "@Overwrite(remap = false)"));
+        Assert.assertTrue(text.contains("private void createSandwich(EntityPlayer player)"));
+        Assert.assertTrue(text.contains("private void createSalad(EntityPlayer player)"));
+
+        Assert.assertTrue("sandwich inputs must be collected once",
+                text.contains("ItemStack[] inputs = new ItemStack[5];"));
+        Assert.assertTrue("sandwich usage must be tracked",
+                text.contains("boolean[] used = new boolean[5];")
+                        && text.contains("ItemStack[] usedInputs = new ItemStack[5];"));
+        Assert.assertTrue("usage must follow the weight rule",
+                text.contains("used[i] = inputs[i] != null"
+                        + " && Food.getWeight(inputs[i]) >= sandwichWeights[i];"));
+        Assert.assertTrue("unused rows must stay null",
+                text.contains("usedInputs[i] = used[i] ? inputs[i] : null;"));
+        Assert.assertTrue("tastes must see every used input, including sugarcane",
+                text.contains("combineTastes(sandwich.getTagCompound(), sandwichWeights, usedInputs);"));
+        Assert.assertTrue("consumption must see every used input, including sugarcane",
+                text.contains("consumeFoodWeight(sandwichWeights, usedInputs);"));
+        Assert.assertTrue("food groups must only be read from used inputs",
+                text.contains("foodGroups[i] = ((IFood) inputs[i].getItem()).getFoodID();"));
+        Assert.assertFalse("a sugarcane food ID must not gate usedInputs",
+                text.contains("foodGroups[0] > -1 ?"));
+
+        Assert.assertTrue("salad inputs start at slot one",
+                text.contains("inputs[i] = getStackInSlot(i + 1);"));
+        Assert.assertTrue("salad usage must be tracked",
+                text.contains("boolean[] used = new boolean[4];")
+                        && text.contains("ItemStack[] usedInputs = new ItemStack[4];"));
+        Assert.assertTrue("salad tastes must see every used input",
+                text.contains("combineTastes(salad.getTagCompound(), saladWeights, usedInputs);"));
+        Assert.assertTrue("salad consumption must see every used input",
+                text.contains("consumeFoodWeight(saladWeights, usedInputs);"));
+        Assert.assertFalse("a sugarcane food ID must not gate salad usedInputs",
+                text.contains("foodGroups[i] > -1 ?"));
+    }
+
+    @Test
+    public void fishDespawnIsAPlainInheritedOverride() throws Exception {
+        String text = readMixin("gameplay/MixinEntityFishDespawn");
+        Assert.assertTrue("the Mixin must target EntityFishTFC without remapping",
+                text.contains("@Mixin(value = EntityFishTFC.class, remap = false)"));
+        Assert.assertTrue("the mixin must sit in the EntityLiving hierarchy so reobf maps the override",
+                text.contains("extends EntitySquid"));
+        Assert.assertTrue("canDespawn must be a plain override",
+                text.contains("protected boolean canDespawn() {\n        return false;\n    }"));
+        Assert.assertFalse("canDespawn must not be an @Overwrite", text.contains("@Overwrite"));
+    }
+
+    @Test
+    public void bearRollsSexBeforeSizeAndKeepsTheSameRoll() throws Exception {
+        String text = readMixin("gameplay/MixinEntityBearDimorphism");
+        Assert.assertTrue("the Mixin must target EntityBear without remapping",
+                text.contains("@Mixin(value = EntityBear.class, remap = false)"));
+        Assert.assertTrue("the rolled sex must be shadowed", text.contains("@Shadow\n    private int sex;"));
+        Assert.assertTrue("the final random must be shadowed",
+                text.contains("@Shadow\n    @Final\n    private Random rand;"));
+        Assert.assertTrue("the sex roll must happen before the size computation reads it",
+                text.contains("sizeMod")
+                        && text.contains("target = \"Lcom/dunk/tfc/Entities/Mobs/EntityBear;sex:I\"")
+                        && text.contains("opcode = Opcodes.GETFIELD")
+                        && text.contains("shift = At.Shift.BEFORE"));
+        Assert.assertTrue("the early roll must store the sex",
+                text.contains("this.sex = this.rand.nextInt(2);"));
+        Assert.assertTrue("the later roll must be redirected",
+                text.contains("@Redirect")
+                        && text.contains("target = \"Ljava/util/Random;nextInt(I)I\""));
+        Assert.assertTrue("the redirect must target the exact nine nextInt call sites",
+                text.contains("ordinal = 8"));
+        Assert.assertTrue("the redirect must return the already rolled sex",
+                text.contains("return this.sex;"));
+        Assert.assertFalse("the constructor must not be overwritten", text.contains("@Overwrite"));
+        Assert.assertEquals("both bear injections must require their single site",
+                2, count(text, "require = 1"));
+    }
+
+    @Test
+    public void leashDeathInjectionClearsOnlyKnotLeadsOnTheServer() throws Exception {
+        String text = readMixin("gameplay/MixinEntityLivingLeash");
+        Assert.assertTrue("the Mixin must target EntityLivingHandler without remapping",
+                text.contains("@Mixin(value = EntityLivingHandler.class, remap = false)"));
+        Assert.assertTrue("the death handler must inject at the head",
+                text.contains("@Inject(method = \"onEntityDeath\", at = @At(\"HEAD\"), "
+                        + "remap = false, require = 1)"));
+        Assert.assertTrue("the client must be skipped", text.contains("worldObj.isRemote"));
+        Assert.assertTrue("only living entities are eligible", text.contains("instanceof EntityLiving"));
+        Assert.assertTrue("TFC horses keep their own lead drop",
+                text.contains("instanceof EntityHorseTFC"));
+        Assert.assertTrue("the entity must be leashed", text.contains("getLeashed()"));
+        Assert.assertTrue("only knot leads are cleared",
+                text.contains("getLeashedToEntity() instanceof EntityLeashKnot"));
+        Assert.assertTrue("the lead must be dropped and the knot cleared",
+                text.contains("clearLeashed(true, true);"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

@@ -242,6 +242,18 @@ public final class ToggleRegistry {
                         + "and leaf sounds use a non-negative time slot.",
                 mixin("gameplay.MixinBlockBranchRegrowth"),
                 mixin("gameplay.MixinBlockCustomLeavesSound")));
+        features.add(Feature.of("gameplay.sling", "gameplay",
+                "Slings no longer stack, and the last shot clears a broken sling from the held slot.",
+                mixin("gameplay.MixinItemSling")));
+        features.add(Feature.of("gameplay.foodWeight", "gameplay",
+                "Sugarcane used in sandwiches and salads loses the weight it adds to the meal.",
+                mixin("gameplay.MixinTEFoodPrepWeight")));
+        features.add(Feature.of("gameplay.animalFixes", "gameplay",
+                "Fish stay after chunk generation, bears use their rolled sex for size and strength, "
+                        + "and tethered animals drop their lead on death.",
+                mixin("gameplay.MixinEntityFishDespawn"),
+                mixin("gameplay.MixinEntityBearDimorphism"),
+                mixin("gameplay.MixinEntityLivingLeash")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

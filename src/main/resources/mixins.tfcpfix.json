@@ -77,7 +77,12 @@
     "gameplay.MixinTEBarrelTannin",
     "gameplay.MixinTECropTemperature",
     "gameplay.MixinBlockBranchRegrowth",
-    "gameplay.MixinBlockCustomLeavesSound"
+    "gameplay.MixinBlockCustomLeavesSound",
+    "gameplay.MixinItemSling",
+    "gameplay.MixinTEFoodPrepWeight",
+    "gameplay.MixinEntityFishDespawn",
+    "gameplay.MixinEntityBearDimorphism",
+    "gameplay.MixinEntityLivingLeash"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
