@@ -360,6 +360,12 @@ public class MixinWiringTest {
                 Arrays.asList("TECrop", "updateEntity", "getDayFromTotalHours",
                         "TFC_Time.HOUR_LENGTH", "getDayOfYearFromTick",
                         "require = 1"));
+        REQUIRED.put("gameplay.MixinBlockBranchRegrowth",
+                Arrays.asList("BlockBranch", "updateTick", "BranchTicks.alwaysDue",
+                        "getTotalTicks()J", "require = 1"));
+        REQUIRED.put("gameplay.MixinBlockCustomLeavesSound",
+                Arrays.asList("BlockCustomLeaves", "updateTick", "BranchTicks.leafSoundTick",
+                        "getTotalTicks()J", "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -1498,6 +1504,59 @@ public class MixinWiringTest {
         Feature feature = ToggleRegistry.byKey("gameplay.cropTemperature");
         Assert.assertEquals("Crop growth uses the absolute world day for daily temperature "
                 + "instead of repeating the first year's weather.", feature.description());
+    }
+
+    @Test
+    public void branchRegrowthOwnsBothMixins() {
+        assertFeatureMixins("gameplay.branchRegrowth",
+                "gameplay.MixinBlockBranchRegrowth",
+                "gameplay.MixinBlockCustomLeavesSound");
+        Feature feature = ToggleRegistry.byKey("gameplay.branchRegrowth");
+        Assert.assertEquals("Branches at negative Z coordinates grow leaves again, "
+                + "and leaf sounds use a non-negative time slot.", feature.description());
+    }
+
+    @Test
+    public void branchRegrowthRedirectsTheTickPhase() throws Exception {
+        String branch = readMixin("gameplay/MixinBlockBranchRegrowth");
+        Assert.assertTrue("the Mixin must target BlockBranch without remapping",
+                branch.contains("@Mixin(value = BlockBranch.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the vanilla updateTick override",
+                branch.contains("method = \"updateTick\"")
+                        && branch.contains("@Redirect"));
+        Assert.assertTrue("the vanilla method selector must remap",
+                branch.contains("remap = true"));
+        Assert.assertTrue("the TFC tick call must stay unremapped",
+                branch.contains("target = \"Lcom/dunk/tfc/Core/TFC_Time;getTotalTicks()J\"")
+                        && branch.contains("remap = false"));
+        Assert.assertTrue("the branch must use the always-due helper",
+                branch.contains("BranchTicks.alwaysDue(TFC_Time.getTotalTicks(), z)"));
+        Assert.assertEquals("the branch needs one redirect", 1, count(branch, "@Redirect"));
+        Assert.assertTrue("the redirect must require its single call site",
+                branch.contains("require = 1"));
+        Assert.assertFalse("the signed tick gate must not survive",
+                branch.replaceAll("\\s+", " ")
+                        .contains("TFC_Time.getTotalTicks() % 10 == z % 10"));
+
+        String leaves = readMixin("gameplay/MixinBlockCustomLeavesSound");
+        Assert.assertTrue("the Mixin must target BlockCustomLeaves without remapping",
+                leaves.contains("@Mixin(value = BlockCustomLeaves.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the vanilla updateTick override",
+                leaves.contains("method = \"updateTick\"")
+                        && leaves.contains("@Redirect"));
+        Assert.assertTrue("the vanilla method selector must remap",
+                leaves.contains("remap = true"));
+        Assert.assertTrue("the TFC tick call must stay unremapped",
+                leaves.contains("target = \"Lcom/dunk/tfc/Core/TFC_Time;getTotalTicks()J\"")
+                        && leaves.contains("remap = false"));
+        Assert.assertTrue("the leaves must use the non-negative sound slot helper",
+                leaves.contains("BranchTicks.leafSoundTick(TFC_Time.getTotalTicks(), z)"));
+        Assert.assertEquals("the leaves need one redirect", 1, count(leaves, "@Redirect"));
+        Assert.assertTrue("the redirect must require its single call site",
+                leaves.contains("require = 1"));
+        Assert.assertFalse("the signed tick gate must not survive",
+                leaves.replaceAll("\\s+", " ")
+                        .contains("TFC_Time.getTotalTicks() % 10 == z % 10"));
     }
 
     @Test

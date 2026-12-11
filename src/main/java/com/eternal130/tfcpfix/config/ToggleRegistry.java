@@ -237,6 +237,11 @@ public final class ToggleRegistry {
                 "Crop growth uses the absolute world day for daily temperature "
                         + "instead of repeating the first year's weather.",
                 mixin("gameplay.MixinTECropTemperature")));
+        features.add(Feature.of("gameplay.branchRegrowth", "gameplay",
+                "Branches at negative Z coordinates grow leaves again, "
+                        + "and leaf sounds use a non-negative time slot.",
+                mixin("gameplay.MixinBlockBranchRegrowth"),
+                mixin("gameplay.MixinBlockCustomLeavesSound")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

@@ -75,7 +75,9 @@
     "gameplay.MixinTFC_CoreFuel",
     "gameplay.MixinEnumFuelMaterial",
     "gameplay.MixinTEBarrelTannin",
-    "gameplay.MixinTECropTemperature"
+    "gameplay.MixinTECropTemperature",
+    "gameplay.MixinBlockBranchRegrowth",
+    "gameplay.MixinBlockCustomLeavesSound"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
