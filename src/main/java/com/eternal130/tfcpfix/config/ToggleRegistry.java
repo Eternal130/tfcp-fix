@@ -281,6 +281,14 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinBlockSetupVerticalLogs"),
                 mixin("gameplay.MixinItemCustomBucketHoneyStack"),
                 mixin("gameplay.MixinBlockBarrelDrop")));
+        features.add(Feature.of("gameplay.tooltips", "gameplay",
+                "Filled pottery jugs show the drink tooltip and beds use the correct too-hot message.",
+                mixin("gameplay.client.MixinItemDrinkTooltip"),
+                mixin("gameplay.MixinBlockBedTooHot")));
+        features.add(Feature.of("gameplay.healthGui", "gameplay",
+                "The health screen shows the actual fracture severity and treatment, "
+                        + "and piercing wounds show their own elapsed time.",
+                mixin("gameplay.client.MixinGuiHealth")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

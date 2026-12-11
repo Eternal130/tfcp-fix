@@ -94,7 +94,8 @@
     "gameplay.MixinBlockMudBricks",
     "gameplay.MixinBlockSetupVerticalLogs",
     "gameplay.MixinItemCustomBucketHoneyStack",
-    "gameplay.MixinBlockBarrelDrop"
+    "gameplay.MixinBlockBarrelDrop",
+    "gameplay.MixinBlockBedTooHot"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
@@ -141,7 +142,9 @@
     "performance.client.MixinRenderClothingRescale",
     "performance.client.MixinTESRCoracleLighting",
     "gameplay.client.MixinGuiSewing",
-    "gameplay.client.MixinTFC_TexturesCanvas"
+    "gameplay.client.MixinTFC_TexturesCanvas",
+    "gameplay.client.MixinItemDrinkTooltip",
+    "gameplay.client.MixinGuiHealth"
   ],
   "injectors": {
     "defaultRequire": 1,

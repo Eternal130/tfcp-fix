@@ -421,6 +421,15 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.MixinBlockBarrelDrop",
                 Arrays.asList("BlockBarrel", "onBlockPreDestroy", "TFCBlocks.vessel",
                         "TFCBlocks.firepit", "0.85D", "index = 2", "require = 2"));
+        REQUIRED.put("gameplay.client.MixinItemDrinkTooltip",
+                Arrays.asList("ItemDrink", "addInformation", "pottery",
+                        "gui.Drink.Inst0", "gui.Help", "gui.ShowHelp"));
+        REQUIRED.put("gameplay.MixinBlockBedTooHot",
+                Arrays.asList("BlockBed", "onBlockActivated",
+                        "tile.customBed.tooWarm", "tile.customBed.tooHot"));
+        REQUIRED.put("gameplay.client.MixinGuiHealth",
+                Arrays.asList("GuiHealth", "drawGuiContainerForegroundLayer",
+                        "crushWoundSev", "crushWoundTreat", "pierceWound"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -2150,6 +2159,123 @@ public class MixinWiringTest {
             Assert.assertTrue("target method local " + local + " must be captured",
                     text.contains("@Local(index = " + local + ") int "));
         }
+    }
+
+    @Test
+    public void tooltipsOwnsTheClientAndCommonMixins() {
+        assertFeatureMixins("gameplay.tooltips",
+                "gameplay.client.MixinItemDrinkTooltip",
+                "gameplay.MixinBlockBedTooHot");
+        Feature feature = ToggleRegistry.byKey("gameplay.tooltips");
+        Assert.assertEquals("Filled pottery jugs show the drink tooltip "
+                + "and beds use the correct too-hot message.", feature.description());
+    }
+
+    @Test
+    public void healthGuiOwnsItsClientMixin() {
+        assertFeatureMixins("gameplay.healthGui",
+                "gameplay.client.MixinGuiHealth");
+        Feature feature = ToggleRegistry.byKey("gameplay.healthGui");
+        Assert.assertEquals("The health screen shows the actual fracture severity and treatment, "
+                + "and piercing wounds show their own elapsed time.", feature.description());
+    }
+
+    @Test
+    public void drinkTooltipMixinAddsOnlyThePotteryHelp() throws Exception {
+        String text = readMixin("gameplay/client/MixinItemDrinkTooltip");
+        Assert.assertTrue("the Mixin must target ItemDrink without remapping the mod class",
+                text.contains("@Mixin(value = ItemDrink.class, remap = false)"));
+        Assert.assertTrue("the pottery flag must be shadowed",
+                text.contains("@Shadow") && text.contains("protected boolean pottery;"));
+        Assert.assertTrue("the tooltip must be appended after the item information",
+                text.contains("@Inject(method = \"addInformation\", at = @At(\"TAIL\"), "
+                        + "remap = true, require = 1)"));
+        Assert.assertTrue("shift must show the pottery help",
+                text.contains("TFC_Core.showShiftInformation()")
+                        && text.contains("TFC_Core.translate(\"gui.Help\")"));
+        Assert.assertTrue("the drink instruction key is missing",
+                text.contains("TFC_Core.translate(\"gui.Drink.Inst0\")"));
+        Assert.assertTrue("the collapsed tooltip must show the help hint",
+                text.contains("TFC_Core.translate(\"gui.ShowHelp\")"));
+        Assert.assertEquals("only pottery drinks get the extra tooltip", 1,
+                count(text, "if (pottery)"));
+    }
+
+    @Test
+    public void bedTooHotMixinUsesTheExistingMessage() throws Exception {
+        String text = readMixin("gameplay/MixinBlockBedTooHot");
+        Assert.assertTrue("the Mixin must target BlockBed without remapping",
+                text.contains("@Mixin(value = BlockBed.class, remap = false)"));
+        Assert.assertTrue("the bed activation must be hooked",
+                text.contains("method = \"onBlockActivated\""));
+        Assert.assertTrue("the wrong key must be matched as a string constant",
+                text.contains("@Constant(stringValue = \"tile.customBed.tooWarm\")"));
+        Assert.assertTrue("the wrong key must become the existing hot key",
+                text.contains("return \"tile.customBed.tooHot\";"));
+        Assert.assertTrue("the constant replacement must remap the vanilla method",
+                text.contains("remap = true") && text.contains("require = 1"));
+    }
+
+    @Test
+    public void guiHealthMixinUsesTheRealWoundStats() throws Exception {
+        String text = readMixin("gameplay/client/MixinGuiHealth");
+        Assert.assertTrue("the Mixin must target the client health screen without remapping",
+                text.contains("@Mixin(value = GuiHealth.class, remap = false)"));
+        Assert.assertTrue("the foreground layer must be redirected",
+                text.contains("method = \"drawGuiContainerForegroundLayer\""));
+        Assert.assertTrue("the crush severity must be captured",
+                text.contains("@Local(index = 9) int crushWoundSev"));
+        Assert.assertTrue("the crush treatment must be captured",
+                text.contains("@Local(index = 10) int crushWoundTreat"));
+        Assert.assertTrue("the dynamic key must use the real fracture stats",
+                text.contains("\"gui.crushWoundLong\" + crushWoundSev + \":\" + crushWoundTreat"));
+        Assert.assertTrue("the pierce timer must capture pierceWound",
+                text.contains("@Local(index = 5) int pierceWound"));
+        Assert.assertTrue("the pierce timer must not reuse slashWound",
+                text.contains("StringUtils.ticksToElapsedTime(pierceWound)"));
+    }
+
+    @Test
+    public void tooltipAndHealthMixinsAreSplitBySide() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        String common = commonStart >= 0 && commonEnd > commonStart
+                ? json.substring(commonStart, commonEnd) : "";
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        String client = clientStart >= 0 && clientEnd > clientStart
+                ? json.substring(clientStart, clientEnd) : "";
+
+        for (String name : Arrays.asList("gameplay.client.MixinItemDrinkTooltip",
+                "gameplay.client.MixinGuiHealth")) {
+            Assert.assertFalse(name + " must not load on the server", common.contains(name));
+            Assert.assertTrue(name + " is missing from the client list", client.contains(name));
+        }
+        Assert.assertTrue("the bed Mixin must be common",
+                common.contains("gameplay.MixinBlockBedTooHot"));
+        Assert.assertFalse("the bed Mixin must not be client-only",
+                client.contains("gameplay.MixinBlockBedTooHot"));
+    }
+
+    @Test
+    public void ownLanguageKeysExistInBothLanguages() throws Exception {
+        for (String lang : Arrays.asList("en_US", "zh_CN")) {
+            Path source = Paths.get("src/main/resources/assets/tfcpfix/lang/" + lang + ".lang");
+            Assert.assertTrue(source + " is missing", Files.exists(source));
+            String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+            for (String key : Arrays.asList("gui.Straw.Inst0=", "gui.Drink.Inst0=")) {
+                Assert.assertTrue(lang + " is missing " + key, text.contains(key));
+            }
+        }
+        String english = new String(Files.readAllBytes(Paths.get(
+                "src/main/resources/assets/tfcpfix/lang/en_US.lang")), StandardCharsets.UTF_8);
+        Assert.assertTrue("the straw instruction is not the requested text",
+                english.contains("gui.Straw.Inst0=\u00a7bRight Click \u00a77"
+                        + "with 5 in a stack to weave."));
+        Assert.assertTrue("the drink instruction is not the requested text",
+                english.contains("gui.Drink.Inst0=\u00a7bRight Click \u00a77to drink."));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {
