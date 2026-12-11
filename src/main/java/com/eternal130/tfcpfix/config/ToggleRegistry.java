@@ -205,6 +205,10 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinSlotLiquidVessel"),
                 mixin("gameplay.MixinTECrucible"),
                 mixin("gameplay.MixinItemMeltedMetal")));
+        features.add(Feature.of("gameplay.crucibleHeat", "gameplay",
+                "A crucible without a forge cools to ambient temperature, "
+                        + "and cold metal blocks and scraps no longer melt before their melting point.",
+                mixin("gameplay.MixinTECrucibleHeat")));
         features.add(Feature.of("gameplay.ceramicBuckets", "gameplay",
                 "Ceramic buckets smash on landing, stack as normal empty buckets and carry milk freshness.",
                 mixin("gameplay.MixinItemCustomBucket"),

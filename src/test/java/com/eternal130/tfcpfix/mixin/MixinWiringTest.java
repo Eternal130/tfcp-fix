@@ -282,6 +282,13 @@ public class MixinWiringTest {
                         "((ItemPotteryMoldBase) itemToSmelt).addUnits(stackToSmelt, units - 1);",
                         "this.addMetal(inputMetal, (short) Math.max(0, units));",
                         "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinTECrucibleHeat",
+                Arrays.asList("TECrucible", "updateEntity",
+                        "TFC_ItemHeat.isCookable",
+                        "CrucibleMelt.resolve(cookable, smeltable, meltingPoint)",
+                        "TFC_Climate.getHeightAdjustedTemp",
+                        "tempTick = 0", "@At(\"RETURN\")",
+                        "remap = true", "require = 1"));
         REQUIRED.put("gameplay.MixinItemMeltedMetal",
                 Arrays.asList("ItemMeltedMetal", "addItemInformation", "onUpdate",
                         "int units = getUnits(is);", "units < getMaxUnits()",
@@ -925,6 +932,18 @@ public class MixinWiringTest {
         Feature feature = ToggleRegistry.byKey("gameplay.metalUnits");
         Assert.assertEquals("Metal units, molds and smashing use the correct counts, "
                 + "including hot-full molds.", feature.description());
+    }
+
+    @Test
+    public void crucibleHeatOwnsItsMixinAndDoesNotRequireMetalUnits() {
+        assertFeatureMixins("gameplay.crucibleHeat",
+                "gameplay.MixinTECrucibleHeat");
+        Feature feature = ToggleRegistry.byKey("gameplay.crucibleHeat");
+        Assert.assertEquals("A crucible without a forge cools to ambient temperature, "
+                + "and cold metal blocks and scraps no longer melt before their melting point.",
+                feature.description());
+        Assert.assertTrue("the crucible heat fix must not require metal units",
+                feature.requires().isEmpty());
     }
 
     @Test

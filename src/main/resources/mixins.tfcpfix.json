@@ -56,6 +56,7 @@
     "gameplay.MixinContainerLiquidVessel",
     "gameplay.MixinSlotLiquidVessel",
     "gameplay.MixinTECrucible",
+    "gameplay.MixinTECrucibleHeat",
     "gameplay.MixinItemMeltedMetal",
     "gameplay.MixinItemCustomBucket",
     "gameplay.MixinItemCustomBucketMilk",
