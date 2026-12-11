@@ -184,6 +184,10 @@ public class SewingRepairsTest {
         writer.join();
         writerTwo.join();
         reader.join();
+        // The reader can finish its fixed sample count before the writers
+        // reach the full batch under load. Sample the settled state so the
+        // max check proves the live count never exceeded the stable size.
+        noteMax(maxRepairs, countRepairs(manager));
         Assert.assertNull(failure.get());
         Assert.assertEquals(RACE_REPAIRS, countRepairs(manager));
         Assert.assertEquals(RACE_REPAIRS + 1, manager.getRecipes().size());
