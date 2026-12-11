@@ -29,13 +29,30 @@ Crash, stability, data-loss, gameplay and performance fixes for TerraFirmaCraft+
 
 ## Gameplay
 
+The feature key is shown in parentheses after each item. All gameplay features are enabled by default and can be switched off individually in `config/tfcpfix.properties`.
+
 - (`gameplay.sewingRepairs`) Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.
 - (`gameplay.sewingGui`) Sewing no longer crashes on missing recipes or broken needles, and the canvas guides update while stitching.
 - (`gameplay.leatherScraps`) Cutting leather clothing and bags returns the correct scraps, and the duplicate bag pattern no longer crafts boot soles.
 - (`gameplay.sewingCanvas`) Indexed-colour clothing canvases load with correct transparency so leather, fur and hide patchwork is usable.
 - (`gameplay.metalUnits`) Metal units, molds and smashing use the correct counts, including hot-full molds.
+- (`gameplay.crucibleHeat`) A crucible without a forge cools to ambient temperature, and cold metal blocks and scraps no longer melt before their melting point. This feature is independent of `gameplay.metalUnits`; disabling `gameplay.metalUnits` does not disable the heat fix.
 - (`gameplay.ceramicBuckets`) Ceramic buckets smash on landing, stack as normal empty buckets and carry milk freshness.
 - (`gameplay.liquidContainers`) Freshwater refills, cross-world drink limits and lamp draining use the actual amounts.
+- (`gameplay.snow`) Yew leaves collect snow, falling branch snow stops at water, tent blocks stay snow-free, snow rises beside branches and loose items, and yew canopies block hostile spawns.
+- (`gameplay.fuelMaterials`) Oak and ash use their correct fuel profiles, newer trees use equivalent profiles, mangrove makes tannin, and invalid fuel tastes fall back safely.
+- (`gameplay.cropTemperature`) Crop growth uses the absolute world day for daily temperature instead of repeating the first year's weather.
+- (`gameplay.branchRegrowth`) Branches at negative Z coordinates grow leaves again, and leaf sounds use a non-negative time slot.
+- (`gameplay.sling`) Slings no longer stack, and the last shot clears a broken sling from the held slot.
+- (`gameplay.foodWeight`) Sugarcane used in sandwiches and salads loses the weight it adds to the meal.
+- (`gameplay.animalFixes`) Fish stay after chunk generation, bears use their rolled sex for size and strength, and tethered animals drop their lead on death.
+- (`gameplay.armorDurability`) Cactus and berry-bush damage uses TFC armor durability instead of bypassing it.
+- (`gameplay.roadSpeed`) The road speed probe reads the block actually underfoot, so roads on sand keep their speed bonus.
+- (`gameplay.teepeeSuffocation`) Tents are not normal cubes, so animals inside no longer take suffocation damage.
+- (`gameplay.craftingFixes`) Eggs cannot be cut with a knife, quern shift-clicking no longer duplicates output, malting rejects underweight inputs, and pewter sheets make trapdoors.
+- (`gameplay.blocksAndItems`) Mud bricks check for water in rain, vertical log piles burn, honey buckets no longer stack, and a firepit vessel drops at its drawn height.
+- (`gameplay.tooltips`) Filled pottery jugs show the drink tooltip and beds use the correct too-hot message. This controls only the jug and bed code; the straw help comes from always-loaded language keys and remains when the feature is disabled.
+- (`gameplay.healthGui`) The health screen shows the actual fracture severity and treatment, and piercing wounds show their own elapsed time.
 
 ## Performance
 
@@ -84,5 +101,7 @@ Batch 2 adds no NBT tags, packets, blocks, items or world-format changes. Its re
 Batch 3A changes only sewing, clothing and leather recipes and GUI code. It adds no NBT tags, packets, blocks, items or world-format changes. The repair recipe list is rebuilt at runtime each world load; the idempotent registration only stops it from growing. Removing the dead vertical bag pattern does not delete existing items. Old saves load without migration.
 
 Batch 3B adds two item NBT keys: `TFC_HotFull` on metal molds and `SipsConsumed` on drinks. Old molds without the marker are read as hot-full only when their heat data proves they are still hot; otherwise they stay cold 99-unit molds. Old partial drink bottles keep their remaining volume through item damage; the obsolete `WaterConsumed` key is removed the first time the new drinking code handles the bottle. Old ceramic buckets with damage 1 are normalized to damage 0 on update. Old ceramic milk buckets without freshness data receive the default 20 oz tag the first time they are drunk. No world format changes, and no blocks or items are deleted.
+
+Batch 3C adds no NBT keys, blocks, items or world-format changes. Fuel ordinals 0–31 keep their 0.89.1 meaning; no new enum constants are added. A world written by a version with the six newer trees can contain fuel ordinals 32–37, which map to Mahogany, Acacia, Kapok, Teak, Palm and Douglas Fir profiles respectively; ordinals 38 and above read as a neutral taste instead of an out-of-range value. Old stacked slings and honey buckets are not auto-split; split them manually or craft new ones. Old bears keep their saved size and sex; only newly spawned bears use the corrected roll. Old crops, branches, mud bricks and snow may change on their first update under the corrected rules, but no blocks or items are deleted. The addon's language keys for the straw and drink help are always loaded, so disabling `gameplay.tooltips` only skips the jug and bed Mixins and does not remove the straw help.
 
 No other fix changes saved data.
