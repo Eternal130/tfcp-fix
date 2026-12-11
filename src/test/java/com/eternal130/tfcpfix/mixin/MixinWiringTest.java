@@ -409,6 +409,18 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.MixinBarrelFireRecipeWeight",
                 Arrays.asList("BarrelFireRecipe", "matches", "Food.getWeight",
                         "baseWeight", "ItemFoodTFC", "require = 1"));
+        REQUIRED.put("gameplay.MixinBlockMudBricks",
+                Arrays.asList("BlockMudBricks", "updateTick", "sourceDirt",
+                        "TFC_Core.isWater", "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinBlockSetupVerticalLogs",
+                Arrays.asList("BlockSetup", "setupFire", "stackedWoodVert",
+                        "stackedWoodVert2", "stackedWoodVert3",
+                        "Blocks.fire.setFireInfo", "require = 1"));
+        REQUIRED.put("gameplay.MixinItemCustomBucketHoneyStack",
+                Arrays.asList("ItemCustomBucketHoney", "canStack", "return false;"));
+        REQUIRED.put("gameplay.MixinBlockBarrelDrop",
+                Arrays.asList("BlockBarrel", "onBlockPreDestroy", "TFCBlocks.vessel",
+                        "TFCBlocks.firepit", "0.85D", "index = 2", "require = 2"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -2042,6 +2054,102 @@ public class MixinWiringTest {
                 text.contains("weight < baseWeight"));
         Assert.assertTrue("the rejection must return false", text.contains("cir.setReturnValue(false)"));
         Assert.assertTrue("the injection must require its single call site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void blocksAndItemsOwnsTheFourMixins() {
+        assertFeatureMixins("gameplay.blocksAndItems",
+                "gameplay.MixinBlockMudBricks",
+                "gameplay.MixinBlockSetupVerticalLogs",
+                "gameplay.MixinItemCustomBucketHoneyStack",
+                "gameplay.MixinBlockBarrelDrop");
+        Feature feature = ToggleRegistry.byKey("gameplay.blocksAndItems");
+        Assert.assertEquals("Mud bricks check for water in rain, vertical log piles burn, "
+                + "honey buckets no longer stack, and a firepit vessel drops at its drawn height.",
+                feature.description());
+    }
+
+    @Test
+    public void mudBricksCheckWaterWithoutRain() throws Exception {
+        String text = readMixin("gameplay/MixinBlockMudBricks");
+        Assert.assertTrue("the Mixin must target BlockMudBricks without remapping",
+                text.contains("@Mixin(value = BlockMudBricks.class, remap = false)"));
+        Assert.assertTrue("the vanilla updateTick override must remap",
+                text.contains("@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains(
+                "public void updateTick(World world, int x, int y, int z, Random rand)"));
+        Assert.assertTrue("the server check must wrap the water scan",
+                text.contains("if (!world.isRemote)"));
+        Assert.assertTrue("the neighbouring block must be read",
+                text.contains("Block b = world.getBlock(x + i, y + j, z + k);"));
+        Assert.assertTrue("only water must convert the bricks",
+                text.contains("TFC_Core.isWater(b)"));
+        Assert.assertTrue("the bricks must become their source dirt",
+                text.contains("world.setBlock(x, y, z, sourceDirt,")
+                        && text.contains("world.getBlockMetadata(x, y, z), 2);"));
+        Assert.assertTrue("the converted dirt must be scheduled",
+                text.contains("world.scheduleBlockUpdate(x, y, z, sourceDirt, 5);"));
+        Assert.assertFalse("mud bricks must not depend on rain exposure",
+                text.contains("isExposedToRain"));
+    }
+
+    @Test
+    public void verticalLogPilesAreRegisteredAsFlammable() throws Exception {
+        String text = readMixin("gameplay/MixinBlockSetupVerticalLogs");
+        Assert.assertTrue("the Mixin must target BlockSetup without remapping",
+                text.contains("@Mixin(value = BlockSetup.class, remap = false)"));
+        Assert.assertTrue("the fire table must be extended after setup",
+                text.contains("@Inject(method = \"setupFire\", at = @At(\"RETURN\"), "
+                        + "remap = false, require = 1)"));
+        for (String log : Arrays.asList(
+                "TFCBlocks.stackedWoodVert", "TFCBlocks.stackedWoodVert2",
+                "TFCBlocks.stackedWoodVert3")) {
+            Assert.assertTrue(log + " must be registered as flammable",
+                    text.contains("Blocks.fire.setFireInfo(" + log + ", 5, 5);"));
+        }
+    }
+
+    @Test
+    public void honeyBucketDisablesInheritedStacking() throws Exception {
+        String text = readMixin("gameplay/MixinItemCustomBucketHoneyStack");
+        Assert.assertTrue("the Mixin must target the honey bucket without remapping",
+                text.contains("@Mixin(value = ItemCustomBucketHoney.class, remap = false)"));
+        Assert.assertTrue("the mixin must sit in the ItemTerra hierarchy so reobf maps canStack",
+                text.contains("extends ItemTerra"));
+        Assert.assertTrue("the inherited canStack must be a plain override",
+                text.contains("@Override\n    public boolean canStack() {\n        return false;\n    }"));
+        Assert.assertFalse("canStack must not be an @Overwrite", text.contains("@Overwrite"));
+    }
+
+    @Test
+    public void vesselDropUsesTheDrawnHeightAboveAFirepit() throws Exception {
+        String text = readMixin("gameplay/MixinBlockBarrelDrop");
+        Assert.assertTrue("the Mixin must target BlockBarrel without remapping",
+                text.contains("@Mixin(value = BlockBarrel.class, remap = false)"));
+        Assert.assertTrue("the vanilla pre-destroy override must be hooked",
+                text.contains("method = \"onBlockPreDestroy\""));
+        Assert.assertEquals("both EntityItem constructor calls must be modified",
+                1, count(text, "@ModifyArg"));
+        Assert.assertTrue("the modification must require both call sites",
+                text.contains("require = 2"));
+        Assert.assertTrue("the y argument is the third constructor argument",
+                text.contains("index = 2"));
+        Assert.assertTrue("the target must be the EntityItem constructor",
+                text.contains("Lnet/minecraft/entity/item/EntityItem;<init>")
+                        && text.contains("(Lnet/minecraft/world/World;DDD"
+                                + "Lnet/minecraft/item/ItemStack;)V"));
+        Assert.assertTrue("only the vessel may use the lowered drop",
+                text.contains("(Block) (Object) this == TFCBlocks.vessel"));
+        Assert.assertTrue("the vessel must sit on a firepit",
+                text.contains("world.getBlock(x, y - 1, z) == TFCBlocks.firepit"));
+        Assert.assertTrue("the drawn offset must be 0.85 blocks",
+                text.contains("return dropY - 0.85D;"));
+        Assert.assertTrue("the target method world local must be captured",
+                text.contains("@Local(index = 1) World world"));
+        for (int local : new int[] {2, 3, 4, 5}) {
+            Assert.assertTrue("target method local " + local + " must be captured",
+                    text.contains("@Local(index = " + local + ") int "));
+        }
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

@@ -274,6 +274,13 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinRecipesPewterTrapdoor"),
                 mixin("gameplay.MixinContainerQuernShift"),
                 mixin("gameplay.MixinBarrelFireRecipeWeight")));
+        features.add(Feature.of("gameplay.blocksAndItems", "gameplay",
+                "Mud bricks check for water in rain, vertical log piles burn, "
+                        + "honey buckets no longer stack, and a firepit vessel drops at its drawn height.",
+                mixin("gameplay.MixinBlockMudBricks"),
+                mixin("gameplay.MixinBlockSetupVerticalLogs"),
+                mixin("gameplay.MixinItemCustomBucketHoneyStack"),
+                mixin("gameplay.MixinBlockBarrelDrop")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

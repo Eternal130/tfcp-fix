@@ -90,7 +90,11 @@
     "gameplay.MixinRecipesKnifeEgg",
     "gameplay.MixinRecipesPewterTrapdoor",
     "gameplay.MixinContainerQuernShift",
-    "gameplay.MixinBarrelFireRecipeWeight"
+    "gameplay.MixinBarrelFireRecipeWeight",
+    "gameplay.MixinBlockMudBricks",
+    "gameplay.MixinBlockSetupVerticalLogs",
+    "gameplay.MixinItemCustomBucketHoneyStack",
+    "gameplay.MixinBlockBarrelDrop"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",
