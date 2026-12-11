@@ -218,6 +218,63 @@ public class FixConfigTest {
     }
 
     @Test
+    public void disablingSewingCanvasTurnsOffScrapCanvasesOnly() throws IOException {
+        write("gameplay.sewingCanvas=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("the scrap canvas mapping depends on the canvas loader",
+                FixConfig.isFeatureEnabled("assets.scrapCanvases"));
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.assets.client.MixinItemLeatherScrapCanvas"));
+        Assert.assertTrue("unrelated asset fixes must stay enabled",
+                FixConfig.isFeatureEnabled("assets.iconFilenames"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.assets.client.MixinItemTerraIcons"));
+    }
+
+    @Test
+    public void disabledGameplayCategoryTurnsOffDependentScrapCanvases() throws IOException {
+        write("gameplay=false\nassets=true\nassets.scrapCanvases=true\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("a category switch must also disable the feature's requirements",
+                FixConfig.isFeatureEnabled("assets.scrapCanvases"));
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.assets.client.MixinItemLeatherScrapCanvas"));
+        Assert.assertTrue("independent asset fixes must stay enabled",
+                FixConfig.isFeatureEnabled("assets.iconFilenames"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.assets.client.MixinItemTerraIcons"));
+    }
+
+    @Test
+    public void disabledGameplayCategoryFromEnvironmentTurnsOffScrapCanvases() throws IOException {
+        write("gameplay=true\nassets=true\nassets.scrapCanvases=true\n");
+        System.setProperty(FixConfig.DISABLE_PROPERTY, "gameplay");
+        try {
+            FixConfig.load(dir);
+            Assert.assertFalse(FixConfig.isFeatureEnabled("assets.scrapCanvases"));
+            Assert.assertFalse(FixConfig.isMixinEnabled(
+                    "com.eternal130.tfcpfix.mixin.assets.client.MixinItemLeatherScrapCanvas"));
+            Assert.assertTrue(FixConfig.isFeatureEnabled("assets.iconFilenames"));
+            Assert.assertTrue(FixConfig.isMixinEnabled(
+                    "com.eternal130.tfcpfix.mixin.assets.client.MixinItemTerraIcons"));
+        } finally {
+            System.clearProperty(FixConfig.DISABLE_PROPERTY);
+        }
+    }
+
+    @Test
+    public void enabledGameplayCategoryKeepsScrapCanvasesEnabled() throws IOException {
+        write("gameplay=true\nassets=true\nassets.scrapCanvases=true\n");
+        FixConfig.load(dir);
+        Assert.assertTrue(FixConfig.isFeatureEnabled("assets.scrapCanvases"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.assets.client.MixinItemLeatherScrapCanvas"));
+        Assert.assertTrue(FixConfig.isFeatureEnabled("assets.iconFilenames"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.assets.client.MixinItemTerraIcons"));
+    }
+
+    @Test
     public void loadingTwiceDoesNotDuplicateKeys() throws IOException {
         FixConfig.load(dir);
         File file = new File(dir, FixConfig.FILE_NAME);

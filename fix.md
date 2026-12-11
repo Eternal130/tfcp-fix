@@ -1,6 +1,6 @@
 # TFCP Fix
 
-Crash, stability, data-loss, gameplay and performance fixes for TerraFirmaCraft+ 0.89.1.
+Crash, stability, data-loss, gameplay, performance and resource fixes for TerraFirmaCraft+ 0.89.1.
 
 ## Fixes
 
@@ -79,6 +79,15 @@ All optimizations are enabled by default and can be switched off individually in
 
 When a feature is disabled, the original 0.89.1 rendering path is used. With Angelica installed, the supported render types can run on worker threads; without the relevant feature they stay on the client thread.
 
+## Resources
+
+The resource fixes are client-only. They are enabled by default and can be switched off in `config/tfcpfix.properties`. The feature key is shown in parentheses after each item.
+
+- (`assets.iconFilenames`) Coconut shell and solidified glass use the icon files already present in TFC+ 0.89.1 without shipping textures.
+- (`assets.scrapCanvases`) Fur, bear fur and wolf fur scrap canvases reuse the matching material canvas so tiny scraps can be stitched. This feature requires `gameplay.sewingCanvas`; disabling that feature also disables `assets.scrapCanvases`.
+
+The addon ships no copies of TFC+ textures or language files. It only adds the straw and drink help keys under `assets/tfcpfix/lang`, and a resource pack can still replace the resolved textures.
+
 ## Requirements
 
 - Minecraft 1.7.10
@@ -103,5 +112,7 @@ Batch 3A changes only sewing, clothing and leather recipes and GUI code. It adds
 Batch 3B adds two item NBT keys: `TFC_HotFull` on metal molds and `SipsConsumed` on drinks. Old molds without the marker are read as hot-full only when their heat data proves they are still hot; otherwise they stay cold 99-unit molds. Old partial drink bottles keep their remaining volume through item damage; the obsolete `WaterConsumed` key is removed the first time the new drinking code handles the bottle. Old ceramic buckets with damage 1 are normalized to damage 0 on update. Old ceramic milk buckets without freshness data receive the default 20 oz tag the first time they are drunk. No world format changes, and no blocks or items are deleted.
 
 Batch 3C adds no NBT keys, blocks, items or world-format changes. Fuel ordinals 0–31 keep their 0.89.1 meaning; no new enum constants are added. A world written by a version with the six newer trees can contain fuel ordinals 32–37, which map to Mahogany, Acacia, Kapok, Teak, Palm and Douglas Fir profiles respectively; ordinals 38 and above read as a neutral taste instead of an out-of-range value. Old stacked slings and honey buckets are not auto-split; split them manually or craft new ones. Old bears keep their saved size and sex; only newly spawned bears use the corrected roll. Old crops, branches, mud bricks and snow may change on their first update under the corrected rules, but no blocks or items are deleted. The addon's language keys for the straw and drink help are always loaded, so disabling `gameplay.tooltips` only skips the jug and bed Mixins and does not remove the straw help.
+
+Batch 4 adds no NBT keys, packets, blocks, items, recipes or world-format changes. Its icon and canvas mappings are runtime resource lookups that do not touch saved data. No TFC+ textures or language files are copied or replaced; only the addon's two help keys are added. Disabling `gameplay.sewingCanvas` also disables `assets.scrapCanvases`; this is a configuration dependency, not a data migration. Old saves load without migration, and no blocks or items are deleted.
 
 No other fix changes saved data.
