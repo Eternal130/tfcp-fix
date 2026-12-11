@@ -448,6 +448,18 @@ public class MixinWiringTest {
                                 + "(Ljava/lang/String;Ljava/lang/String;)V",
                         "AssetRedirects.patternPath(path)",
                         "index = 1", "require = 1"));
+        REQUIRED.put("gameplay.client.MixinRenderClothingDepth",
+                Arrays.asList("@Mixin(value = RenderClothing.class, remap = false)",
+                        "doRender(Lnet/minecraft/entity/EntityLivingBase;"
+                                + "Lnet/minecraft/item/ItemStack;F"
+                                + "Lnet/minecraft/client/renderer/entity/RenderPlayer;"
+                                + "[Lnet/minecraft/item/ItemStack;)V",
+                        "GL11.glPushAttrib(GL11.GL_POLYGON_BIT)",
+                        "GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL)",
+                        "GL11.glPolygonOffset(1.0F, 1.0F)",
+                        "GL11.glPopAttrib()",
+                        "@At(\"HEAD\")", "@At(\"RETURN\")",
+                        "remap = false", "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -2381,6 +2393,62 @@ public class MixinWiringTest {
                 clientEnd > clientStart
                         && json.substring(clientStart, clientEnd)
                                 .contains("assets.client.MixinItemLeatherScrapCanvas"));
+    }
+
+    @Test
+    public void clothingDepthOwnsItsClientMixin() {
+        assertFeatureMixins("gameplay.clothingDepth",
+                "gameplay.client.MixinRenderClothingDepth");
+        Feature feature = ToggleRegistry.byKey("gameplay.clothingDepth");
+        Assert.assertEquals("gameplay", feature.category());
+        Assert.assertEquals("Clothing is drawn slightly behind armor so the two no longer z-fight.",
+                feature.description());
+    }
+
+    @Test
+    public void clothingDepthMixinUsesPolygonBitAndRestoresIt() throws Exception {
+        String text = readMixin("gameplay/client/MixinRenderClothingDepth");
+        Assert.assertTrue("the Mixin must target RenderClothing without remapping",
+                text.contains("@Mixin(value = RenderClothing.class, remap = false)"));
+        Assert.assertTrue("the float-before-renderer descriptor is missing",
+                text.contains("doRender(Lnet/minecraft/entity/EntityLivingBase;"
+                        + "Lnet/minecraft/item/ItemStack;F"
+                        + "Lnet/minecraft/client/renderer/entity/RenderPlayer;"
+                        + "[Lnet/minecraft/item/ItemStack;)V"));
+        Assert.assertTrue("the polygon state must be saved",
+                text.contains("GL11.glPushAttrib(GL11.GL_POLYGON_BIT)"));
+        Assert.assertTrue("polygon offset fill must be enabled",
+                text.contains("GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL)"));
+        Assert.assertTrue("the clothing must be pushed away from the camera",
+                text.contains("GL11.glPolygonOffset(1.0F, 1.0F)"));
+        Assert.assertTrue("the polygon state must be restored",
+                text.contains("GL11.glPopAttrib()"));
+        Assert.assertTrue("the push must run at the head",
+                text.contains("@At(\"HEAD\")"));
+        Assert.assertTrue("the restore must run at the return",
+                text.contains("@At(\"RETURN\")"));
+        Assert.assertEquals("both injections must require their single site",
+                2, count(text, "require = 1"));
+        Assert.assertFalse("0x8000 is the hint bit, not the polygon bit",
+                text.contains("0x8000"));
+    }
+
+    @Test
+    public void clothingDepthMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertFalse("the clothing depth Mixin must not load on the server",
+                commonEnd > commonStart
+                        && json.substring(commonStart, commonEnd)
+                                .contains("gameplay.client.MixinRenderClothingDepth"));
+        Assert.assertTrue("the clothing depth Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("gameplay.client.MixinRenderClothingDepth"));
     }
 
     @Test

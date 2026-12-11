@@ -275,6 +275,22 @@ public class FixConfigTest {
     }
 
     @Test
+    public void clothingDepthSwitchGatesOnlyItsMixin() throws IOException {
+        write("gameplay.clothingDepth=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("the clothing depth feature must be disabled",
+                FixConfig.isFeatureEnabled("gameplay.clothingDepth"));
+        Assert.assertFalse("the clothing depth Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth"));
+        Assert.assertTrue("the health GUI feature must stay enabled",
+                FixConfig.isFeatureEnabled("gameplay.healthGui"));
+        Assert.assertTrue("the health GUI Mixin must stay enabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiHealth"));
+    }
+
+    @Test
     public void loadingTwiceDoesNotDuplicateKeys() throws IOException {
         FixConfig.load(dir);
         File file = new File(dir, FixConfig.FILE_NAME);
