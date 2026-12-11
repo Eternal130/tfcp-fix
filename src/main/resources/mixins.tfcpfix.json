@@ -145,7 +145,8 @@
     "gameplay.client.MixinTFC_TexturesCanvas",
     "gameplay.client.MixinItemDrinkTooltip",
     "gameplay.client.MixinGuiHealth",
-    "assets.client.MixinItemTerraIcons"
+    "assets.client.MixinItemTerraIcons",
+    "assets.client.MixinItemLeatherScrapCanvas"
   ],
   "injectors": {
     "defaultRequire": 1,

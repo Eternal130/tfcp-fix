@@ -439,6 +439,13 @@ public class MixinWiringTest {
                         "Lnet/minecraft/client/renderer/texture/IIconRegister;registerIcon"
                                 + "(Ljava/lang/String;)Lnet/minecraft/util/IIcon;",
                         "AssetRedirects.iconName(name)", "require = 3"));
+        REQUIRED.put("assets.client.MixinItemLeatherScrapCanvas",
+                Arrays.asList("@Mixin(value = ItemLeather.class, remap = false)",
+                        "method = \"registerIcons\"",
+                        "Lnet/minecraft/util/ResourceLocation;<init>"
+                                + "(Ljava/lang/String;Ljava/lang/String;)V",
+                        "AssetRedirects.patternPath(path)",
+                        "index = 1", "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -2315,6 +2322,54 @@ public class MixinWiringTest {
                 clientEnd > clientStart
                         && json.substring(clientStart, clientEnd)
                                 .contains("assets.client.MixinItemTerraIcons"));
+    }
+
+    @Test
+    public void scrapCanvasesOwnTheLeatherMixinAndRequireSewingCanvas() throws Exception {
+        assertFeatureMixins("assets.scrapCanvases",
+                "assets.client.MixinItemLeatherScrapCanvas");
+        Feature feature = ToggleRegistry.byKey("assets.scrapCanvases");
+        Assert.assertNotNull("the scrap canvas feature is not registered", feature);
+        Assert.assertEquals("Fur, bear fur and wolf fur scrap canvases reuse the matching material "
+                + "canvas so tiny scraps can be stitched.", feature.description());
+        Assert.assertEquals("assets", feature.category());
+        Assert.assertEquals(Arrays.asList("gameplay.sewingCanvas"), feature.requires());
+
+        String mixin = readMixin("assets/client/MixinItemLeatherScrapCanvas");
+        Assert.assertTrue("the Mixin must target ItemLeather without remapping",
+                mixin.contains("@Mixin(value = ItemLeather.class, remap = false)"));
+        Assert.assertTrue("the hook must target the vanilla registerIcons override",
+                mixin.contains("method = \"registerIcons\"")
+                        && mixin.contains("remap = true"));
+        Assert.assertTrue("the hook must target the material canvas constructor",
+                mixin.contains("target = \"Lnet/minecraft/util/ResourceLocation;<init>"
+                        + "(Ljava/lang/String;Ljava/lang/String;)V\""));
+        Assert.assertTrue("the path is the second constructor argument",
+                mixin.contains("index = 1"));
+        Assert.assertTrue("the hook must use the shared redirect",
+                mixin.contains("AssetRedirects.patternPath(path)"));
+        Assert.assertTrue("the hook must require its single constructor call",
+                mixin.contains("require = 1"));
+        Assert.assertEquals("both the constructor target and the hook must remap",
+                2, count(mixin, "remap = true"));
+    }
+
+    @Test
+    public void scrapCanvasMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertFalse("the scrap canvas Mixin must not load on the server",
+                commonEnd > commonStart
+                        && json.substring(commonStart, commonEnd)
+                                .contains("assets.client.MixinItemLeatherScrapCanvas"));
+        Assert.assertTrue("the scrap canvas Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("assets.client.MixinItemLeatherScrapCanvas"));
     }
 
     @Test

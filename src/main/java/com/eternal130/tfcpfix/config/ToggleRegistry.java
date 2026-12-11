@@ -293,6 +293,11 @@ public final class ToggleRegistry {
                 "Coconut shell and solidified glass use the icon files already present in "
                         + "TFC+ 0.89.1 without shipping textures.",
                 mixin("assets.client.MixinItemTerraIcons")));
+        features.add(new Feature("assets.scrapCanvases", "assets",
+                "Fur, bear fur and wolf fur scrap canvases reuse the matching material canvas "
+                        + "so tiny scraps can be stitched.",
+                new String[] {"gameplay.sewingCanvas"},
+                new String[] {mixin("assets.client.MixinItemLeatherScrapCanvas")}));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
