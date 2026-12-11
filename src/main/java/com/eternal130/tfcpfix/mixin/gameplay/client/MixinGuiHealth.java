@@ -1,5 +1,6 @@
 package com.eternal130.tfcpfix.mixin.gameplay.client;
 
+import com.dunk.tfc.Core.TFC_Core;
 import com.dunk.tfc.GUI.GuiHealth;
 import com.llamalad7.mixinextras.sugar.Local;
 
@@ -17,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  */
 @Mixin(value = GuiHealth.class, remap = false)
 public class MixinGuiHealth {
+    // 0.89.1: ordinal 8 is the hardcoded crush-key translate call.
     @Redirect(
             method = "drawGuiContainerForegroundLayer",
             at = @At(
@@ -30,9 +32,11 @@ public class MixinGuiHealth {
     private static String tfcpfix$crushWoundKey(String key,
             @Local(index = 9) int crushWoundSev,
             @Local(index = 10) int crushWoundTreat) {
-        return "gui.crushWoundLong" + crushWoundSev + ":" + crushWoundTreat;
+        return TFC_Core.translate(
+                "gui.crushWoundLong" + crushWoundSev + ":" + crushWoundTreat);
     }
 
+    // 0.89.1: ordinal 1 is the pierce-wound ticksToElapsedTime call.
     @Redirect(
             method = "drawGuiContainerForegroundLayer",
             at = @At(

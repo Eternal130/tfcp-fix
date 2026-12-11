@@ -2227,8 +2227,12 @@ public class MixinWiringTest {
                 text.contains("@Local(index = 9) int crushWoundSev"));
         Assert.assertTrue("the crush treatment must be captured",
                 text.contains("@Local(index = 10) int crushWoundTreat"));
-        Assert.assertTrue("the dynamic key must use the real fracture stats",
-                text.contains("\"gui.crushWoundLong\" + crushWoundSev + \":\" + crushWoundTreat"));
+        String compact = text.replaceAll("\\s+", " ");
+        Assert.assertTrue("the dynamic key must flow through TFC_Core.translate",
+                compact.contains("TFC_Core.translate( \"gui.crushWoundLong\""
+                        + " + crushWoundSev + \":\" + crushWoundTreat)"));
+        Assert.assertFalse("the redirect must not return the raw translation key",
+                compact.contains("return \"gui.crushWoundLong\""));
         Assert.assertTrue("the pierce timer must capture pierceWound",
                 text.contains("@Local(index = 5) int pierceWound"));
         Assert.assertTrue("the pierce timer must not reuse slashWound",
@@ -2276,6 +2280,14 @@ public class MixinWiringTest {
                         + "with 5 in a stack to weave."));
         Assert.assertTrue("the drink instruction is not the requested text",
                 english.contains("gui.Drink.Inst0=\u00a7bRight Click \u00a77to drink."));
+
+        String chinese = new String(Files.readAllBytes(Paths.get(
+                "src/main/resources/assets/tfcpfix/lang/zh_CN.lang")), StandardCharsets.UTF_8);
+        Assert.assertTrue("the Chinese straw instruction is missing",
+                chinese.contains("gui.Straw.Inst0=\u81f3\u5c11\u624b\u63015\u4e2a"
+                        + "\u00a7b\u53f3\u51fb\u00a77\u6765\u7f16\u7ec7"));
+        Assert.assertTrue("the Chinese drink instruction is missing",
+                chinese.contains("gui.Drink.Inst0=\u00a7b\u53f3\u51fb\u00a77\u996e\u7528"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {
