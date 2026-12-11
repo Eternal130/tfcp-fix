@@ -205,6 +205,10 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinSlotLiquidVessel"),
                 mixin("gameplay.MixinTECrucible"),
                 mixin("gameplay.MixinItemMeltedMetal")));
+        features.add(Feature.of("gameplay.crucibleHeat", "gameplay",
+                "A crucible without a forge cools to ambient temperature, "
+                        + "and cold metal blocks and scraps no longer melt before their melting point.",
+                mixin("gameplay.MixinTECrucibleHeat")));
         features.add(Feature.of("gameplay.ceramicBuckets", "gameplay",
                 "Ceramic buckets smash on landing, stack as normal empty buckets and carry milk freshness.",
                 mixin("gameplay.MixinItemCustomBucket"),
@@ -219,6 +223,72 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinPlayerInteractHandler"),
                 mixin("gameplay.MixinTEBarrelDrain"),
                 mixin("gameplay.MixinItemDrinkFreshwater")));
+        features.add(Feature.of("gameplay.snow", "gameplay",
+                "Yew leaves collect snow, falling branch snow stops at water, tent blocks stay snow-free, "
+                        + "snow rises beside branches and loose items, and yew canopies block hostile spawns.",
+                mixin("gameplay.MixinBlockCustomSnow"),
+                mixin("gameplay.MixinEntityCreeperCanopySpawn"),
+                mixin("gameplay.MixinEntitySkeletonCanopySpawn"),
+                mixin("gameplay.MixinEntitySpiderCanopySpawn"),
+                mixin("gameplay.MixinEntityZombieCanopySpawn")));
+        features.add(Feature.of("gameplay.fuelMaterials", "gameplay",
+                "Oak and ash use their correct fuel profiles, newer trees use equivalent profiles, "
+                        + "mangrove makes tannin, and invalid fuel tastes fall back safely.",
+                mixin("gameplay.MixinTFC_CoreFuel"),
+                mixin("gameplay.MixinEnumFuelMaterial"),
+                mixin("gameplay.MixinTEBarrelTannin")));
+        features.add(Feature.of("gameplay.cropTemperature", "gameplay",
+                "Crop growth uses the absolute world day for daily temperature "
+                        + "instead of repeating the first year's weather.",
+                mixin("gameplay.MixinTECropTemperature")));
+        features.add(Feature.of("gameplay.branchRegrowth", "gameplay",
+                "Branches at negative Z coordinates grow leaves again, "
+                        + "and leaf sounds use a non-negative time slot.",
+                mixin("gameplay.MixinBlockBranchRegrowth"),
+                mixin("gameplay.MixinBlockCustomLeavesSound")));
+        features.add(Feature.of("gameplay.sling", "gameplay",
+                "Slings no longer stack, and the last shot clears a broken sling from the held slot.",
+                mixin("gameplay.MixinItemSling")));
+        features.add(Feature.of("gameplay.foodWeight", "gameplay",
+                "Sugarcane used in sandwiches and salads loses the weight it adds to the meal.",
+                mixin("gameplay.MixinTEFoodPrepWeight")));
+        features.add(Feature.of("gameplay.animalFixes", "gameplay",
+                "Fish stay after chunk generation, bears use their rolled sex for size and strength, "
+                        + "and tethered animals drop their lead on death.",
+                mixin("gameplay.MixinEntityFishDespawn"),
+                mixin("gameplay.MixinEntityBearDimorphism"),
+                mixin("gameplay.MixinEntityLivingLeash")));
+        features.add(Feature.of("gameplay.armorDurability", "gameplay",
+                "Cactus and berry-bush damage uses TFC armor durability instead of bypassing it.",
+                mixin("gameplay.MixinEntityDamageArmorDT")));
+        features.add(Feature.of("gameplay.roadSpeed", "gameplay",
+                "The road speed probe reads the block actually underfoot, so roads on sand keep their speed bonus.",
+                mixin("gameplay.MixinEntityLivingRoadProbe")));
+        features.add(Feature.of("gameplay.teepeeSuffocation", "gameplay",
+                "Tents are not normal cubes, so animals inside no longer take suffocation damage.",
+                mixin("gameplay.MixinBlockTeepee")));
+        features.add(Feature.of("gameplay.craftingFixes", "gameplay",
+                "Eggs cannot be cut with a knife, quern shift-clicking no longer duplicates output, "
+                        + "malting rejects underweight inputs, and pewter sheets make trapdoors.",
+                mixin("gameplay.MixinRecipesKnifeEgg"),
+                mixin("gameplay.MixinRecipesPewterTrapdoor"),
+                mixin("gameplay.MixinContainerQuernShift"),
+                mixin("gameplay.MixinBarrelFireRecipeWeight")));
+        features.add(Feature.of("gameplay.blocksAndItems", "gameplay",
+                "Mud bricks check for water in rain, vertical log piles burn, "
+                        + "honey buckets no longer stack, and a firepit vessel drops at its drawn height.",
+                mixin("gameplay.MixinBlockMudBricks"),
+                mixin("gameplay.MixinBlockSetupVerticalLogs"),
+                mixin("gameplay.MixinItemCustomBucketHoneyStack"),
+                mixin("gameplay.MixinBlockBarrelDrop")));
+        features.add(Feature.of("gameplay.tooltips", "gameplay",
+                "Filled pottery jugs show the drink tooltip and beds use the correct too-hot message.",
+                mixin("gameplay.client.MixinItemDrinkTooltip"),
+                mixin("gameplay.MixinBlockBedTooHot")));
+        features.add(Feature.of("gameplay.healthGui", "gameplay",
+                "The health screen shows the actual fracture severity and treatment, "
+                        + "and piercing wounds show their own elapsed time.",
+                mixin("gameplay.client.MixinGuiHealth")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();

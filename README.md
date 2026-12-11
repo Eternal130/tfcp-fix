@@ -77,9 +77,31 @@ gameplay.sewingGui
 gameplay.leatherScraps
 gameplay.sewingCanvas
 gameplay.metalUnits
+gameplay.crucibleHeat          (independent of gameplay.metalUnits)
 gameplay.ceramicBuckets
 gameplay.liquidContainers
+gameplay.snow
+gameplay.fuelMaterials
+gameplay.cropTemperature
+gameplay.branchRegrowth
+gameplay.sling
+gameplay.foodWeight
+gameplay.animalFixes
+gameplay.armorDurability
+gameplay.roadSpeed
+gameplay.teepeeSuffocation
+gameplay.craftingFixes
+gameplay.blocksAndItems
+gameplay.tooltips
+gameplay.healthGui
 ```
+
+`gameplay.crucibleHeat` works independently of `gameplay.metalUnits`: turning
+off the metal-unit fixes does not turn off crucible cooling or the melting-point
+check, and turning off `gameplay.crucibleHeat` keeps the metal-unit fixes.
+The jug and bed tooltips are code fixes under `gameplay.tooltips`; the addon's
+language keys are always loaded and feature switches only skip Mixins, so the
+straw help remains visible even when `gameplay.tooltips` is disabled.
 
 The performance keys in this version are:
 

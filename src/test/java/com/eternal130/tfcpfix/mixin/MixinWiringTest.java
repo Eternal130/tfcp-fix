@@ -282,6 +282,16 @@ public class MixinWiringTest {
                         "((ItemPotteryMoldBase) itemToSmelt).addUnits(stackToSmelt, units - 1);",
                         "this.addMetal(inputMetal, (short) Math.max(0, units));",
                         "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinTECrucibleHeat",
+                Arrays.asList("TECrucible", "updateEntity",
+                        "priority = 1100",
+                        "TFC_ItemHeat.isCookable",
+                        "Lcom/dunk/tfc/api/TFC_ItemHeat;isCookable"
+                                + "(Lnet/minecraft/item/ItemStack;)F",
+                        "CrucibleMelt.resolve(cookable, smeltable, meltingPoint)",
+                        "TFC_Climate.getHeightAdjustedTemp",
+                        "tempTick = 0", "@At(\"RETURN\")",
+                        "remap = true", "require = 1"));
         REQUIRED.put("gameplay.MixinItemMeltedMetal",
                 Arrays.asList("ItemMeltedMetal", "addItemInformation", "onUpdate",
                         "int units = getUnits(is);", "units < getMaxUnits()",
@@ -333,6 +343,96 @@ public class MixinWiringTest {
                         "heldFluid != null",
                         "heldFluid.getFluid() == TFCFluids.FRESHWATER",
                         "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinBlockCustomSnow",
+                Arrays.asList("BlockCustomSnow", "BlockInvisible", "TFCBlocks.leaves3",
+                        "getMaterial().isLiquid", "BlockWorldItem", "BlockLeafLitter",
+                        "meta < 3", "@Overwrite(remap = true)", "@Overwrite(remap = false)"));
+        REQUIRED.put("gameplay.MixinEntityCreeperCanopySpawn",
+                Arrays.asList("EntityCreeperTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
+        REQUIRED.put("gameplay.MixinEntitySkeletonCanopySpawn",
+                Arrays.asList("EntitySkeletonTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
+        REQUIRED.put("gameplay.MixinEntitySpiderCanopySpawn",
+                Arrays.asList("EntitySpiderTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
+        REQUIRED.put("gameplay.MixinEntityZombieCanopySpawn",
+                Arrays.asList("EntityZombieTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
+        REQUIRED.put("gameplay.MixinTFC_CoreFuel",
+                Arrays.asList("TFC_Core", "getFuelMaterial", "@Overwrite(remap = false)",
+                        "TFCItems.stick", "TFCItems.stickBundle", "TFCBlocks.peat",
+                        "TFCItems.coal", "WoodFuel.forWood", "is.getItemDamage() / 2"));
+        REQUIRED.put("gameplay.MixinEnumFuelMaterial",
+                Arrays.asList("EnumFuelMaterial", "getFuelProfile", "@Overwrite(remap = false)",
+                        "FuelTaste.profile"));
+        REQUIRED.put("gameplay.MixinTEBarrelTannin",
+                Arrays.asList("TEBarrel", "registerRecipes", "BarrelManager.getInstance",
+                        "TFCItems.logs", "2 * 27", "chopped",
+                        "TFCFluids.FRESHWATER", "TFCFluids.TANNIN", "require = 1"));
+        REQUIRED.put("gameplay.MixinTECropTemperature",
+                Arrays.asList("TECrop", "updateEntity", "getDayFromTotalHours",
+                        "TFC_Time.HOUR_LENGTH", "getDayOfYearFromTick",
+                        "require = 1"));
+        REQUIRED.put("gameplay.MixinBlockBranchRegrowth",
+                Arrays.asList("BlockBranch", "updateTick", "BranchTicks.alwaysDue",
+                        "getTotalTicks()J", "require = 1"));
+        REQUIRED.put("gameplay.MixinBlockCustomLeavesSound",
+                Arrays.asList("BlockCustomLeaves", "updateTick", "BranchTicks.leafSoundTick",
+                        "getTotalTicks()J", "require = 1"));
+        REQUIRED.put("gameplay.MixinItemSling",
+                Arrays.asList("ItemSling", "canStack", "destroyCurrentEquippedItem",
+                        "damageItem", "onPlayerStoppedUsing", "getHeldItem", "stackSize"));
+        REQUIRED.put("gameplay.MixinTEFoodPrepWeight",
+                Arrays.asList("TEFoodPrep", "createSandwich", "createSalad", "usedInputs",
+                        "consumeFoodWeight", "sandwichWeights", "saladWeights", "combineTastes"));
+        REQUIRED.put("gameplay.MixinEntityFishDespawn",
+                Arrays.asList("EntityFishTFC", "canDespawn"));
+        REQUIRED.put("gameplay.MixinEntityBearDimorphism",
+                Arrays.asList("EntityBear", "sizeMod", "sex", "nextInt"));
+        REQUIRED.put("gameplay.MixinEntityLivingLeash",
+                Arrays.asList("EntityLivingHandler", "onEntityDeath", "EntityLeashKnot",
+                        "clearLeashed"));
+        REQUIRED.put("gameplay.MixinEntityDamageArmorDT",
+                Arrays.asList("EntityDamageHandler", "onEntityHurt", "\"cactus\"",
+                        "applyArmorCalculations", "@SubscribeEvent", "SubscribeEvent",
+                        "Lnet/minecraft/util/DamageSource;getSourceOfDamage()",
+                        "return attacker != null ? attacker : entity;"));
+        REQUIRED.put("gameplay.MixinEntityLivingRoadProbe",
+                Arrays.asList("EntityLivingHandler", "onEntityLivingUpdate",
+                        "MathHelper.floor_double", "0.05D", "ordinal = 1"));
+        REQUIRED.put("gameplay.MixinBlockTeepee",
+                Arrays.asList("BlockTeepee", "public boolean isNormalCube()",
+                        "public boolean isNormalCube(IBlockAccess world, int x, int y, int z)"));
+        REQUIRED.put("gameplay.MixinRecipesKnifeEgg",
+                Arrays.asList("Recipes", "registerFoodRecipes", "TFCItems.egg",
+                        "TFCItems.eggCooked", "GameRegistry.addRecipe", "require = 1"));
+        REQUIRED.put("gameplay.MixinRecipesPewterTrapdoor",
+                Arrays.asList("Recipes", "registerAnvilRecipes", "pewterSheet",
+                        "addTrapDoor", "ordinal = 12", "index = 0", "require = 1"));
+        REQUIRED.put("gameplay.MixinContainerQuernShift",
+                Arrays.asList("ContainerQuern", "transferStackInSlotTFC", "mergeItemStack",
+                        "5", "index = 1", "require = 1"));
+        REQUIRED.put("gameplay.MixinBarrelFireRecipeWeight",
+                Arrays.asList("BarrelFireRecipe", "matches", "Food.getWeight",
+                        "baseWeight", "ItemFoodTFC", "require = 1"));
+        REQUIRED.put("gameplay.MixinBlockMudBricks",
+                Arrays.asList("BlockMudBricks", "updateTick", "sourceDirt",
+                        "TFC_Core.isWater", "@Overwrite(remap = true)"));
+        REQUIRED.put("gameplay.MixinBlockSetupVerticalLogs",
+                Arrays.asList("BlockSetup", "setupFire", "stackedWoodVert",
+                        "stackedWoodVert2", "stackedWoodVert3",
+                        "Blocks.fire.setFireInfo", "require = 1"));
+        REQUIRED.put("gameplay.MixinItemCustomBucketHoneyStack",
+                Arrays.asList("ItemCustomBucketHoney", "canStack", "return false;"));
+        REQUIRED.put("gameplay.MixinBlockBarrelDrop",
+                Arrays.asList("BlockBarrel", "onBlockPreDestroy", "TFCBlocks.vessel",
+                        "TFCBlocks.firepit", "0.85D", "index = 2", "require = 2"));
+        REQUIRED.put("gameplay.client.MixinItemDrinkTooltip",
+                Arrays.asList("ItemDrink", "addInformation", "pottery",
+                        "gui.Drink.Inst0", "gui.Help", "gui.ShowHelp"));
+        REQUIRED.put("gameplay.MixinBlockBedTooHot",
+                Arrays.asList("BlockBed", "onBlockActivated",
+                        "tile.customBed.tooWarm", "tile.customBed.tooHot"));
+        REQUIRED.put("gameplay.client.MixinGuiHealth",
+                Arrays.asList("GuiHealth", "drawGuiContainerForegroundLayer",
+                        "crushWoundSev", "crushWoundTreat", "pierceWound"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -871,6 +971,29 @@ public class MixinWiringTest {
     }
 
     @Test
+    public void crucibleHeatOwnsItsMixinAndDoesNotRequireMetalUnits() throws Exception {
+        assertFeatureMixins("gameplay.crucibleHeat",
+                "gameplay.MixinTECrucibleHeat");
+        Feature feature = ToggleRegistry.byKey("gameplay.crucibleHeat");
+        Assert.assertEquals("A crucible without a forge cools to ambient temperature, "
+                + "and cold metal blocks and scraps no longer melt before their melting point.",
+                feature.description());
+        Assert.assertTrue("the crucible heat fix must not require metal units",
+                feature.requires().isEmpty());
+
+        String text = readMixin("gameplay/MixinTECrucibleHeat");
+        Assert.assertTrue("the heat fix must apply after the metal-unit overwrite",
+                text.contains("priority = 1100"));
+        String descriptor = "Lcom/dunk/tfc/api/TFC_ItemHeat;isCookable"
+                + "(Lnet/minecraft/item/ItemStack;)F";
+        int call = text.indexOf(descriptor);
+        Assert.assertTrue("the redirect must target the typed isCookable call", call >= 0);
+        int atRemap = text.indexOf("remap = false)", call);
+        Assert.assertTrue("the TFC isCookable call must not be remapped",
+                atRemap > call);
+    }
+
+    @Test
     public void containerMoldMovesUnitsWithoutPhantomMetal() throws Exception {
         String text = readMixin("gameplay/MixinContainerMold");
         Assert.assertEquals(1, count(text, "@Overwrite"));
@@ -1377,6 +1500,814 @@ public class MixinWiringTest {
                 "TFCItems.coconutJuice")) {
             Assert.assertTrue(drink + " is not enabled", text.contains(drink));
         }
+    }
+
+    @Test
+    public void snowFeatureOwnsItsFiveMixins() {
+        assertFeatureMixins("gameplay.snow",
+                "gameplay.MixinBlockCustomSnow",
+                "gameplay.MixinEntityCreeperCanopySpawn",
+                "gameplay.MixinEntitySkeletonCanopySpawn",
+                "gameplay.MixinEntitySpiderCanopySpawn",
+                "gameplay.MixinEntityZombieCanopySpawn");
+        Feature feature = ToggleRegistry.byKey("gameplay.snow");
+        Assert.assertEquals("Yew leaves collect snow, falling branch snow stops at water, "
+                + "tent blocks stay snow-free, snow rises beside branches and loose items, "
+                + "and yew canopies block hostile spawns.", feature.description());
+    }
+
+    @Test
+    public void snowMixinsKeepTheInvisibleLiquidAndCanopyGuards() throws Exception {
+        String snow = readMixin("gameplay/MixinBlockCustomSnow");
+        Assert.assertTrue("the Mixin must target the TFC snow block without remapping",
+                snow.contains("@Mixin(value = BlockCustomSnow.class, remap = false)"));
+        Assert.assertTrue("canPlaceBlockAt is a vanilla override and must remap",
+                snow.contains("@Overwrite(remap = true)\n    public boolean canPlaceBlockAt("));
+        Assert.assertTrue("canAddSnowCheckNeighbors is a TFC-private method and must not remap",
+                snow.contains("@Overwrite(remap = false)\n    private boolean canAddSnowCheckNeighbors("));
+        Assert.assertTrue("canPlaceBlockAt must reject invisible tent blocks",
+                snow.contains("block instanceof BlockInvisible"));
+        Assert.assertTrue("canPlaceBlockAt must allow yew leaves",
+                snow.contains("block == TFCBlocks.leaves3"));
+        Assert.assertEquals("placement and neighbour growth must both allow yew leaves",
+                2, count(snow, "TFCBlocks.leaves3"));
+        Assert.assertTrue("the falling-snow loop must skip liquid blocks",
+                snow.contains("!block.getMaterial().isLiquid()"));
+        Assert.assertEquals("canPlaceBlockAt, neighbour growth and both support checks "
+                + "must reject invisible blocks", 3, count(snow, "instanceof BlockInvisible"));
+        Assert.assertTrue("the replaceable redirect must target the Forge-added block call",
+                snow.contains("Lnet/minecraft/block/Block;isReplaceable(")
+                        && snow.contains("Lnet/minecraft/world/IBlockAccess;III)Z"));
+        Assert.assertTrue("the support redirect must target the Forge-added world call",
+                snow.contains("Lnet/minecraft/world/World;isSideSolid(")
+                        && snow.contains("Lnet/minecraftforge/common/util/ForgeDirection;)Z"));
+        for (String neighbor : Arrays.asList("BlockBranch", "BlockWorldItem", "BlockLeafLitter")) {
+            Assert.assertTrue("snow growth must treat " + neighbor + " like leaves",
+                    snow.contains("block instanceof " + neighbor));
+        }
+        Assert.assertEquals("leaves and non-cube neighbours share the same height cap",
+                2, count(snow, "return meta < 3;"));
+        Assert.assertEquals("updateTick needs one replaceable and one support redirect",
+                2, count(snow, "@Redirect"));
+        Assert.assertTrue("the support redirect must cover the falling and spread call sites",
+                snow.contains("require = 2"));
+
+        for (String[] entity : new String[][] {
+                {"Creeper", "EntityCreeperTFC"},
+                {"Skeleton", "EntitySkeletonTFC"},
+                {"Spider", "EntitySpiderTFC"},
+                {"Zombie", "EntityZombieTFC"}}) {
+            String text = readMixin("gameplay/MixinEntity" + entity[0] + "CanopySpawn");
+            Assert.assertTrue(entity[1] + " is not the target",
+                    text.contains("@Mixin(value = " + entity[1] + ".class, remap = false)"));
+            Assert.assertTrue(entity[0] + " must hook the vanilla spawn check",
+                    text.contains("method = \"getCanSpawnHere\""));
+            Assert.assertTrue(entity[0] + " must check the final spawn result",
+                    text.contains("at = @At(\"RETURN\")"));
+            Assert.assertTrue(entity[0] + " must be cancellable",
+                    text.contains("cancellable = true"));
+            Assert.assertTrue(entity[0] + " must remap the vanilla method",
+                    text.contains("remap = true"));
+            Assert.assertTrue(entity[0] + " must suppress yew-canopy spawns",
+                    text.contains("TFCBlocks.leaves3"));
+            Assert.assertTrue(entity[0] + " must require its injection",
+                    text.contains("require = 1"));
+        }
+    }
+
+    @Test
+    public void fuelMaterialsOwnsTheThreeFuelMixins() {
+        assertFeatureMixins("gameplay.fuelMaterials",
+                "gameplay.MixinTFC_CoreFuel",
+                "gameplay.MixinEnumFuelMaterial",
+                "gameplay.MixinTEBarrelTannin");
+        Feature feature = ToggleRegistry.byKey("gameplay.fuelMaterials");
+        Assert.assertEquals("Oak and ash use their correct fuel profiles, newer trees use equivalent "
+                + "profiles, mangrove makes tannin, and invalid fuel tastes fall back safely.",
+                feature.description());
+    }
+
+    @Test
+    public void cropTemperatureOwnsItsMixin() {
+        assertFeatureMixins("gameplay.cropTemperature",
+                "gameplay.MixinTECropTemperature");
+        Feature feature = ToggleRegistry.byKey("gameplay.cropTemperature");
+        Assert.assertEquals("Crop growth uses the absolute world day for daily temperature "
+                + "instead of repeating the first year's weather.", feature.description());
+    }
+
+    @Test
+    public void branchRegrowthOwnsBothMixins() {
+        assertFeatureMixins("gameplay.branchRegrowth",
+                "gameplay.MixinBlockBranchRegrowth",
+                "gameplay.MixinBlockCustomLeavesSound");
+        Feature feature = ToggleRegistry.byKey("gameplay.branchRegrowth");
+        Assert.assertEquals("Branches at negative Z coordinates grow leaves again, "
+                + "and leaf sounds use a non-negative time slot.", feature.description());
+    }
+
+    @Test
+    public void branchRegrowthRedirectsTheTickPhase() throws Exception {
+        String branch = readMixin("gameplay/MixinBlockBranchRegrowth");
+        Assert.assertTrue("the Mixin must target BlockBranch without remapping",
+                branch.contains("@Mixin(value = BlockBranch.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the vanilla updateTick override",
+                branch.contains("method = \"updateTick\"")
+                        && branch.contains("@Redirect"));
+        Assert.assertTrue("the vanilla method selector must remap",
+                branch.contains("remap = true"));
+        Assert.assertTrue("the TFC tick call must stay unremapped",
+                branch.contains("target = \"Lcom/dunk/tfc/Core/TFC_Time;getTotalTicks()J\"")
+                        && branch.contains("remap = false"));
+        Assert.assertTrue("the branch must use the always-due helper",
+                branch.contains("BranchTicks.alwaysDue(TFC_Time.getTotalTicks(), z)"));
+        Assert.assertEquals("the branch needs one redirect", 1, count(branch, "@Redirect"));
+        Assert.assertTrue("the redirect must require its single call site",
+                branch.contains("require = 1"));
+        Assert.assertFalse("the signed tick gate must not survive",
+                branch.replaceAll("\\s+", " ")
+                        .contains("TFC_Time.getTotalTicks() % 10 == z % 10"));
+
+        String leaves = readMixin("gameplay/MixinBlockCustomLeavesSound");
+        Assert.assertTrue("the Mixin must target BlockCustomLeaves without remapping",
+                leaves.contains("@Mixin(value = BlockCustomLeaves.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the vanilla updateTick override",
+                leaves.contains("method = \"updateTick\"")
+                        && leaves.contains("@Redirect"));
+        Assert.assertTrue("the vanilla method selector must remap",
+                leaves.contains("remap = true"));
+        Assert.assertTrue("the TFC tick call must stay unremapped",
+                leaves.contains("target = \"Lcom/dunk/tfc/Core/TFC_Time;getTotalTicks()J\"")
+                        && leaves.contains("remap = false"));
+        Assert.assertTrue("the leaves must use the non-negative sound slot helper",
+                leaves.contains("BranchTicks.leafSoundTick(TFC_Time.getTotalTicks(), z)"));
+        Assert.assertEquals("the leaves need one redirect", 1, count(leaves, "@Redirect"));
+        Assert.assertTrue("the redirect must require its single call site",
+                leaves.contains("require = 1"));
+        Assert.assertFalse("the signed tick gate must not survive",
+                leaves.replaceAll("\\s+", " ")
+                        .contains("TFC_Time.getTotalTicks() % 10 == z % 10"));
+    }
+
+    @Test
+    public void fuelMaterialTablesUseWoodFuelAndFuelTaste() throws Exception {
+        String core = readMixin("gameplay/MixinTFC_CoreFuel");
+        Assert.assertTrue("the Mixin must target TFC_Core without remapping",
+                core.contains("@Mixin(value = TFC_Core.class, remap = false)"));
+        Assert.assertTrue("getFuelMaterial is a TFC method and must not remap",
+                core.contains("@Overwrite(remap = false)\n"
+                        + "    public static EnumFuelMaterial getFuelMaterial("));
+        Assert.assertTrue("logs must resolve through the wood table",
+                core.contains("return WoodFuel.forWood(is.getItemDamage() / 2);"));
+        for (String branch : Arrays.asList("TFCItems.stick", "TFCItems.stickBundle",
+                "TFCBlocks.peat", "TFCItems.coal")) {
+            Assert.assertTrue(branch + " must stay a fuel branch", core.contains(branch));
+        }
+        Assert.assertTrue("coal damage zero must stay coal", core.contains("== 0"));
+        Assert.assertTrue("coal damage one must stay charcoal",
+                core.contains("return EnumFuelMaterial.CHARCOAL;"));
+        Assert.assertFalse("logs must not keep the old ash-by-index branch",
+                core.contains("return EnumFuelMaterial.ASH;"));
+        Assert.assertEquals(1, count(core, "@Overwrite"));
+
+        String table = readMixin("gameplay/MixinEnumFuelMaterial");
+        Assert.assertTrue("the Mixin must target the TFC enum without remapping",
+                table.contains("@Mixin(value = EnumFuelMaterial.class, remap = false)"));
+        Assert.assertTrue("getFuelProfile must be overwritten without remapping",
+                table.contains("@Overwrite(remap = false)\n"
+                        + "    public static int[] getFuelProfile(int ordinal)"));
+        Assert.assertTrue("the profile must come from the shared helper",
+                table.contains("return FuelTaste.profile(ordinal);"));
+        Assert.assertFalse("the enum must not gain new constants", table.contains("$VALUES"));
+        Assert.assertFalse("the overwrite must not reimplement the table",
+                table.contains("new int[]"));
+    }
+
+    @Test
+    public void barrelTanninMixinsAddBothMangroveLogRecipes() throws Exception {
+        String text = readMixin("gameplay/MixinTEBarrelTannin");
+        Assert.assertTrue("the Mixin must target TEBarrel without remapping",
+                text.contains("@Mixin(value = TEBarrel.class, remap = false)"));
+        Assert.assertTrue("the recipes must be appended after the vanilla registration",
+                text.contains("@Inject(method = \"registerRecipes\", at = @At(\"RETURN\"), require = 1)"));
+        Assert.assertTrue("the static recipe method needs a static handler",
+                text.contains("private static void "));
+        Assert.assertTrue("the handler must receive a CallbackInfo", text.contains("CallbackInfo ci"));
+        Assert.assertTrue("both chopped and unchopped logs must be registered",
+                text.contains("for (int chopped = 0; chopped < 2; chopped++)"));
+        Assert.assertEquals("both mangrove metadata rows must be built once",
+                1, count(text, "2 * 27 + chopped"));
+        Assert.assertTrue("the recipe must start from 1000 mB fresh water",
+                text.contains("new FluidStack(TFCFluids.FRESHWATER, 1000)"));
+        Assert.assertTrue("the recipe must produce 1000 mB tannin",
+                text.contains("new FluidStack(TFCFluids.TANNIN, 1000)"));
+        Assert.assertTrue("the recipe must be registered with the barrel manager",
+                text.contains("BarrelManager.getInstance().addRecipe("));
+        Assert.assertTrue("the recipe must keep the primitive barrel tech level",
+                text.contains("setMinTechLevel(0)"));
+    }
+
+    @Test
+    public void cropTemperatureRedirectsTheGrowthTimerDay() throws Exception {
+        String text = readMixin("gameplay/MixinTECropTemperature");
+        Assert.assertTrue("the Mixin must target TECrop without remapping",
+                text.contains("@Mixin(value = TECrop.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the vanilla updateEntity override",
+                text.contains("method = \"updateEntity\"")
+                        && text.contains("@Redirect"));
+        Assert.assertTrue("the vanilla method selector must remap",
+                text.contains("remap = true"));
+        Assert.assertTrue("the TFC day call must stay unremapped",
+                text.contains("target = \"Lcom/dunk/tfc/Core/TFC_Time;getDayOfYearFromTick(J)I\"")
+                        && text.contains("remap = false"));
+        Assert.assertTrue("the redirect must require its single call site",
+                text.contains("require = 1"));
+        Assert.assertTrue("the absolute day must come from total hours",
+                text.contains("TFC_Time.getDayFromTotalHours(tick / TFC_Time.HOUR_LENGTH)"));
+        Assert.assertFalse("crop temperature must not repeat the first year",
+                text.contains("getDayOfYearFromTick(growthTimer)"));
+    }
+
+    @Test
+    public void slingFoodWeightAndAnimalFixesOwnTheirMixins() {
+        assertFeatureMixins("gameplay.sling",
+                "gameplay.MixinItemSling");
+        Feature sling = ToggleRegistry.byKey("gameplay.sling");
+        Assert.assertEquals("Slings no longer stack, and the last shot clears a broken sling "
+                + "from the held slot.", sling.description());
+
+        assertFeatureMixins("gameplay.foodWeight",
+                "gameplay.MixinTEFoodPrepWeight");
+        Feature foodWeight = ToggleRegistry.byKey("gameplay.foodWeight");
+        Assert.assertEquals("Sugarcane used in sandwiches and salads loses the weight "
+                + "it adds to the meal.", foodWeight.description());
+
+        assertFeatureMixins("gameplay.animalFixes",
+                "gameplay.MixinEntityFishDespawn",
+                "gameplay.MixinEntityBearDimorphism",
+                "gameplay.MixinEntityLivingLeash");
+        Feature animal = ToggleRegistry.byKey("gameplay.animalFixes");
+        Assert.assertEquals("Fish stay after chunk generation, bears use their rolled sex "
+                + "for size and strength, and tethered animals drop their lead on death.",
+                animal.description());
+    }
+
+    @Test
+    public void slingCannotStackAndClearsTheBrokenHeldItem() throws Exception {
+        String text = readMixin("gameplay/MixinItemSling");
+        Assert.assertTrue("the Mixin must target ItemSling without remapping",
+                text.contains("@Mixin(value = ItemSling.class, remap = false)"));
+        Assert.assertTrue("the inherited canStack method must be a plain override",
+                text.contains("@Override\n    public boolean canStack() {\n        return false;\n    }"));
+        Assert.assertFalse("canStack must not be an @Overwrite", text.contains("@Overwrite"));
+        Assert.assertTrue("the stop handler must hook the vanilla method with remapping",
+                text.contains("method = \"onPlayerStoppedUsing\"")
+                        && text.contains("remap = true"));
+        Assert.assertTrue("the injection must follow the durability damage",
+                text.contains("target = \"Lnet/minecraft/item/ItemStack;damageItem"
+                        + "(ILnet/minecraft/entity/EntityLivingBase;)V\"")
+                        && text.contains("shift = At.Shift.AFTER"));
+        Assert.assertTrue("the broken stack must be gone", text.contains("is.stackSize <= 0"));
+        Assert.assertTrue("only the still-held stack may be cleared",
+                text.contains("player.getHeldItem() == is"));
+        Assert.assertTrue("the broken sling must leave the held slot",
+                text.contains("player.destroyCurrentEquippedItem();"));
+        Assert.assertTrue("the injection must require its single site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void foodWeightPassesEveryUsedInputToTasteAndConsumption() throws Exception {
+        String text = readMixin("gameplay/MixinTEFoodPrepWeight");
+        Assert.assertTrue("the Mixin must target TEFoodPrep without remapping",
+                text.contains("@Mixin(value = TEFoodPrep.class, remap = false)"));
+        Assert.assertEquals("both meal methods must be overwritten without remapping",
+                2, count(text, "@Overwrite(remap = false)"));
+        Assert.assertTrue(text.contains("private void createSandwich(EntityPlayer player)"));
+        Assert.assertTrue(text.contains("private void createSalad(EntityPlayer player)"));
+
+        Assert.assertTrue("sandwich inputs must be collected once",
+                text.contains("ItemStack[] inputs = new ItemStack[5];"));
+        Assert.assertTrue("sandwich usage must be tracked",
+                text.contains("boolean[] used = new boolean[5];")
+                        && text.contains("ItemStack[] usedInputs = new ItemStack[5];"));
+        Assert.assertTrue("usage must follow the weight rule",
+                text.contains("used[i] = inputs[i] != null"
+                        + " && Food.getWeight(inputs[i]) >= sandwichWeights[i];"));
+        Assert.assertTrue("unused rows must stay null",
+                text.contains("usedInputs[i] = used[i] ? inputs[i] : null;"));
+        Assert.assertTrue("tastes must see every used input, including sugarcane",
+                text.contains("combineTastes(sandwich.getTagCompound(), sandwichWeights, usedInputs);"));
+        Assert.assertTrue("consumption must see every used input, including sugarcane",
+                text.contains("consumeFoodWeight(sandwichWeights, usedInputs);"));
+        Assert.assertTrue("food groups must only be read from used inputs",
+                text.contains("foodGroups[i] = ((IFood) inputs[i].getItem()).getFoodID();"));
+        Assert.assertFalse("a sugarcane food ID must not gate usedInputs",
+                text.contains("foodGroups[0] > -1 ?"));
+
+        Assert.assertTrue("salad inputs start at slot one",
+                text.contains("inputs[i] = getStackInSlot(i + 1);"));
+        Assert.assertTrue("salad usage must be tracked",
+                text.contains("boolean[] used = new boolean[4];")
+                        && text.contains("ItemStack[] usedInputs = new ItemStack[4];"));
+        Assert.assertTrue("salad tastes must see every used input",
+                text.contains("combineTastes(salad.getTagCompound(), saladWeights, usedInputs);"));
+        Assert.assertTrue("salad consumption must see every used input",
+                text.contains("consumeFoodWeight(saladWeights, usedInputs);"));
+        Assert.assertFalse("a sugarcane food ID must not gate salad usedInputs",
+                text.contains("foodGroups[i] > -1 ?"));
+    }
+
+    @Test
+    public void fishDespawnIsAPlainInheritedOverride() throws Exception {
+        String text = readMixin("gameplay/MixinEntityFishDespawn");
+        Assert.assertTrue("the Mixin must target EntityFishTFC without remapping",
+                text.contains("@Mixin(value = EntityFishTFC.class, remap = false)"));
+        Assert.assertTrue("the mixin must sit in the EntityLiving hierarchy so reobf maps the override",
+                text.contains("extends EntitySquid"));
+        Assert.assertTrue("canDespawn must be a plain override",
+                text.contains("protected boolean canDespawn() {\n        return false;\n    }"));
+        Assert.assertFalse("canDespawn must not be an @Overwrite", text.contains("@Overwrite"));
+    }
+
+    @Test
+    public void bearRollsSexBeforeSizeAndKeepsTheSameRoll() throws Exception {
+        String text = readMixin("gameplay/MixinEntityBearDimorphism");
+        Assert.assertTrue("the Mixin must target EntityBear without remapping",
+                text.contains("@Mixin(value = EntityBear.class, remap = false)"));
+        Assert.assertTrue("the rolled sex must be shadowed", text.contains("@Shadow\n    private int sex;"));
+        Assert.assertTrue("the final random must be shadowed",
+                text.contains("@Shadow\n    @Final\n    private Random rand;"));
+        Assert.assertTrue("the sex roll must happen before the size computation reads it",
+                text.contains("sizeMod")
+                        && text.contains("target = \"Lcom/dunk/tfc/Entities/Mobs/EntityBear;sex:I\"")
+                        && text.contains("opcode = Opcodes.GETFIELD")
+                        && text.contains("shift = At.Shift.BEFORE"));
+        Assert.assertTrue("the early roll must store the sex",
+                text.contains("this.sex = this.rand.nextInt(2);"));
+        Assert.assertTrue("the later roll must be redirected",
+                text.contains("@Redirect")
+                        && text.contains("target = \"Ljava/util/Random;nextInt(I)I\""));
+        Assert.assertTrue("the redirect must target the exact nine nextInt call sites",
+                text.contains("ordinal = 8"));
+        Assert.assertTrue("the redirect must return the already rolled sex",
+                text.contains("return this.sex;"));
+        Assert.assertFalse("the constructor must not be overwritten", text.contains("@Overwrite"));
+        Assert.assertEquals("both bear injections must require their single site",
+                2, count(text, "require = 1"));
+    }
+
+    @Test
+    public void leashDeathInjectionClearsOnlyKnotLeadsOnTheServer() throws Exception {
+        String text = readMixin("gameplay/MixinEntityLivingLeash");
+        Assert.assertTrue("the Mixin must target EntityLivingHandler without remapping",
+                text.contains("@Mixin(value = EntityLivingHandler.class, remap = false)"));
+        Assert.assertTrue("the death handler must inject at the head",
+                text.contains("@Inject(method = \"onEntityDeath\", at = @At(\"HEAD\"), "
+                        + "remap = false, require = 1)"));
+        Assert.assertTrue("the client must be skipped", text.contains("worldObj.isRemote"));
+        Assert.assertTrue("only living entities are eligible", text.contains("instanceof EntityLiving"));
+        Assert.assertTrue("TFC horses keep their own lead drop",
+                text.contains("instanceof EntityHorseTFC"));
+        Assert.assertTrue("the entity must be leashed", text.contains("getLeashed()"));
+        Assert.assertTrue("only knot leads are cleared",
+                text.contains("getLeashedToEntity() instanceof EntityLeashKnot"));
+        Assert.assertTrue("the lead must be dropped and the knot cleared",
+                text.contains("clearLeashed(true, true);"));
+    }
+
+    @Test
+    public void armorRoadAndTentFixesOwnTheirMixins() {
+        assertFeatureMixins("gameplay.armorDurability",
+                "gameplay.MixinEntityDamageArmorDT");
+        Feature armor = ToggleRegistry.byKey("gameplay.armorDurability");
+        Assert.assertEquals("Cactus and berry-bush damage uses TFC armor durability "
+                + "instead of bypassing it.", armor.description());
+
+        assertFeatureMixins("gameplay.roadSpeed",
+                "gameplay.MixinEntityLivingRoadProbe");
+        Feature road = ToggleRegistry.byKey("gameplay.roadSpeed");
+        Assert.assertEquals("The road speed probe reads the block actually underfoot, "
+                + "so roads on sand keep their speed bonus.", road.description());
+
+        assertFeatureMixins("gameplay.teepeeSuffocation",
+                "gameplay.MixinBlockTeepee");
+        Feature teepee = ToggleRegistry.byKey("gameplay.teepeeSuffocation");
+        Assert.assertEquals("Tents are not normal cubes, so animals inside no longer "
+                + "take suffocation damage.", teepee.description());
+    }
+
+    @Test
+    public void armorDurabilityOverwriteKeepsTheReferenceBranches() throws Exception {
+        String text = readMixin("gameplay/MixinEntityDamageArmorDT");
+        Assert.assertTrue("the Mixin must target the TFC damage handler without remapping",
+                text.contains("@Mixin(value = EntityDamageHandler.class, remap = false)"));
+        Assert.assertTrue("the Forge event handler must be overwritten without remapping",
+                text.contains("@Overwrite(remap = false)\n"
+                        + "    public void onEntityHurt(LivingHurtEvent event)"));
+        Assert.assertTrue("the overwrite must keep the Forge event registration",
+                text.contains("@SubscribeEvent\n"
+                        + "    @Overwrite(remap = false)\n"
+                        + "    public void onEntityHurt(LivingHurtEvent event)"));
+        Assert.assertTrue("the Forge event annotation must be imported",
+                text.contains("import cpw.mods.fml.common.eventhandler.SubscribeEvent;"));
+        Assert.assertTrue("cactus damage must use the TFC armor path",
+                text.contains("|| \"cactus\".equals(event.source.damageType)"));
+        for (String branch : Arrays.asList("DamageSource.onFire", "DamageSource.fall",
+                "DamageSource.drown", "DamageSource.lava", "DamageSource.inWall",
+                "DamageSource.fallingBlock", "isExplosion()", "DamageSource.magic",
+                "EntityJavelin", "EntityHorseTFC", "FoodStatsTFC.getMaxHealth")) {
+            Assert.assertTrue(branch + " must stay in the overwritten body", text.contains(branch));
+        }
+        Assert.assertTrue("the armor call must stay on the overwritten path",
+                text.contains("applyArmorCalculations(entity, event.source, event.ammount)"));
+        Assert.assertTrue("the null attacker must fall back to the victim",
+                text.contains("return attacker != null ? attacker : entity;"));
+        Assert.assertTrue("the redirect must select the vanilla source call",
+                text.contains("target = \"Lnet/minecraft/util/DamageSource;getSourceOfDamage()\"")
+                        && text.contains("remap = true"));
+        Assert.assertTrue("the redirect must hook applyArmorCalculations without remapping",
+                text.contains("method = \"applyArmorCalculations\"")
+                        && text.contains("remap = false"));
+        Assert.assertEquals("the armor call is redirected exactly once", 1,
+                count(text, "@Redirect"));
+        Assert.assertTrue("the redirect must require its single site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void roadProbeReadsTheBlockUnderfoot() throws Exception {
+        String text = readMixin("gameplay/MixinEntityLivingRoadProbe");
+        Assert.assertTrue("the Mixin must target the TFC living handler without remapping",
+                text.contains("@Mixin(value = EntityLivingHandler.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the event handler",
+                text.contains("method = \"onEntityLivingUpdate\"")
+                        && text.contains("@Redirect"));
+        Assert.assertTrue("the event handler selector must stay unremapped",
+                text.contains("remap = false"));
+        Assert.assertTrue("the vanilla getBlock call must remap",
+                text.contains("Lnet/minecraft/world/World;getBlock(III)Lnet/minecraft/block/Block;")
+                        && text.contains("remap = true"));
+        Assert.assertTrue("the support probe must be the second getBlock call",
+                text.contains("ordinal = 1"));
+        Assert.assertTrue("the support probe must read the player's block",
+                text.contains("MathHelper.floor_double(entity.posX)"));
+        Assert.assertTrue("the support probe must read just below the feet",
+                text.contains("MathHelper.floor_double(entity.posY - 0.05D)"));
+        Assert.assertTrue("the support probe must read the player's column",
+                text.contains("MathHelper.floor_double(entity.posZ)"));
+        Assert.assertTrue("a non-player entity must keep the original probe",
+                text.contains("return world.getBlock(x, y, z);"));
+        Assert.assertFalse("the old north offset must be gone", text.contains("posZ - 1"));
+        Assert.assertTrue("the redirect must require its single site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void teepeeIsNotANormalCube() throws Exception {
+        String text = readMixin("gameplay/MixinBlockTeepee");
+        Assert.assertTrue("the Mixin must target BlockTeepee without remapping",
+                text.contains("@Mixin(value = BlockTeepee.class, remap = false)"));
+        Assert.assertTrue("the mixin must sit in the block hierarchy so the no-arg override is remapped",
+                text.contains("extends BlockTerra"));
+        Assert.assertTrue("the no-arg normal-cube override must be a plain inherited method",
+                text.contains("public boolean isNormalCube() {\n        return false;\n    }"));
+        Assert.assertTrue("the world-based normal-cube override must be a plain inherited method",
+                text.contains("public boolean isNormalCube(IBlockAccess world, int x, int y, int z) {\n"
+                        + "        return false;\n    }"));
+        Assert.assertFalse("both methods are inherited overrides, not overwrites",
+                text.contains("@Overwrite"));
+    }
+
+    @Test
+    public void craftingFixesOwnsTheFourMixins() {
+        assertFeatureMixins("gameplay.craftingFixes",
+                "gameplay.MixinRecipesKnifeEgg",
+                "gameplay.MixinRecipesPewterTrapdoor",
+                "gameplay.MixinContainerQuernShift",
+                "gameplay.MixinBarrelFireRecipeWeight");
+        Feature feature = ToggleRegistry.byKey("gameplay.craftingFixes");
+        Assert.assertEquals("Eggs cannot be cut with a knife, quern shift-clicking no longer duplicates "
+                + "output, malting rejects underweight inputs, and pewter sheets make trapdoors.",
+                feature.description());
+    }
+
+    @Test
+    public void knifeEggRedirectSkipsOnlyTheEggRecipe() throws Exception {
+        String text = readMixin("gameplay/MixinRecipesKnifeEgg");
+        Assert.assertTrue("the Mixin must target the TFC recipe table without remapping",
+                text.contains("@Mixin(value = Recipes.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the food registration",
+                text.contains("method = \"registerFoodRecipes()V\"")
+                        && text.contains("@Redirect"));
+        Assert.assertTrue("the redirect must target the Forge recipe call",
+                text.contains("Lcpw/mods/fml/common/registry/GameRegistry;")
+                        && text.contains("addRecipe(Lnet/minecraft/item/crafting/IRecipe;)V"));
+        Assert.assertTrue("the loop item must be captured by name",
+                text.contains("@Local(name = \"i\") Item i"));
+        Assert.assertTrue("only the two egg items may lose the knife recipe",
+                text.contains("i != TFCItems.egg && i != TFCItems.eggCooked"));
+        Assert.assertEquals("the whole food loop must run through one redirect", 1,
+                count(text, "@Redirect"));
+        Assert.assertTrue("the redirect must require its single call site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void pewterTrapdoorReplacesTheDuplicateNickelCall() throws Exception {
+        String text = readMixin("gameplay/MixinRecipesPewterTrapdoor");
+        Assert.assertTrue("the Mixin must target the TFC recipe table without remapping",
+                text.contains("@Mixin(value = Recipes.class, remap = false)"));
+        Assert.assertTrue("the hook must target the anvil registration",
+                text.contains("method = \"registerAnvilRecipes"));
+        Assert.assertTrue("the hook must target the trapdoor helper",
+                text.contains("Lcom/dunk/tfc/Core/Recipes;addTrapDoor(Lnet/minecraft/item/Item;I)V"));
+        Assert.assertTrue("the duplicate nickel call is the thirteenth trapdoor call",
+                text.contains("ordinal = 12"));
+        Assert.assertTrue("the sheet argument is the first argument",
+                text.contains("index = 0"));
+        Assert.assertTrue("the first argument must become pewter",
+                text.contains("return TFCItems.pewterSheet;"));
+        Assert.assertEquals("one argument replacement is enough", 1, count(text, "@ModifyArg"));
+        Assert.assertTrue("the replacement must require its single call site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void quernShiftLandingRangeSkipsTheBlockedSlots() throws Exception {
+        String text = readMixin("gameplay/MixinContainerQuernShift");
+        Assert.assertTrue("the Mixin must target the quern container without remapping",
+                text.contains("@Mixin(value = ContainerQuern.class, remap = false)"));
+        Assert.assertTrue("the TFC transfer method must be hooked",
+                text.contains("method = \"transferStackInSlotTFC"));
+        Assert.assertTrue("the hook must target the quern's own merge call site",
+                text.contains("Lcom/dunk/tfc/Containers/ContainerQuern;")
+                        && text.contains("mergeItemStack(Lnet/minecraft/item/ItemStack;IIZ)Z"));
+        Assert.assertFalse("the call site owner is ContainerQuern, not its superclass",
+                text.contains("Lcom/dunk/tfc/Containers/ContainerTFC;"));
+        Assert.assertTrue("only the first merge call may be redirected",
+                text.contains("ordinal = 0"));
+        Assert.assertTrue("the start index is the second merge argument",
+                text.contains("index = 1"));
+        Assert.assertTrue("the merge must start at the player inventory", text.contains("return 5;"));
+        Assert.assertTrue("the argument change must require its single call site",
+                text.contains("require = 1"));
+
+        Path refmap = Paths.get("build/resources/main/mixins.tfcpfix.refmap.json");
+        Assert.assertTrue("the generated refmap is missing: " + refmap, Files.exists(refmap));
+        String mappings = new String(Files.readAllBytes(refmap), StandardCharsets.UTF_8);
+        Assert.assertTrue("the quern merge target is absent from the generated refmap",
+                mappings.contains("Lcom/dunk/tfc/Containers/ContainerQuern;"
+                        + "mergeItemStack(Lnet/minecraft/item/ItemStack;IIZ)Z"));
+        Assert.assertTrue("the quern merge member must become the vanilla func_75135_a override",
+                mappings.contains("Lcom/dunk/tfc/Containers/ContainerQuern;"
+                        + "func_75135_a(Lnet/minecraft/item/ItemStack;IIZ)Z"));
+    }
+
+    @Test
+    public void maltingRejectsUnderweightFoodBeforeMatching() throws Exception {
+        String text = readMixin("gameplay/MixinBarrelFireRecipeWeight");
+        Assert.assertTrue("the Mixin must target the TFC fire recipe without remapping",
+                text.contains("@Mixin(value = BarrelFireRecipe.class, remap = false)"));
+        Assert.assertTrue("the hook must run at the head of matches",
+                text.contains("method = \"matches\"")
+                        && text.contains("at = @At(\"HEAD\")"));
+        Assert.assertTrue("the early rejection must cancel matches", text.contains("cancellable = true"));
+        Assert.assertTrue("the boolean match result must be returned through the callback",
+                text.contains("CallbackInfoReturnable<Boolean>"));
+        Assert.assertTrue("both the item and the recipe input must be food",
+                text.contains("item.getItem() instanceof ItemFoodTFC")
+                        && text.contains("recipeItem.getItem() instanceof ItemFoodTFC"));
+        Assert.assertTrue("the recipe getters must provide the input item",
+                text.contains("ItemStack recipeItem = getInItem();"));
+        Assert.assertTrue("the recipe getters must provide the input fluid",
+                text.contains("getInFluid() != null"));
+        Assert.assertTrue("the item weight must be read", text.contains("Food.getWeight(item)"));
+        Assert.assertTrue("the recipe weight must be named", text.contains("float baseWeight = "));
+        Assert.assertTrue("only underweight items may be rejected",
+                text.contains("weight < baseWeight"));
+        Assert.assertTrue("the rejection must return false", text.contains("cir.setReturnValue(false)"));
+        Assert.assertTrue("the injection must require its single call site", text.contains("require = 1"));
+    }
+
+    @Test
+    public void blocksAndItemsOwnsTheFourMixins() {
+        assertFeatureMixins("gameplay.blocksAndItems",
+                "gameplay.MixinBlockMudBricks",
+                "gameplay.MixinBlockSetupVerticalLogs",
+                "gameplay.MixinItemCustomBucketHoneyStack",
+                "gameplay.MixinBlockBarrelDrop");
+        Feature feature = ToggleRegistry.byKey("gameplay.blocksAndItems");
+        Assert.assertEquals("Mud bricks check for water in rain, vertical log piles burn, "
+                + "honey buckets no longer stack, and a firepit vessel drops at its drawn height.",
+                feature.description());
+    }
+
+    @Test
+    public void mudBricksCheckWaterWithoutRain() throws Exception {
+        String text = readMixin("gameplay/MixinBlockMudBricks");
+        Assert.assertTrue("the Mixin must target BlockMudBricks without remapping",
+                text.contains("@Mixin(value = BlockMudBricks.class, remap = false)"));
+        Assert.assertTrue("the vanilla updateTick override must remap",
+                text.contains("@Overwrite(remap = true)"));
+        Assert.assertTrue(text.contains(
+                "public void updateTick(World world, int x, int y, int z, Random rand)"));
+        Assert.assertTrue("the server check must wrap the water scan",
+                text.contains("if (!world.isRemote)"));
+        Assert.assertTrue("the neighbouring block must be read",
+                text.contains("Block b = world.getBlock(x + i, y + j, z + k);"));
+        Assert.assertTrue("only water must convert the bricks",
+                text.contains("TFC_Core.isWater(b)"));
+        Assert.assertTrue("the bricks must become their source dirt",
+                text.contains("world.setBlock(x, y, z, sourceDirt,")
+                        && text.contains("world.getBlockMetadata(x, y, z), 2);"));
+        Assert.assertTrue("the converted dirt must be scheduled",
+                text.contains("world.scheduleBlockUpdate(x, y, z, sourceDirt, 5);"));
+        Assert.assertFalse("mud bricks must not depend on rain exposure",
+                text.contains("isExposedToRain"));
+    }
+
+    @Test
+    public void verticalLogPilesAreRegisteredAsFlammable() throws Exception {
+        String text = readMixin("gameplay/MixinBlockSetupVerticalLogs");
+        Assert.assertTrue("the Mixin must target BlockSetup without remapping",
+                text.contains("@Mixin(value = BlockSetup.class, remap = false)"));
+        Assert.assertTrue("the fire table must be extended after setup",
+                text.contains("@Inject(method = \"setupFire\", at = @At(\"RETURN\"), "
+                        + "remap = false, require = 1)"));
+        for (String log : Arrays.asList(
+                "TFCBlocks.stackedWoodVert", "TFCBlocks.stackedWoodVert2",
+                "TFCBlocks.stackedWoodVert3")) {
+            Assert.assertTrue(log + " must be registered as flammable",
+                    text.contains("Blocks.fire.setFireInfo(" + log + ", 5, 5);"));
+        }
+    }
+
+    @Test
+    public void honeyBucketDisablesInheritedStacking() throws Exception {
+        String text = readMixin("gameplay/MixinItemCustomBucketHoneyStack");
+        Assert.assertTrue("the Mixin must target the honey bucket without remapping",
+                text.contains("@Mixin(value = ItemCustomBucketHoney.class, remap = false)"));
+        Assert.assertTrue("the mixin must sit in the ItemTerra hierarchy so reobf maps canStack",
+                text.contains("extends ItemTerra"));
+        Assert.assertTrue("the inherited canStack must be a plain override",
+                text.contains("@Override\n    public boolean canStack() {\n        return false;\n    }"));
+        Assert.assertFalse("canStack must not be an @Overwrite", text.contains("@Overwrite"));
+    }
+
+    @Test
+    public void vesselDropUsesTheDrawnHeightAboveAFirepit() throws Exception {
+        String text = readMixin("gameplay/MixinBlockBarrelDrop");
+        Assert.assertTrue("the Mixin must target BlockBarrel without remapping",
+                text.contains("@Mixin(value = BlockBarrel.class, remap = false)"));
+        Assert.assertTrue("the vanilla pre-destroy override must be hooked",
+                text.contains("method = \"onBlockPreDestroy\""));
+        Assert.assertEquals("both EntityItem constructor calls must be modified",
+                1, count(text, "@ModifyArg"));
+        Assert.assertTrue("the modification must require both call sites",
+                text.contains("require = 2"));
+        Assert.assertTrue("the y argument is the third constructor argument",
+                text.contains("index = 2"));
+        Assert.assertTrue("the target must be the EntityItem constructor",
+                text.contains("Lnet/minecraft/entity/item/EntityItem;<init>")
+                        && text.contains("(Lnet/minecraft/world/World;DDD"
+                                + "Lnet/minecraft/item/ItemStack;)V"));
+        Assert.assertTrue("only the vessel may use the lowered drop",
+                text.contains("(Block) (Object) this == TFCBlocks.vessel"));
+        Assert.assertTrue("the vessel must sit on a firepit",
+                text.contains("world.getBlock(x, y - 1, z) == TFCBlocks.firepit"));
+        Assert.assertTrue("the drawn offset must be 0.85 blocks",
+                text.contains("return dropY - 0.85D;"));
+        Assert.assertTrue("the target method world local must be captured",
+                text.contains("@Local(index = 1) World world"));
+        for (int local : new int[] {2, 3, 4}) {
+            Assert.assertTrue("target method local " + local + " must be captured",
+                    text.contains("@Local(index = " + local + ") int "));
+        }
+    }
+
+    @Test
+    public void tooltipsOwnsTheClientAndCommonMixins() {
+        assertFeatureMixins("gameplay.tooltips",
+                "gameplay.client.MixinItemDrinkTooltip",
+                "gameplay.MixinBlockBedTooHot");
+        Feature feature = ToggleRegistry.byKey("gameplay.tooltips");
+        Assert.assertEquals("Filled pottery jugs show the drink tooltip "
+                + "and beds use the correct too-hot message.", feature.description());
+    }
+
+    @Test
+    public void healthGuiOwnsItsClientMixin() {
+        assertFeatureMixins("gameplay.healthGui",
+                "gameplay.client.MixinGuiHealth");
+        Feature feature = ToggleRegistry.byKey("gameplay.healthGui");
+        Assert.assertEquals("The health screen shows the actual fracture severity and treatment, "
+                + "and piercing wounds show their own elapsed time.", feature.description());
+    }
+
+    @Test
+    public void drinkTooltipMixinAddsOnlyThePotteryHelp() throws Exception {
+        String text = readMixin("gameplay/client/MixinItemDrinkTooltip");
+        Assert.assertTrue("the Mixin must target ItemDrink without remapping the mod class",
+                text.contains("@Mixin(value = ItemDrink.class, remap = false)"));
+        Assert.assertTrue("the pottery flag must be shadowed",
+                text.contains("@Shadow") && text.contains("protected boolean pottery;"));
+        Assert.assertTrue("the tooltip must be appended after the item information",
+                text.contains("@Inject(method = \"addInformation\", at = @At(\"TAIL\"), "
+                        + "remap = true, require = 1)"));
+        Assert.assertTrue("shift must show the pottery help",
+                text.contains("TFC_Core.showShiftInformation()")
+                        && text.contains("TFC_Core.translate(\"gui.Help\")"));
+        Assert.assertTrue("the drink instruction key is missing",
+                text.contains("TFC_Core.translate(\"gui.Drink.Inst0\")"));
+        Assert.assertTrue("the collapsed tooltip must show the help hint",
+                text.contains("TFC_Core.translate(\"gui.ShowHelp\")"));
+        Assert.assertEquals("only pottery drinks get the extra tooltip", 1,
+                count(text, "if (pottery)"));
+    }
+
+    @Test
+    public void bedTooHotMixinUsesTheExistingMessage() throws Exception {
+        String text = readMixin("gameplay/MixinBlockBedTooHot");
+        Assert.assertTrue("the Mixin must target BlockBed without remapping",
+                text.contains("@Mixin(value = BlockBed.class, remap = false)"));
+        Assert.assertTrue("the bed activation must be hooked",
+                text.contains("method = \"onBlockActivated\""));
+        Assert.assertTrue("the wrong key must be matched as a string constant",
+                text.contains("@Constant(stringValue = \"tile.customBed.tooWarm\")"));
+        Assert.assertTrue("the wrong key must become the existing hot key",
+                text.contains("return \"tile.customBed.tooHot\";"));
+        Assert.assertTrue("the constant replacement must remap the vanilla method",
+                text.contains("remap = true") && text.contains("require = 1"));
+    }
+
+    @Test
+    public void guiHealthMixinUsesTheRealWoundStats() throws Exception {
+        String text = readMixin("gameplay/client/MixinGuiHealth");
+        Assert.assertTrue("the Mixin must target the client health screen without remapping",
+                text.contains("@Mixin(value = GuiHealth.class, remap = false)"));
+        Assert.assertTrue("the foreground layer must be redirected",
+                text.contains("method = \"drawGuiContainerForegroundLayer\""));
+        Assert.assertTrue("the crush severity must be captured",
+                text.contains("@Local(index = 9) int crushWoundSev"));
+        Assert.assertTrue("the crush treatment must be captured",
+                text.contains("@Local(index = 10) int crushWoundTreat"));
+        String compact = text.replaceAll("\\s+", " ");
+        Assert.assertTrue("the dynamic key must flow through TFC_Core.translate",
+                compact.contains("TFC_Core.translate( \"gui.crushWoundLong\""
+                        + " + crushWoundSev + \":\" + crushWoundTreat)"));
+        Assert.assertFalse("the redirect must not return the raw translation key",
+                compact.contains("return \"gui.crushWoundLong\""));
+        Assert.assertTrue("the pierce timer must capture pierceWound",
+                text.contains("@Local(index = 5) int pierceWound"));
+        Assert.assertTrue("the pierce timer must not reuse slashWound",
+                text.contains("StringUtils.ticksToElapsedTime(pierceWound)"));
+    }
+
+    @Test
+    public void tooltipAndHealthMixinsAreSplitBySide() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        String common = commonStart >= 0 && commonEnd > commonStart
+                ? json.substring(commonStart, commonEnd) : "";
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        String client = clientStart >= 0 && clientEnd > clientStart
+                ? json.substring(clientStart, clientEnd) : "";
+
+        for (String name : Arrays.asList("gameplay.client.MixinItemDrinkTooltip",
+                "gameplay.client.MixinGuiHealth")) {
+            Assert.assertFalse(name + " must not load on the server", common.contains(name));
+            Assert.assertTrue(name + " is missing from the client list", client.contains(name));
+        }
+        Assert.assertTrue("the bed Mixin must be common",
+                common.contains("gameplay.MixinBlockBedTooHot"));
+        Assert.assertFalse("the bed Mixin must not be client-only",
+                client.contains("gameplay.MixinBlockBedTooHot"));
+    }
+
+    @Test
+    public void ownLanguageKeysExistInBothLanguages() throws Exception {
+        for (String lang : Arrays.asList("en_US", "zh_CN")) {
+            Path source = Paths.get("src/main/resources/assets/tfcpfix/lang/" + lang + ".lang");
+            Assert.assertTrue(source + " is missing", Files.exists(source));
+            String text = new String(Files.readAllBytes(source), StandardCharsets.UTF_8);
+            for (String key : Arrays.asList("gui.Straw.Inst0=", "gui.Drink.Inst0=")) {
+                Assert.assertTrue(lang + " is missing " + key, text.contains(key));
+            }
+        }
+        String english = new String(Files.readAllBytes(Paths.get(
+                "src/main/resources/assets/tfcpfix/lang/en_US.lang")), StandardCharsets.UTF_8);
+        Assert.assertTrue("the straw instruction is not the requested text",
+                english.contains("gui.Straw.Inst0=\u00a7bRight Click \u00a77"
+                        + "with 5 in a stack to weave."));
+        Assert.assertTrue("the drink instruction is not the requested text",
+                english.contains("gui.Drink.Inst0=\u00a7bRight Click \u00a77to drink."));
+
+        String chinese = new String(Files.readAllBytes(Paths.get(
+                "src/main/resources/assets/tfcpfix/lang/zh_CN.lang")), StandardCharsets.UTF_8);
+        Assert.assertTrue("the Chinese straw instruction is missing",
+                chinese.contains("gui.Straw.Inst0=\u81f3\u5c11\u624b\u63015\u4e2a"
+                        + "\u00a7b\u53f3\u51fb\u00a77\u6765\u7f16\u7ec7"));
+        Assert.assertTrue("the Chinese drink instruction is missing",
+                chinese.contains("gui.Drink.Inst0=\u00a7b\u53f3\u51fb\u00a77\u996e\u7528"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {
