@@ -71,7 +71,11 @@
     "gameplay.MixinEntityCreeperCanopySpawn",
     "gameplay.MixinEntitySkeletonCanopySpawn",
     "gameplay.MixinEntitySpiderCanopySpawn",
-    "gameplay.MixinEntityZombieCanopySpawn"
+    "gameplay.MixinEntityZombieCanopySpawn",
+    "gameplay.MixinTFC_CoreFuel",
+    "gameplay.MixinEnumFuelMaterial",
+    "gameplay.MixinTEBarrelTannin",
+    "gameplay.MixinTECropTemperature"
   ],
   "client": [
     "crash.client.MixinGuiKnapping",

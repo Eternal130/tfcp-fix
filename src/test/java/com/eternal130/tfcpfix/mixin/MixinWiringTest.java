@@ -345,6 +345,21 @@ public class MixinWiringTest {
                 Arrays.asList("EntitySpiderTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
         REQUIRED.put("gameplay.MixinEntityZombieCanopySpawn",
                 Arrays.asList("EntityZombieTFC", "getCanSpawnHere", "TFCBlocks.leaves3"));
+        REQUIRED.put("gameplay.MixinTFC_CoreFuel",
+                Arrays.asList("TFC_Core", "getFuelMaterial", "@Overwrite(remap = false)",
+                        "TFCItems.stick", "TFCItems.stickBundle", "TFCBlocks.peat",
+                        "TFCItems.coal", "WoodFuel.forWood", "is.getItemDamage() / 2"));
+        REQUIRED.put("gameplay.MixinEnumFuelMaterial",
+                Arrays.asList("EnumFuelMaterial", "getFuelProfile", "@Overwrite(remap = false)",
+                        "FuelTaste.profile"));
+        REQUIRED.put("gameplay.MixinTEBarrelTannin",
+                Arrays.asList("TEBarrel", "registerRecipes", "BarrelManager.getInstance",
+                        "TFCItems.logs", "2 * 27", "chopped",
+                        "TFCFluids.FRESHWATER", "TFCFluids.TANNIN", "require = 1"));
+        REQUIRED.put("gameplay.MixinTECropTemperature",
+                Arrays.asList("TECrop", "updateEntity", "getDayFromTotalHours",
+                        "TFC_Time.HOUR_LENGTH", "getDayOfYearFromTick",
+                        "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -1462,6 +1477,106 @@ public class MixinWiringTest {
             Assert.assertTrue(entity[0] + " must require its injection",
                     text.contains("require = 1"));
         }
+    }
+
+    @Test
+    public void fuelMaterialsOwnsTheThreeFuelMixins() {
+        assertFeatureMixins("gameplay.fuelMaterials",
+                "gameplay.MixinTFC_CoreFuel",
+                "gameplay.MixinEnumFuelMaterial",
+                "gameplay.MixinTEBarrelTannin");
+        Feature feature = ToggleRegistry.byKey("gameplay.fuelMaterials");
+        Assert.assertEquals("Oak and ash use their correct fuel profiles, newer trees use equivalent "
+                + "profiles, mangrove makes tannin, and invalid fuel tastes fall back safely.",
+                feature.description());
+    }
+
+    @Test
+    public void cropTemperatureOwnsItsMixin() {
+        assertFeatureMixins("gameplay.cropTemperature",
+                "gameplay.MixinTECropTemperature");
+        Feature feature = ToggleRegistry.byKey("gameplay.cropTemperature");
+        Assert.assertEquals("Crop growth uses the absolute world day for daily temperature "
+                + "instead of repeating the first year's weather.", feature.description());
+    }
+
+    @Test
+    public void fuelMaterialTablesUseWoodFuelAndFuelTaste() throws Exception {
+        String core = readMixin("gameplay/MixinTFC_CoreFuel");
+        Assert.assertTrue("the Mixin must target TFC_Core without remapping",
+                core.contains("@Mixin(value = TFC_Core.class, remap = false)"));
+        Assert.assertTrue("getFuelMaterial is a TFC method and must not remap",
+                core.contains("@Overwrite(remap = false)\n"
+                        + "    public static EnumFuelMaterial getFuelMaterial("));
+        Assert.assertTrue("logs must resolve through the wood table",
+                core.contains("return WoodFuel.forWood(is.getItemDamage() / 2);"));
+        for (String branch : Arrays.asList("TFCItems.stick", "TFCItems.stickBundle",
+                "TFCBlocks.peat", "TFCItems.coal")) {
+            Assert.assertTrue(branch + " must stay a fuel branch", core.contains(branch));
+        }
+        Assert.assertTrue("coal damage zero must stay coal", core.contains("== 0"));
+        Assert.assertTrue("coal damage one must stay charcoal",
+                core.contains("return EnumFuelMaterial.CHARCOAL;"));
+        Assert.assertFalse("logs must not keep the old ash-by-index branch",
+                core.contains("return EnumFuelMaterial.ASH;"));
+        Assert.assertEquals(1, count(core, "@Overwrite"));
+
+        String table = readMixin("gameplay/MixinEnumFuelMaterial");
+        Assert.assertTrue("the Mixin must target the TFC enum without remapping",
+                table.contains("@Mixin(value = EnumFuelMaterial.class, remap = false)"));
+        Assert.assertTrue("getFuelProfile must be overwritten without remapping",
+                table.contains("@Overwrite(remap = false)\n"
+                        + "    public static int[] getFuelProfile(int ordinal)"));
+        Assert.assertTrue("the profile must come from the shared helper",
+                table.contains("return FuelTaste.profile(ordinal);"));
+        Assert.assertFalse("the enum must not gain new constants", table.contains("$VALUES"));
+        Assert.assertFalse("the overwrite must not reimplement the table",
+                table.contains("new int[]"));
+    }
+
+    @Test
+    public void barrelTanninMixinsAddBothMangroveLogRecipes() throws Exception {
+        String text = readMixin("gameplay/MixinTEBarrelTannin");
+        Assert.assertTrue("the Mixin must target TEBarrel without remapping",
+                text.contains("@Mixin(value = TEBarrel.class, remap = false)"));
+        Assert.assertTrue("the recipes must be appended after the vanilla registration",
+                text.contains("@Inject(method = \"registerRecipes\", at = @At(\"RETURN\"), require = 1)"));
+        Assert.assertTrue("the static recipe method needs a static handler",
+                text.contains("private static void "));
+        Assert.assertTrue("the handler must receive a CallbackInfo", text.contains("CallbackInfo ci"));
+        Assert.assertTrue("both chopped and unchopped logs must be registered",
+                text.contains("for (int chopped = 0; chopped < 2; chopped++)"));
+        Assert.assertEquals("both mangrove metadata rows must be built once",
+                1, count(text, "2 * 27 + chopped"));
+        Assert.assertTrue("the recipe must start from 1000 mB fresh water",
+                text.contains("new FluidStack(TFCFluids.FRESHWATER, 1000)"));
+        Assert.assertTrue("the recipe must produce 1000 mB tannin",
+                text.contains("new FluidStack(TFCFluids.TANNIN, 1000)"));
+        Assert.assertTrue("the recipe must be registered with the barrel manager",
+                text.contains("BarrelManager.getInstance().addRecipe("));
+        Assert.assertTrue("the recipe must keep the primitive barrel tech level",
+                text.contains("setMinTechLevel(0)"));
+    }
+
+    @Test
+    public void cropTemperatureRedirectsTheGrowthTimerDay() throws Exception {
+        String text = readMixin("gameplay/MixinTECropTemperature");
+        Assert.assertTrue("the Mixin must target TECrop without remapping",
+                text.contains("@Mixin(value = TECrop.class, remap = false)"));
+        Assert.assertTrue("the redirect must hook the vanilla updateEntity override",
+                text.contains("method = \"updateEntity\"")
+                        && text.contains("@Redirect"));
+        Assert.assertTrue("the vanilla method selector must remap",
+                text.contains("remap = true"));
+        Assert.assertTrue("the TFC day call must stay unremapped",
+                text.contains("target = \"Lcom/dunk/tfc/Core/TFC_Time;getDayOfYearFromTick(J)I\"")
+                        && text.contains("remap = false"));
+        Assert.assertTrue("the redirect must require its single call site",
+                text.contains("require = 1"));
+        Assert.assertTrue("the absolute day must come from total hours",
+                text.contains("TFC_Time.getDayFromTotalHours(tick / TFC_Time.HOUR_LENGTH)"));
+        Assert.assertFalse("crop temperature must not repeat the first year",
+                text.contains("getDayOfYearFromTick(growthTimer)"));
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

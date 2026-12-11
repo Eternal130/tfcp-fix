@@ -227,6 +227,16 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinEntitySkeletonCanopySpawn"),
                 mixin("gameplay.MixinEntitySpiderCanopySpawn"),
                 mixin("gameplay.MixinEntityZombieCanopySpawn")));
+        features.add(Feature.of("gameplay.fuelMaterials", "gameplay",
+                "Oak and ash use their correct fuel profiles, newer trees use equivalent profiles, "
+                        + "mangrove makes tannin, and invalid fuel tastes fall back safely.",
+                mixin("gameplay.MixinTFC_CoreFuel"),
+                mixin("gameplay.MixinEnumFuelMaterial"),
+                mixin("gameplay.MixinTEBarrelTannin")));
+        features.add(Feature.of("gameplay.cropTemperature", "gameplay",
+                "Crop growth uses the absolute world day for daily temperature "
+                        + "instead of repeating the first year's weather.",
+                mixin("gameplay.MixinTECropTemperature")));
         FEATURES = Collections.unmodifiableList(features);
 
         Map<String, Feature> byKey = new LinkedHashMap<String, Feature>();
