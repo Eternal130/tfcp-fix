@@ -13,6 +13,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.Arrays;
 
 public class FixConfigTest {
     private final File dir = new File("build/tmp/fixconfig-test");
@@ -308,6 +309,70 @@ public class FixConfigTest {
         Assert.assertTrue("the clothing depth Mixin must stay enabled",
                 FixConfig.isMixinEnabled(
                         "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth"));
+    }
+
+    @Test
+    public void playerRenderMatrixSwitchGatesOnlyItsMixin() throws IOException {
+        write("gameplay.playerRenderMatrix=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("the player render matrix feature must be disabled",
+                FixConfig.isFeatureEnabled("gameplay.playerRenderMatrix"));
+        Assert.assertFalse("the player render matrix Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.gameplay.client."
+                                + "MixinPlayerRenderHandlerMatrix"));
+        Assert.assertTrue("the avatar lighting feature must stay enabled",
+                FixConfig.isFeatureEnabled("gameplay.inventoryAvatarLighting"));
+        for (String mixin : Arrays.asList(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar",
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerLighting")) {
+            Assert.assertTrue(mixin + " must stay enabled", FixConfig.isMixinEnabled(mixin));
+        }
+    }
+
+    @Test
+    public void gameplayCategoryDisablesAllBatch5VisualFeatures() throws IOException {
+        write("gameplay=false\n");
+        FixConfig.load(dir);
+        for (String feature : Arrays.asList("gameplay.clothingDepth",
+                "gameplay.inventoryAvatarLighting", "gameplay.playerRenderMatrix")) {
+            Assert.assertFalse(feature + " must be disabled",
+                    FixConfig.isFeatureEnabled(feature));
+        }
+        for (String mixin : Arrays.asList(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth",
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar",
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerLighting",
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerMatrix")) {
+            Assert.assertFalse(mixin + " must be disabled", FixConfig.isMixinEnabled(mixin));
+        }
+        Assert.assertTrue("independent asset fixes must stay enabled",
+                FixConfig.isFeatureEnabled("assets.iconFilenames"));
+    }
+
+    @Test
+    public void environmentGameplayDisableSkipsBatch5VisualMixins() throws IOException {
+        write("gameplay=true\n");
+        System.setProperty(FixConfig.DISABLE_PROPERTY, "gameplay");
+        try {
+            FixConfig.load(dir);
+            for (String feature : Arrays.asList("gameplay.clothingDepth",
+                    "gameplay.inventoryAvatarLighting", "gameplay.playerRenderMatrix")) {
+                Assert.assertFalse(feature + " must be disabled",
+                        FixConfig.isFeatureEnabled(feature));
+            }
+            for (String mixin : Arrays.asList(
+                    "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderClothingDepth",
+                    "com.eternal130.tfcpfix.mixin.gameplay.client.MixinGuiInventoryTFCAvatar",
+                    "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerLighting",
+                    "com.eternal130.tfcpfix.mixin.gameplay.client.MixinPlayerRenderHandlerMatrix")) {
+                Assert.assertFalse(mixin + " must be disabled", FixConfig.isMixinEnabled(mixin));
+            }
+            Assert.assertTrue("independent asset fixes must stay enabled",
+                    FixConfig.isFeatureEnabled("assets.iconFilenames"));
+        } finally {
+            System.clearProperty(FixConfig.DISABLE_PROPERTY);
+        }
     }
 
     @Test

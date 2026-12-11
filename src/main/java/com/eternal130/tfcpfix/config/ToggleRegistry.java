@@ -297,6 +297,10 @@ public final class ToggleRegistry {
                         + "and cull state afterwards.",
                 mixin("gameplay.client.MixinGuiInventoryTFCAvatar"),
                 mixin("gameplay.client.MixinPlayerRenderHandlerLighting")));
+        features.add(Feature.of("gameplay.playerRenderMatrix", "gameplay",
+                "Clothing shoes and armor boots undo their model raise separately so "
+                        + "third-person ground items stay visible.",
+                mixin("gameplay.client.MixinPlayerRenderHandlerMatrix")));
         features.add(Feature.of("assets.iconFilenames", "assets",
                 "Coconut shell and solidified glass use the icon files already present in "
                         + "TFC+ 0.89.1 without shipping textures.",

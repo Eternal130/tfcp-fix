@@ -481,6 +481,21 @@ public class MixinWiringTest {
                         "ordinal = 1",
                         "GL11.glEnable(GL11.GL_CULL_FACE)",
                         "require = 1"));
+        REQUIRED.put("gameplay.client.MixinPlayerRenderHandlerMatrix",
+                Arrays.asList("@Mixin(value = PlayerRenderHandler.class, remap = false)",
+                        "method = \"onPlayerRenderTickPost\"",
+                        "@ModifyArg",
+                        "target = \"Lorg/lwjgl/opengl/GL11;glTranslatef(FFF)V\"",
+                        "ordinal = 5",
+                        "index = 1",
+                        "return -0.5F / 16F;",
+                        "target = \"Lnet/minecraft/entity/player/EntityPlayer;isPlayerSleeping()Z\"",
+                        "ordinal = 2",
+                        "RenderPlayerEvent.Post e",
+                        "e.entityPlayer.getCurrentArmor(0) != null",
+                        "!e.entityPlayer.isSneaking()",
+                        "GL11.glTranslatef(0, -0.5F / 16F, 0);",
+                        "require = 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -2549,6 +2564,67 @@ public class MixinWiringTest {
                     clientEnd > clientStart
                             && json.substring(clientStart, clientEnd).contains(name));
         }
+    }
+
+    @Test
+    public void playerRenderMatrixOwnsItsClientMixin() {
+        assertFeatureMixins("gameplay.playerRenderMatrix",
+                "gameplay.client.MixinPlayerRenderHandlerMatrix");
+        Feature feature = ToggleRegistry.byKey("gameplay.playerRenderMatrix");
+        Assert.assertEquals("gameplay", feature.category());
+        Assert.assertEquals("Clothing shoes and armor boots undo their model raise separately "
+                + "so third-person ground items stay visible.", feature.description());
+    }
+
+    @Test
+    public void playerRenderMatrixUndoesShoesAndBootsSeparately() throws Exception {
+        String text = readMixin("gameplay/client/MixinPlayerRenderHandlerMatrix");
+        Assert.assertTrue("the Mixin must target PlayerRenderHandler without remapping",
+                text.contains("@Mixin(value = PlayerRenderHandler.class, remap = false)"));
+        Assert.assertTrue("the render tick handler is missing",
+                text.contains("method = \"onPlayerRenderTickPost\""));
+        Assert.assertTrue("the shoes raise is not modified through an argument",
+                text.contains("@ModifyArg"));
+        Assert.assertTrue("the shoes translate call is not targeted",
+                text.contains("target = \"Lorg/lwjgl/opengl/GL11;glTranslatef(FFF)V\""));
+        Assert.assertTrue("the shoes undo must select the sixth translate",
+                text.contains("ordinal = 5"));
+        Assert.assertTrue("the shoes undo must replace the Y argument",
+                text.contains("index = 1"));
+        Assert.assertTrue("the shoes undo must lower by half a pixel",
+                text.contains("return -0.5F / 16F;"));
+        Assert.assertTrue("the sleep check is not targeted",
+                text.contains("target = \"Lnet/minecraft/entity/player/EntityPlayer;isPlayerSleeping()Z\""));
+        Assert.assertTrue("the armor boot undo must select the third sleep check",
+                text.contains("ordinal = 2"));
+        Assert.assertTrue("the render event is missing",
+                text.contains("RenderPlayerEvent.Post e"));
+        Assert.assertTrue("the armor boots must be checked",
+                text.contains("e.entityPlayer.getCurrentArmor(0) != null"));
+        Assert.assertTrue("the sneaking guard is missing",
+                text.contains("!e.entityPlayer.isSneaking()"));
+        Assert.assertTrue("the armor boots must be lowered by half a pixel",
+                text.contains("GL11.glTranslatef(0, -0.5F / 16F, 0);"));
+        Assert.assertEquals("both injections must require their single site",
+                2, count(text, "require = 1"));
+    }
+
+    @Test
+    public void playerRenderMatrixMixinIsClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertFalse("the player render matrix Mixin must not load on the server",
+                commonEnd > commonStart
+                        && json.substring(commonStart, commonEnd)
+                                .contains("gameplay.client.MixinPlayerRenderHandlerMatrix"));
+        Assert.assertTrue("the player render matrix Mixin is missing from the client list",
+                clientEnd > clientStart
+                        && json.substring(clientStart, clientEnd)
+                                .contains("gameplay.client.MixinPlayerRenderHandlerMatrix"));
     }
 
     @Test

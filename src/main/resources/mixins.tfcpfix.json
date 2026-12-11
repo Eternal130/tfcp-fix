@@ -148,6 +148,7 @@
     "gameplay.client.MixinRenderClothingDepth",
     "gameplay.client.MixinGuiInventoryTFCAvatar",
     "gameplay.client.MixinPlayerRenderHandlerLighting",
+    "gameplay.client.MixinPlayerRenderHandlerMatrix",
     "assets.client.MixinItemTerraIcons",
     "assets.client.MixinItemLeatherScrapCanvas"
   ],
