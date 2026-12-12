@@ -16,14 +16,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  */
 @Mixin(value = RenderBlocksWithRotation.class, remap = false)
 public class MixinRenderBlocksWithRotationGL {
-    @Redirect(method = "drawInterpolatedCrossedSquares",
-            at = @At(value = "INVOKE",
-                    target = "Lorg/lwjgl/opengl/GL11;glIsEnabled(I)Z",
-                    remap = false),
-            remap = false)
-    private static boolean tfcpfix$isEnabledInterpolated(int capability) {
-        return RenderThreads.isClientThread() && GL11.glIsEnabled(capability);
-    }
+    // drawInterpolatedCrossedSquares only enables/disables state; it never
+    // queries GL. Do not add a glIsEnabled redirect here: 0.89.1 has no such
+    // call in this method, and defaultRequire=1 turns the miss into a crash.
 
     @Redirect(method = "drawInterpolatedCrossedSquares",
             at = @At(value = "INVOKE",
