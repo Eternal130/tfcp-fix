@@ -104,26 +104,24 @@ The addon ships no TFC+ texture copies. It overlays the fixed 0.89.1 `en_US.lang
 
 ## Save notes
 
-Old saves are not migrated. Batch 1 changes saved data only in these cases:
+Old saves are not migrated. No blocks are deleted, and the only items removed are the food-preparation stacks described below. Starting a new world is recommended for the cleanest experience: existing worlds remain loadable, but the cleanups and rule changes below can affect old data the first time it is used, and a fresh world avoids those edge cases.
+
+The save-relevant changes and compatibility notes are:
 
 - **Food preparation:** Food stacks whose weight is zero or negative, or no more than their decay, and other stacks with a non-positive size, are cleared on the next update instead of blocking the slot. This includes ingredients that were already spoiled when the addon was installed. No other slots are touched.
-- **Grass and dry grass:** The updated growth and freeze rules can convert grass or dry grass in old saves on the first random tick or neighbor update. No blocks or items are deleted.
-- **Detailed-block selection:** The selected voxel is runtime state stored on the tile entity and is not written to saves. It resets when the world is re-entered, so there is no save impact.
+- **Grass and dry grass:** The updated growth and freeze rules can convert grass or dry grass in old saves on the first random tick or neighbor update.
+- **Metal molds:** Metal molds gain the `TFC_HotFull` NBT key. Old molds without the marker are read as hot-full only when their heat data proves they are still hot; otherwise they stay cold 99-unit molds.
+- **Drinks:** Drinks gain the `SipsConsumed` NBT key. Old partial drink bottles keep their remaining volume through item damage; the obsolete `WaterConsumed` key is removed the first time the new drinking code handles the bottle.
+- **Ceramic buckets:** Old ceramic buckets with damage 1 are normalized to damage 0 on update. Old ceramic milk buckets without freshness data receive the default 20 oz tag the first time they are drunk.
+- **Existing world content:** Old crops, branches, mud bricks and snow may change on their first update under the corrected rules.
+- **Fuel ordinals:** Fuel ordinals 0–31 keep their 0.89.1 meaning; no new enum constants are added. A world written by a version with the six newer trees can contain fuel ordinals 32–37, which map to Mahogany, Acacia, Kapok, Teak, Palm and Douglas Fir profiles respectively; ordinals 38 and above read as a neutral taste instead of an out-of-range value.
+- **Stacked items:** Old stacked slings and honey buckets are not auto-split; split them manually or craft new ones.
+- **Bears:** Old bears keep their saved size and sex; only newly spawned bears use the corrected roll.
 
-Batch 2 adds no NBT tags, packets, blocks, items or world-format changes. Its renderers, light caches, climate caches and collision caches are runtime-only. Log-pile rendering no longer writes block metadata, but that changes only render-time behaviour, not saved data. Old saves load without migration, and no blocks or items are deleted.
+Detailed-block selection is runtime state stored on the tile entity and is not written to saves. It resets when the world is re-entered, so it has no save impact.
 
-Batch 3A changes only sewing, clothing and leather recipes and GUI code. It adds no NBT tags, packets, blocks, items or world-format changes. The repair recipe list is rebuilt at runtime each world load; the idempotent registration only stops it from growing. Removing the dead vertical bag pattern does not delete existing items. Old saves load without migration.
+All other fixes leave saved data unchanged: renderers, light caches, climate caches, collision caches, recipe rebuilding, icon and canvas mappings and the language overlay do not touch saved data. The repair recipe list is rebuilt at runtime each world load; the idempotent registration only stops it from growing. Removing the dead vertical bag pattern does not delete existing items. Log-pile rendering no longer writes block metadata, but that changes only render-time behaviour. The fixed TFC+ `en_US.lang` and `zh_CN.lang` are overlaid under the TFC+ asset domain; no TFC+ textures are copied, and the overlay changes no saved data. Disabling `gameplay.sewingCanvas` also disables `assets.scrapCanvases`; this is a configuration dependency, not a data migration. The straw and drink help language keys are always loaded, so disabling `gameplay.tooltips` only skips the jug, bed and tooltip-localization Mixins and does not remove the straw help. Other than the mold, drink and ceramic-bucket data described above, and the packet described below, the fixes add no NBT tags, packets, blocks, items, recipes or world-format changes.
 
-Batch 3B adds two item NBT keys: `TFC_HotFull` on metal molds and `SipsConsumed` on drinks. Old molds without the marker are read as hot-full only when their heat data proves they are still hot; otherwise they stay cold 99-unit molds. Old partial drink bottles keep their remaining volume through item damage; the obsolete `WaterConsumed` key is removed the first time the new drinking code handles the bottle. Old ceramic buckets with damage 1 are normalized to damage 0 on update. Old ceramic milk buckets without freshness data receive the default 20 oz tag the first time they are drunk. No world format changes, and no blocks or items are deleted.
-
-Batch 3C adds no NBT keys, blocks, items or world-format changes. Fuel ordinals 0–31 keep their 0.89.1 meaning; no new enum constants are added. A world written by a version with the six newer trees can contain fuel ordinals 32–37, which map to Mahogany, Acacia, Kapok, Teak, Palm and Douglas Fir profiles respectively; ordinals 38 and above read as a neutral taste instead of an out-of-range value. Old stacked slings and honey buckets are not auto-split; split them manually or craft new ones. Old bears keep their saved size and sex; only newly spawned bears use the corrected roll. Old crops, branches, mud bricks and snow may change on their first update under the corrected rules, but no blocks or items are deleted. The addon's language keys for the straw and drink help are always loaded, so disabling `gameplay.tooltips` only skips the jug, bed and tooltip-localization Mixins and does not remove the straw help.
-
-Batch 4 adds no NBT keys, packets, blocks, items, recipes or world-format changes. Its icon and canvas mappings are runtime resource lookups that do not touch saved data. The addon also overlays the fixed TFC+ `en_US.lang` and `zh_CN.lang` under the TFC+ asset domain; no TFC+ textures are copied, and the language overlay changes no saved data. Disabling `gameplay.sewingCanvas` also disables `assets.scrapCanvases`; this is a configuration dependency, not a data migration. Old saves load without migration, and no blocks or items are deleted.
-
-Batch 5 adds no NBT keys, packets, blocks, items, recipes or world-format
-changes. Its three fixes are client render and GL-state changes only; old
-saves load without migration, and no blocks or items are deleted.
-
-The clothing-slot fix now also adds one client-to-server packet that replays a creative-inventory shift-click on the server. It changes no NBT keys, blocks, items or world format; an old save loads unchanged.
+The clothing-slot fix adds one client-to-server packet that replays a creative-inventory shift-click on the server. It changes no NBT keys, blocks, items or world format; an old save loads unchanged.
 
 No other fix changes saved data.
