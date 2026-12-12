@@ -142,6 +142,7 @@
     "performance.client.MixinRenderRoofCull",
     "performance.client.MixinRenderClothingRescale",
     "performance.client.MixinTESRCoracleLighting",
+    "gameplay.client.MixinGuiContainerCreativeTFCHotbar",
     "gameplay.client.MixinGuiSewing",
     "gameplay.client.MixinTFC_TexturesCanvas",
     "gameplay.client.MixinItemDrinkTooltip",

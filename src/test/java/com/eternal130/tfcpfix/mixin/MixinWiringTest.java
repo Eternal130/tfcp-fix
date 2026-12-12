@@ -208,6 +208,9 @@ public class MixinWiringTest {
                 Arrays.asList("ContainerSewing", "slotClick", "@Overwrite(remap = true)",
                         "checkForRecipe", "getRecipe", "checkForRecipeSelf",
                         "-5023", "-5025", "-5026", "ironNeedle", "clientGUI"));
+        REQUIRED.put("gameplay.client.MixinGuiContainerCreativeTFCHotbar",
+                Arrays.asList("GuiContainerCreativeTFC", "setCurrentCreativeTab",
+                        "selectedTabIndex", "45", "50"));
         REQUIRED.put("gameplay.client.MixinGuiSewing",
                 Arrays.asList("GuiSewing", "updateScreen", "completeReady",
                         "slotsLocked", "currentTexture", "GETSTATIC", "PUTSTATIC",

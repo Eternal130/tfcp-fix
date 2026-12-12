@@ -286,6 +286,11 @@ public final class ToggleRegistry {
                 "Filled pottery jugs show the drink tooltip and beds use the correct too-hot message.",
                 mixin("gameplay.client.MixinItemDrinkTooltip"),
                 mixin("gameplay.MixinBlockBedTooHot")));
+        features.add(Feature.of("gameplay.creativeHotbar", "gameplay",
+                "In the creative inventory player tab, the hidden crafting slots no longer "
+                        + "overlap the first five hotbar slots, so every hotbar slot keeps its "
+                        + "normal highlight and tooltip.",
+                mixin("gameplay.client.MixinGuiContainerCreativeTFCHotbar")));
         features.add(Feature.of("gameplay.healthGui", "gameplay",
                 "The health screen shows the actual fracture severity and treatment, "
                         + "and piercing wounds show their own elapsed time.",

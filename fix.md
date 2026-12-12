@@ -6,6 +6,7 @@ Crash, stability, data-loss, gameplay, performance and resource fixes for TerraF
 
 - Dropped item stacks no longer create ghost copies on the client, so death drops and mob drops appear once.
 - Moving clothing out of a clothing slot now clears the slot on the server, so the item no longer reappears after relogging. Shift-clicking clothing from the creative inventory's player tab is replayed on the server, so the main inventory no longer keeps a second copy.
+- In the creative inventory player tab, the hidden crafting slots no longer overlap the first five hotbar slots, so all nine hotbar slots keep their normal highlight and tooltip.
 - Lighting a beehive kiln with fewer than 16 logs, or digging out the block under a lit kiln, no longer causes unbounded recursion and a crash.
 - Railcraft hidden heat blocks are accepted by beehive kilns when Railcraft is installed.
 - Stone under a roof no longer crashes the client renderer, and the stone shows its correct icon.
