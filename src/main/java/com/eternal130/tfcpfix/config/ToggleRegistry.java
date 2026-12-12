@@ -283,9 +283,13 @@ public final class ToggleRegistry {
                 mixin("gameplay.MixinItemCustomBucketHoneyStack"),
                 mixin("gameplay.MixinBlockBarrelDrop")));
         features.add(Feature.of("gameplay.tooltips", "gameplay",
-                "Filled pottery jugs show the drink tooltip and beds use the correct too-hot message.",
+                "Filled pottery jugs show the drink tooltip, beds use the correct too-hot message, "
+                        + "and stone, soil and alloy tooltips use the translated names.",
                 mixin("gameplay.client.MixinItemDrinkTooltip"),
-                mixin("gameplay.MixinBlockBedTooHot")));
+                mixin("gameplay.MixinBlockBedTooHot"),
+                mixin("gameplay.client.MixinItemTooltipLocalization"),
+                mixin("gameplay.client.MixinItemCrucibleTooltipLocalization"),
+                mixin("gameplay.client.MixinWAILADataLocalization")));
         features.add(Feature.of("gameplay.creativeHotbar", "gameplay",
                 "In the creative inventory player tab, the hidden crafting slots no longer "
                         + "overlap the first five hotbar slots, so every hotbar slot keeps its "

@@ -435,6 +435,14 @@ public class MixinWiringTest {
         REQUIRED.put("gameplay.MixinBlockBarrelDrop",
                 Arrays.asList("BlockBarrel", "onBlockPreDestroy", "TFCBlocks.vessel",
                         "TFCBlocks.firepit", "0.85D", "index = 2", "require = 2"));
+        REQUIRED.put("gameplay.client.MixinItemTooltipLocalization",
+                Arrays.asList("ItemStone", "ItemSoil", "ItemMud", "ItemMudBrick",
+                        "addInformation", "TooltipLocalization", "List"));
+        REQUIRED.put("gameplay.client.MixinItemCrucibleTooltipLocalization",
+                Arrays.asList("ItemCrucible", "readFromItemNBT", "TooltipLocalization", "List"));
+        REQUIRED.put("gameplay.client.MixinWAILADataLocalization",
+                Arrays.asList("com.dunk.tfc.WAILA.WAILAData", "soilBody",
+                        "TooltipLocalization", "List"));
         REQUIRED.put("gameplay.client.MixinItemDrinkTooltip",
                 Arrays.asList("ItemDrink", "addInformation", "pottery",
                         "gui.Drink.Inst0", "gui.Help", "gui.ShowHelp"));
@@ -2259,10 +2267,13 @@ public class MixinWiringTest {
     public void tooltipsOwnsTheClientAndCommonMixins() {
         assertFeatureMixins("gameplay.tooltips",
                 "gameplay.client.MixinItemDrinkTooltip",
-                "gameplay.MixinBlockBedTooHot");
+                "gameplay.MixinBlockBedTooHot",
+                "gameplay.client.MixinItemTooltipLocalization",
+                "gameplay.client.MixinItemCrucibleTooltipLocalization",
+                "gameplay.client.MixinWAILADataLocalization");
         Feature feature = ToggleRegistry.byKey("gameplay.tooltips");
-        Assert.assertEquals("Filled pottery jugs show the drink tooltip "
-                + "and beds use the correct too-hot message.", feature.description());
+        Assert.assertEquals("Filled pottery jugs show the drink tooltip, beds use the correct too-hot message, "
+                + "and stone, soil and alloy tooltips use the translated names.", feature.description());
     }
 
     @Test

@@ -18,10 +18,14 @@ import java.util.Set;
 public class MixinConfigPlugin implements IMixinConfigPlugin {
     private static final String BLOCK_STONE_MIXIN =
             "com.eternal130.tfcpfix.mixin.crash.MixinBlockStone";
+    private static final String WAILA_MIXIN =
+            "com.eternal130.tfcpfix.mixin.gameplay.client.MixinWAILADataLocalization";
 
     private static boolean sideChecked;
     private static boolean clientSide;
     private static String sideName = "unknown";
+    private static boolean wailaChecked;
+    private static boolean wailaAvailable;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -36,6 +40,11 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (!FixConfig.isMixinEnabled(mixinClassName)) {
+            return false;
+        }
+        if (WAILA_MIXIN.equals(mixinClassName) && !isWailaAvailable()) {
+            System.err.println("[tfcpfix] Skipping " + WAILA_MIXIN
+                    + " because the optional WAILA API is absent.");
             return false;
         }
         if (BLOCK_STONE_MIXIN.equals(mixinClassName)) {
@@ -60,6 +69,19 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
      * instead of silently disabling the client-side guard. Reflection keeps
      * this class free of compile-time Minecraft and FML references.
      */
+    private static boolean isWailaAvailable() {
+        if (!wailaChecked) {
+            wailaChecked = true;
+            try {
+                Class.forName("mcp.mobius.waila.api.IWailaDataProvider");
+                wailaAvailable = true;
+            } catch (Throwable ignored) {
+                wailaAvailable = false;
+            }
+        }
+        return wailaAvailable;
+    }
+
     private static boolean isClientSide() {
         if (!sideChecked) {
             sideChecked = true;

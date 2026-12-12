@@ -35,6 +35,8 @@ TerraFirmaCraft+ is missing or disabled.
   `performance.renderRotationState`.
 - **Railcraft:** Optional. When present, Railcraft hidden heat blocks are
   accepted by beehive kilns. Without Railcraft the check is skipped.
+- **WAILA:** Optional. When present, the WAILA soil body uses the translated
+  stone names. Without WAILA the localization Mixin is skipped.
 
 Shader packs through Angelica/Iris, OptiFine and ShadersMod are detected on a
 best-effort basis for the detailed-block and stair fallback.
@@ -102,9 +104,10 @@ gameplay.playerRenderMatrix
 `gameplay.crucibleHeat` works independently of `gameplay.metalUnits`: turning
 off the metal-unit fixes does not turn off crucible cooling or the melting-point
 check, and turning off `gameplay.crucibleHeat` keeps the metal-unit fixes.
-The jug and bed tooltips are code fixes under `gameplay.tooltips`; the addon's
-language keys are always loaded and feature switches only skip Mixins, so the
-straw help remains visible even when `gameplay.tooltips` is disabled.
+The jug, bed and stone/soil/alloy tooltip localization are code fixes under
+`gameplay.tooltips`; the addon's language keys are always loaded and feature
+switches only skip Mixins, so the straw help remains visible even when
+`gameplay.tooltips` is disabled.
 
 The three client-visual keys are independent: `gameplay.clothingDepth` only
 changes clothing depth, `gameplay.inventoryAvatarLighting` controls the
