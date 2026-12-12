@@ -5,7 +5,7 @@ Crash, stability, data-loss, gameplay, performance and resource fixes for TerraF
 ## Fixes
 
 - Dropped item stacks no longer create ghost copies on the client, so death drops and mob drops appear once.
-- Moving clothing out of a clothing slot now clears the slot on the server, so the item no longer reappears after relogging.
+- Moving clothing out of a clothing slot now clears the slot on the server, so the item no longer reappears after relogging. Shift-clicking clothing from the creative inventory's player tab is replayed on the server, so the main inventory no longer keeps a second copy.
 - Lighting a beehive kiln with fewer than 16 logs, or digging out the block under a lit kiln, no longer causes unbounded recursion and a crash.
 - Railcraft hidden heat blocks are accepted by beehive kilns when Railcraft is installed.
 - Stone under a roof no longer crashes the client renderer, and the stone shows its correct icon.
@@ -121,5 +121,7 @@ Batch 4 adds no NBT keys, packets, blocks, items, recipes or world-format change
 Batch 5 adds no NBT keys, packets, blocks, items, recipes or world-format
 changes. Its three fixes are client render and GL-state changes only; old
 saves load without migration, and no blocks or items are deleted.
+
+The clothing-slot fix now also adds one client-to-server packet that replays a creative-inventory shift-click on the server. It changes no NBT keys, blocks, items or world format; an old save loads unchanged.
 
 No other fix changes saved data.

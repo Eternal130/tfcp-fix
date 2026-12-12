@@ -28,8 +28,9 @@ public final class ToggleRegistry {
                 "Dropped items no longer create ghost copies on the client, so death drops appear once.",
                 mixin("crash.MixinItemCreateEntity")));
         features.add(Feature.of("crash.clothingSlot", "crash",
-                "Clearing a clothing slot no longer leaves a copy of the clothing on the server.",
-                mixin("crash.MixinInventoryPlayerTFC")));
+                "Clearing a clothing slot no longer leaves a copy of the clothing on the server, "
+                        + "and creative-inventory clothing clicks stay in sync with the server.",
+                mixin("crash.MixinInventoryPlayerTFC"), mixin("crash.client.MixinGuiContainerCreativeTFC")));
         features.add(Feature.of("crash.kilnRecursion", "crash",
                 "Beehive kilns with fewer than 16 logs no longer recurse and crash.",
                 mixin("crash.MixinBlockLogPile"), mixin("crash.MixinTELogPile")));

@@ -98,6 +98,7 @@
     "gameplay.MixinBlockBedTooHot"
   ],
   "client": [
+    "crash.client.MixinGuiContainerCreativeTFC",
     "crash.client.MixinGuiKnapping",
     "crash.client.MixinMinecraftPickBlock",
     "crash.client.MixinRenderBlocksWithRotation",
