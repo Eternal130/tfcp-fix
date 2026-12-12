@@ -147,9 +147,11 @@ client looks up, and their Mixins are never applied on a dedicated server. Setti
 `assets=false` skips both. `assets.scrapCanvases` requires
 `gameplay.sewingCanvas`, so disabling the sewing-canvas alpha fix also disables the
 scrap-canvas mapping; `assets.iconFilenames` stays independent. The addon ships no
-copies of TFC+ textures or language files. The jar only adds the straw and drink help
-keys under `assets/tfcpfix/lang`, and a resource pack can still replace the resolved
-textures.
+TFC+ texture copies. It does ship the fixed 0.89.1 `en_US.lang` and `zh_CN.lang`
+under `assets/terrafirmacraftplus/lang`, so the localization fixes apply
+without rebuilding TFC+, and it keeps the straw and drink help keys under
+`assets/tfcpfix/lang`. A resource pack above the addon can still replace languages
+or textures.
 
 Set a category to `false` to skip every feature in it. Set a feature to
 `false` to skip only that feature's Mixins:

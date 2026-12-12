@@ -90,7 +90,7 @@ The resource fixes are client-only. They are enabled by default and can be switc
 - (`assets.iconFilenames`) Coconut shell and solidified glass use the icon files already present in TFC+ 0.89.1 without shipping textures.
 - (`assets.scrapCanvases`) Fur, bear fur and wolf fur scrap canvases reuse the matching material canvas so tiny scraps can be stitched. This feature requires `gameplay.sewingCanvas`; disabling that feature also disables `assets.scrapCanvases`.
 
-The addon ships no copies of TFC+ textures or language files. It only adds the straw and drink help keys under `assets/tfcpfix/lang`, and a resource pack can still replace the resolved textures.
+The addon ships no TFC+ texture copies. It overlays the fixed 0.89.1 `en_US.lang` and `zh_CN.lang` under `assets/terrafirmacraftplus/lang`, so the localization changes apply without rebuilding TFC+, and it keeps the straw and drink help keys under `assets/tfcpfix/lang`. A resource pack can still replace the resolved languages or textures.
 
 ## Requirements
 
@@ -117,7 +117,7 @@ Batch 3B adds two item NBT keys: `TFC_HotFull` on metal molds and `SipsConsumed`
 
 Batch 3C adds no NBT keys, blocks, items or world-format changes. Fuel ordinals 0–31 keep their 0.89.1 meaning; no new enum constants are added. A world written by a version with the six newer trees can contain fuel ordinals 32–37, which map to Mahogany, Acacia, Kapok, Teak, Palm and Douglas Fir profiles respectively; ordinals 38 and above read as a neutral taste instead of an out-of-range value. Old stacked slings and honey buckets are not auto-split; split them manually or craft new ones. Old bears keep their saved size and sex; only newly spawned bears use the corrected roll. Old crops, branches, mud bricks and snow may change on their first update under the corrected rules, but no blocks or items are deleted. The addon's language keys for the straw and drink help are always loaded, so disabling `gameplay.tooltips` only skips the jug and bed Mixins and does not remove the straw help.
 
-Batch 4 adds no NBT keys, packets, blocks, items, recipes or world-format changes. Its icon and canvas mappings are runtime resource lookups that do not touch saved data. No TFC+ textures or language files are copied or replaced; only the addon's two help keys are added. Disabling `gameplay.sewingCanvas` also disables `assets.scrapCanvases`; this is a configuration dependency, not a data migration. Old saves load without migration, and no blocks or items are deleted.
+Batch 4 adds no NBT keys, packets, blocks, items, recipes or world-format changes. Its icon and canvas mappings are runtime resource lookups that do not touch saved data. The addon also overlays the fixed TFC+ `en_US.lang` and `zh_CN.lang` under the TFC+ asset domain; no TFC+ textures are copied, and the language overlay changes no saved data. Disabling `gameplay.sewingCanvas` also disables `assets.scrapCanvases`; this is a configuration dependency, not a data migration. Old saves load without migration, and no blocks or items are deleted.
 
 Batch 5 adds no NBT keys, packets, blocks, items, recipes or world-format
 changes. Its three fixes are client render and GL-state changes only; old

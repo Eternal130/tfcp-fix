@@ -1,0 +1,4469 @@
+#zh_CN
+#本文件为简体中文语言配置文件, 翻译者:hanlie&无为之才&Eternal130。Translated by:hanlie&无为之才&Eternal130
+#原翻译者:crafteverywhere, moshee
+
+# Approved (TFC+) -- sakakiasa=Arthurdes 
+# 已確認，達標準 (TFC+) -- sakakiasa=Arthurdes
+
+# Approved (TFC+) -- Mount2010
+# 看起来达标均了 -- Mount2010 
+
+#If you want to color code the text then I recommend you visit http://www.minecraftwiki.net/wiki/Formatting_codes#Color_codes
+#To create the § symbol which is used for assigning a color to the following text press Alt + 21 on Windows. For other OSes, view the above link.
+#This file needs to be UTF-8 encoded to work with MC 1.7+
+
+generator.TFCDefault=TFC默认生成模式
+generator.TFCFlat=TFC平坦世界(未使用)
+generator.TFCAmplified=TFC放大化世界(未使用)
+generator.TFCLargeBiomes=TFC大型生物群系(未使用)
+generator.TFCPerfFlat=TFC 性能测试超平坦
+
+key.ToolMode=循环工具模式
+key.LockTool=锁定工具位置
+
+effect.bleed=流血
+death.attack.alcohol=%1$s死于酒精中毒
+death.attack.heatStroke=%1$s死于中暑
+death.attack.frostBite=%1$s死于冻伤
+death.attack.wound=%1$s死于创伤
+death.attack.caveIn=%1$s被滚落的圆石压碎了
+
+#==============
+#= Gui config =
+#==============
+# --- General Config File ---
+# ---------------------------
+config.gui.TFCConfig=TFCConfig.cfg
+config.gui.TFCConfig.tooltip=常规项配置文件
+
+config.gui.TFCConfig.general=常规项
+config.gui.TFCConfig.general.tooltip=其他选项
+
+config.gui.TFCConfig.time=时间
+config.gui.TFCConfig.time.tooltip=时间和日历相关选项
+
+config.gui.TFCConfig.fooddecay=食物腐烂
+config.gui.TFCConfig.fooddecay.tooltip=食物腐烂相关选项
+
+config.gui.TFCConfig.caveins=塌方
+config.gui.TFCConfig.caveins.tooltip=塌方相关选项
+
+config.gui.TFCConfig.worldgen=世界生成
+config.gui.TFCConfig.worldgen.tooltip=世界生成选项
+
+config.gui.TFCConfig.crops=作物
+config.gui.TFCConfig.crops.tooltip=作物相关选项
+
+config.gui.TFCConfig.protection=生成保护
+config.gui.TFCConfig.protection.tooltip=生成保护相关选项
+
+config.gui.TFCConfig.player=玩家
+config.gui.TFCConfig.player.tooltip=玩家相关选项
+
+config.gui.TFCConfig.materials=矿物
+config.gui.TFCConfig.materials.tooltip=矿物相关选项
+
+config.gui.TFCConfig.server=服务器
+config.gui.TFCConfig.server.tooltip=仅服务器选项
+
+config.gui.TFCConfig.overworked=淘金资源采尽
+config.gui.TFCConfig.overworked.tooltip=淘金资源采尽检测选项
+
+config.gui.TFCConfig.colors=色彩
+config.gui.TFCConfig.colors.tooltip=游戏中色彩设置
+
+config.gui.TFCConfig.colors.r=红
+config.gui.TFCConfig.colors.g=绿
+config.gui.TFCConfig.colors.b=蓝
+config.gui.TFCConfig.colors.a=透明度
+
+config.gui.TFCConfig.colors.nutrient_a.tooltip=锄头营养模式下表示营养类型A的颜色
+config.gui.TFCConfig.colors.nutrient_b.tooltip=锄头营养模式下表示营养类型B的颜色
+config.gui.TFCConfig.colors.nutrient_c.tooltip=锄头营养模式下表示营养类型C的颜色
+config.gui.TFCConfig.colors.fertilizer.tooltip=锄头营养模式下表示肥料营养的颜色
+config.gui.TFCConfig.colors.anvil.0.tooltip=砧末尾锻造规则颜色
+config.gui.TFCConfig.colors.anvil.1.tooltip=砧倒数第二锻造规则颜色
+config.gui.TFCConfig.colors.anvil.2.tooltip=砧倒数第三锻造规则颜色
+
+# --- Crafting Config File ---
+# ----------------------------
+config.gui.TFCCrafting.conversion=原版转换
+config.gui.TFCCrafting.conversion.tooltip=警告：食物转换是不可逆转的！
+
+config.gui.TFCCrafting.vanilla=原版合成配方
+
+config.gui.TFCCrafting.options=合成选项
+
+#==============
+#= Entities = 
+#==============
+entity.bearTFC.name=熊
+entity.chickenTFC.name=鸡
+entity.jungleFowlTFC.name=原鸡
+entity.cowTFC.name=牛
+entity.animalAngry1=
+entity.animalAngry2=发怒了!
+entity.aurochsTFC.name=原牛
+entity.bisonTFC.name=野牛
+entity.buffaloTFC.name=水牛
+entity.deerTFC.name=鹿
+entity.bassTFC.name=鲈鱼
+entity.troutTFC.name=鳟鱼
+entity.wahooTFC.name=刺鲅
+entity.pollockTFC.name=鳕鱼
+entity.horseTFC.name=马
+entity.donkeyTFC.name=驴
+entity.muleTFC.name=骡子
+entity.zebraTFC.name=斑马
+entity.wildHorseTFC.name=野马
+entity.wildAssTFC.name=野驴
+entity.pheasantTFC.name=野鸡
+entity.pigTFC.name=猪
+entity.boarTFC.name=野猪
+entity.warthogTFC.name=疣猪(非洲野猪)
+entity.peccaryTFC.name=西貒(矛牙野猪)
+entity.sheepTFC.name=绵羊
+entity.mouflonTFC.name=欧洲盘羊
+entity.bighornsheepTFC.name=大角羊
+entity.goatTFC.name=山羊
+entity.sharkTFC.name=礁鲨
+entity.ibexTFC.name=北山羊
+entity.squidTFC.name=乌贼
+entity.wolfTFC.name=狼
+entity.dogTFC.name=狗
+
+entity.blazeTFC.name=烈焰人
+entity.caveSpiderTFC.name=洞穴蜘蛛
+entity.creeperTFC.name=爬行者
+entity.endermanTFC.name=末影人
+entity.ghastTFC.name=恶魂
+entity.irongolemTFC.name=铁傀儡
+entity.pigZombieTFC.name=僵尸猪人
+entity.silverfishTFC.name=蠹虫
+entity.skeletonTFC.name=骷髅
+entity.slimeTFC.name=史莱姆
+entity.spiderTFC.name=蜘蛛
+entity.zombieTFC.name=僵尸
+
+entity.arrowTFC.name=箭
+entity.standTFC.name=盔甲架
+entity.barrel.name=桶
+entity.fallingBlock.name=下落方块
+
+entity.notFamiliar=这只动物跟你还不熟。
+entity.tooWild=这只动物野性太强。
+entity.notFamiliarAngry=你让这只动物生气了！
+entity.pregnant=怀孕的
+entity.male=雄性
+entity.female=雌性
+
+fishingRod.lineTension=鱼线要绷断了！
+fishingRod.lineSnap=鱼线绷断了！
+fishingRod.bite=哇,上钩了！
+fishingRod.gotAway=它跑掉了......
+
+#================
+#= Achievements =
+#================
+achievement.achLooseRock=确凿无疑是块岩石
+achievement.achLooseRock.desc=拾取岩石
+achievement.achTwoKnives=双重麻烦
+achievement.achTwoKnives.desc=一次打制两个石刀刃
+achievement.achSmallOre=无石不翻
+achievement.achSmallOre.desc=找到矿石颗粒
+achievement.achWildVegetable=采集者
+achievement.achWildVegetable.desc=找到野生蔬菜
+achievement.achRutabaga=愚蠢的洋葱......
+achievement.achRutabaga.desc=找到大头菜
+achievement.achQuern=磨盘
+achievement.achQuern.desc=使用磨盘
+achievement.achStoneAge=石器时代！
+achievement.achStoneAge.desc=打制出石制工具进入石器时代
+achievement.achCopperAge=红铜时代！
+achievement.achCopperAge.desc=铸造金属物品进入红铜时代
+achievement.achSaw=木匠
+achievement.achSaw.desc=制造出一把锯子
+achievement.achAnvil=捶打时间
+achievement.achAnvil.desc=制造出石砧
+achievement.achPickaxe=(终于到了)挖矿时间！
+achievement.achPickaxe.desc=制造出一把镐
+achievement.achDiamond=钻-噢,等下,不要啊
+achievement.achDiamond.desc=找到一颗钻石
+achievement.achLimonite=褐-铁-矿！
+achievement.achLimonite.desc=采掘到褐铁矿
+achievement.achBronzeAge=青铜时代
+achievement.achBronzeAge.desc=制造出青铜砧进入青铜时代
+achievement.achIronAge=灰铁时代
+achievement.achIronAge.desc=采掘到铁方坯以进入灰铁时代
+achievement.achPokeCreeper=[鳄鱼先生]史蒂夫·欧文
+achievement.achPokeCreeper.desc=用木棍戳它
+achievement.achBlastFurnace=点火！
+achievement.achBlastFurnace.desc=制造高炉
+achievement.achFireClay=入火
+achievement.achFireClay.desc=制作陶土
+achievement.achCrucible=冶金台
+achievement.achCrucible.desc=制作坩埚
+achievement.achUnknown=哎哟
+achievement.achUnknown.desc=制作一块未知锭
+achievement.achBlackSteel=颜色任你选择
+achievement.achBlackSteel.desc=制作黑钢锭
+achievement.achBlueSteel=名模大间谍的招牌表情
+achievement.achBlueSteel.desc=制作一块蓝钢锭
+achievement.achRedSteel=朱红金属
+achievement.achRedSteel.desc=制作一块红钢锭
+achievement.achBlueBucket=岩浆桶！嚯！
+achievement.achBlueBucket.desc=制作一个蓝钢桶
+achievement.achRedBucket=海啸
+achievement.achRedBucket.desc=制作一个红钢桶
+achievement.achDootDoot=嘟嘟嘟嘟
+achievement.achDootDoot.desc=嘟嘟嘟嘟
+achievement.achPolarExplorer=北极探险家
+achievement.achPolarExplorer.desc=抵达北极
+achievement.achAntiPolarExplorer=南极探险家
+achievement.achAntiPolarExplorer.desc=抵达南极
+achievement.achZelda=碎碎平安!
+achievement.achZelda.desc=那些可怜的罐子
+
+
+#============
+#= Commands =
+#============
+commands.transferTamed.noTamed=范围内无合适动物！
+commands.transferTamed.tooMany=范围内有太多动物！
+commands.transferTamed.wrongOwner=那并不属于你！
+commands.transferTamed.sameTarget=你不能把动物转交给自己！
+commands.transferTamed.display.incoming=%s已将一只动物转交给你！
+commands.transferTamed.display.outgoing=你已将一只动物转交给%s！
+commands.transferTamed.wrongSender=你无法转交动物！
+
+#==========
+#= Fluids =
+#==========
+fluid.freshwater=淡水
+fluid.saltwater=盐水
+fluid.lavatfc=岩浆
+fluid.hotwater=热水
+fluid.beer=啤酒
+fluid.tequila=烈龙舌兰酒
+fluid.cider=苹果酒
+fluid.rum=朗姆酒
+fluid.ryewhiskey=黑麦威士忌
+fluid.sake=清酒
+fluid.vodka=伏特加
+fluid.whiskey=威士忌
+fluid.cornwhiskey=玉米威士忌
+fluid.milk=牛奶
+fluid.milkcurdled=凝乳
+fluid.milkvinegar=奶醋
+fluid.limewater=石灰水
+fluid.tannin=鞣酸
+fluid.vinegar=醋
+fluid.brine=卤水
+fluid.wheatbeer=小麦啤酒
+fluid.cornbeer=玉米啤酒
+fluid.ricebeer=大米啤酒
+fluid.ryebeer=黑麦啤酒
+fluid.wheatwine=小麦酒
+fluid.cornwine=玉米酒
+fluid.ryewine=黑麦酒
+fluid.barleywine=大麦酒
+fluid.potatowine=马铃薯酒
+fluid.shochu=烧酒
+fluid.brandy=白兰地
+fluid.berrybrandy=浆果白兰地
+fluid.barleywhiskey=大麦威士忌
+fluid.ricewhiskey=大米威士忌
+fluid.canewine=甘蔗酒
+fluid.agavewine=龙舌兰酒
+fluid.applejack=苹果白兰地
+
+#========
+#= Food =
+#========
+item.MealGeneric.name=膳食
+item.meal.terrible=难以下咽
+item.meal.poor=寡淡无味
+item.meal.decent=尚可入口
+item.meal.good=美味可口
+item.meal.great=垂涎欲滴
+item.meal.fantastic=回味无穷
+item.Sandwich.name=三明治
+item.Salad.name=沙拉
+item.Soup.name=汤
+item.Sugar.name=砂糖
+item.Sea Weed.name=海藻
+
+#== Grains ==
+item.Barley Bread.name=大麦面包
+item.Corn Bread.name=玉米面包
+item.Oat Bread.name=燕麦面包
+item.Rice Bread.name=大米面包
+item.Rye Bread.name=黑麦面包
+item.Wheat Bread.name=小麦面包
+
+item.Barley Whole.name=大麦
+item.Maize Ear.name=玉米穗
+item.Oat Whole.name=燕麦
+item.Rice Whole.name=稻米
+item.Rye Whole.name=黑麦
+item.Wheat Whole.name=小麦
+
+item.Barley Grain.name=大麦粒
+item.Oat Grain.name=燕麦粒
+item.Rice Grain.name=米粒
+item.Rye Grain.name=黑麦粒
+item.Wheat Grain.name=小麦粒
+
+item.Barley Germ.name=大麦麦芽
+item.Corn Germ.name=玉米麦芽
+item.Rice Germ.name=稻米麦芽
+item.Rye Germ.name=黑麦麦芽
+item.Wheat Germ.name=小麦麦芽
+
+item.Barley Ground.name=大麦粉
+item.Cornmeal Ground.name=玉米粉
+item.Oat Ground.name=燕麦粉
+item.Rice Ground.name=米粉
+item.Rye Ground.name=黑麦粉
+item.Wheat Ground.name=小麦粉
+
+item.Barley Dough.name=大麦面团
+item.Cornmeal Dough.name=玉米面团
+item.Oat Dough.name=燕麦面团
+item.Rice Dough.name=大米面团
+item.Rye Dough.name=黑麦面团
+item.Wheat Dough.name=小麦面团
+
+item.Seeds Barley.name=大麦种子
+item.Seeds Maize.name=玉米种子
+item.Seeds Oat.name=燕麦种子
+item.Seeds Rice.name=稻米种子
+item.Seeds Rye.name=黑麦种子
+item.Seeds Wheat.name=小麦种子
+
+#== Fruit ==
+item.Green Apple.name=青苹果
+item.Red Apple.name=红苹果
+item.Banana.name=香蕉
+item.Cherry.name=樱桃
+item.Lemon.name=柠檬
+item.Olive.name=橄榄
+item.Orange.name=橙子
+item.Peach.name=桃子
+item.Plum.name=李子
+item.Papaya.name=木瓜
+item.Fig.name=无花果
+item.Date.name=椰枣
+item.Coconut.Coconut.name=椰子
+item.CoconutFruit.name=椰子
+item.CoconutMeat.name=椰肉
+item.coconutShell.name=椰子壳
+item.Grapes.name=葡萄
+
+
+item.FruitSapling.Green Apple.name=青苹果树苗
+item.FruitSapling.Red Apple.name=红苹果树苗
+item.FruitSapling.Banana.name=香蕉树苗
+item.FruitSapling.Cherry.name=樱桃树苗
+item.FruitSapling.Lemon.name=柠檬树苗
+item.FruitSapling.Olive.name=橄榄树苗
+item.FruitSapling.Orange.name=橙子树苗
+item.FruitSapling.Peach.name=桃树苗
+item.FruitSapling.Plum.name=李树苗
+item.FruitSapling.Papaya.name=木瓜树苗
+item.FruitSapling.Date.name=椰枣树苗
+item.FruitSapling.Coconut.name=椰子树苗
+item.FruitSapling.Fig.name=无花果树苗
+
+#=== Berry Bushes ===
+tile.BerryBush.Blackberry.name=黑莓灌木
+tile.BerryBush.Blueberry.name=蓝莓灌木
+tile.BerryBush.Bunchberry.name=御膳橘灌木
+tile.BerryBush.Cloudberry.name=云莓灌木
+tile.BerryBush.Cranberry.name=蔓越莓灌木
+tile.BerryBush.Elderberry.name=接骨木
+tile.BerryBush.Gooseberry.name=鹅莓灌木
+tile.BerryBush.Raspberry.name=山莓灌木
+tile.BerryBush.Snowberry.name=雪果灌木
+tile.BerryBush.Strawberry.name=草莓灌木
+tile.BerryBush.Wintergreen.name=冬青灌木
+
+item.Blackberry.name=黑莓
+item.Blueberry.name=蓝莓
+item.Bunchberry.name=御膳橘浆果
+item.Cloudberry.name=云莓
+item.Cranberry.name=蔓越莓
+item.Elderberry.name=接骨木浆果
+item.Gooseberry.name=鹅莓
+item.Raspberry.name=山莓
+item.Snowberry.name=雪果
+item.Strawberry.name=草莓
+item.Wintergreen Berry.name=冬青浆果
+
+item.Blackberry Leaf.name=黑莓叶
+item.Blueberry Leaf.name=蓝莓叶
+item.Bunchberry Leaf.name=御膳橘叶
+item.Cloudberry Leaf.name=云莓叶
+item.Cranberry Leaf.name=蔓越莓叶
+item.Elderberry Leaf.name=接骨木叶
+item.Gooseberry Leaf.name=鹅莓叶
+item.Raspberry Leaf.name=山莓叶
+item.Snowberry Leaf.name=雪果叶
+item.Strawberry Leaf.name=草莓叶
+item.Wintergreen Leaf.name=冬青叶
+
+#== Protein ==
+item.Beef.name=牛肉
+item.Calamari.name=鱿鱼
+item.egg.name=蛋
+item.Fish.name=鱼
+item.Mutton.name=羊肉
+item.Porkchop.name=猪肉
+item.Chicken.name=鸡肉
+item.Venison.name=鹿肉
+item.HorseMeat.name=马肉
+item.Egg Cooked.name=煮鸡蛋
+item.ScallopRaw.name=扇贝
+item.SeastarRaw.name=海星
+item.starfish.dead=海星(失活)
+item.scallop.dead=扇贝(失活)
+
+
+
+item.Soybeans.name=大豆
+item.Seeds Soybean.name=大豆种子
+
+#== Dairy ==
+item.Cheese.name=奶酪
+
+#== Vegetables ==
+item.Green Bell Pepper.name=青色甜椒
+item.Red Bell Pepper.name=红色甜椒
+item.Yellow Bell Pepper.name=黄色甜椒
+item.Cabbage.name=卷心菜
+item.Brown Mushroom.name=棕蘑菇
+item.Red Mushroom.name=红蘑菇
+item.Pumpkin.name=南瓜
+item.Melon.name=西瓜
+item.Pumpkin Shell.name=南瓜壳
+item.Carrot.name=胡萝卜
+item.Garlic.name=大蒜
+item.Greenbeans.name=四季豆
+item.Black-Eyed Peas.name=黑眼豌豆
+item.Onion.name=洋葱
+item.Potato.name=马铃薯
+item.Rutabaga.name=大头菜
+item.Squash.name=西葫芦
+item.Tomato.name=番茄
+
+item.Seeds Pumpkin.name=南瓜种子
+item.Seeds Melon.name=西瓜种子
+item.Seeds Red Bell Pepper.name=红色甜椒种子
+item.Seeds Yellow Bell Pepper.name=黄色甜椒种子
+item.Seeds Cabbage.name=卷心菜种子
+item.Seeds Carrot.name=胡萝卜种子
+item.Seeds Garlic.name=大蒜种子
+item.Seeds Greenbean.name=四季豆种子
+item.Seeds Black-Eyed Peas.name=黑眼豌豆种子
+item.Seeds Onion.name=洋葱种子
+item.Seeds Potato.name=马铃薯种子
+item.Seeds Rutabaga.name=大头菜种子
+item.Seeds Squash.name=西葫芦种子
+item.Seeds Tomato.name=番茄种子
+item.Seeds Grapes.name=葡萄种子
+
+#== Alcohol ==
+item.Glass Bottle.name=空玻璃瓶
+item.Beer.name=啤酒
+item.Wheat Beer.name=小麦啤酒
+item.Corn Beer.name=玉米啤酒
+item.Rice Beer.name=大米啤酒
+item.Rye Beer.name=黑麦啤酒
+item.Wheat Wine.name=小麦酒
+item.Corn Wine.name=玉米酒
+item.Rye Wine.name=黑麦酒
+item.Barley Wine.name=大麦酒
+item.Potato Wine.name=马铃薯酒
+item.Milk.name=牛奶
+item.Shochu.name=烧酒
+item.Brandy.name=白兰地
+item.BerryBrandy.name=浆果白兰地
+item.BarleyWhiskey.name=大麦威士忌
+item.RiceWhiskey.name=大米威士忌
+item.Cane Wine.name=甘蔗酒
+item.Agave Wine.name=龙舌兰酒
+item.Applejack.name=苹果白兰地
+item.Cider.name=苹果酒
+item.Rum.name=朗姆酒
+item.RyeWhiskey.name=黑麦威士忌
+item.Sake.name=清酒
+item.Vodka.name=伏特加
+item.Whiskey.name=威士忌
+item.CornWhiskey.name=玉米威士忌
+item.BerryWine.name=浆果酒
+item.Wine.name=葡萄酒
+item.Grape Juice.name=葡萄汁
+item.Mead.name=蜂蜜酒
+item.FruitWine.name=樱桃酒
+item.FruitBrandy.name=樱桃白兰地
+item.HoneyJack.name=蜂蜜白兰地
+
+
+item.BeerPottery.name=陶瓷壶(啤酒)
+item.Wheat BeerPottery.name=陶瓷壶(小麦啤酒)
+item.Corn BeerPottery.name=陶瓷壶(玉米啤酒)
+item.Rice BeerPottery.name=陶瓷壶(大米啤酒)
+item.Rye BeerPottery.name=陶瓷壶(黑麦啤酒)
+item.Wheat WinePottery.name=陶瓷壶(小麦酒)
+item.Corn WinePottery.name=陶瓷壶(玉米酒)
+item.Rye WinePottery.name=陶瓷壶(黑麦酒)
+item.Barley WinePottery.name=陶瓷壶(大麦酒)
+item.Potato WinePottery.name=陶瓷壶(马铃薯酒)
+item.ShochuPottery.name=陶瓷壶(烧酒)
+item.BrandyPottery.name=陶瓷壶(白兰地)
+item.BerryBrandyPottery.name=陶瓷壶(浆果白兰地)
+item.BarleyWhiskeyPottery.name=陶瓷壶(大麦威士忌)
+item.RiceWhiskeyPottery.name=陶瓷壶(大米威士忌)
+item.Cane WinePottery.name=陶瓷壶(甘蔗酒)
+item.Agave WinePottery.name=陶瓷壶(龙舌兰酒)
+item.ApplejackPottery.name=陶瓷壶(苹果白兰地)
+item.CiderPottery.name=陶瓷壶(苹果酒)
+item.RumPottery.name=陶瓷壶(朗姆酒)
+item.RyeWhiskeyPottery.name=陶瓷壶(黑麦威士忌)
+item.SakePottery.name=陶瓷壶(清酒)
+item.VodkaPottery.name=陶瓷壶(伏特加)
+item.WhiskeyPottery.name=陶瓷壶(威士忌)
+item.CornWhiskeyPottery.name=陶瓷壶(玉米威士忌)
+item.BerryWinePottery.name=陶瓷壶(浆果酒)
+item.WinePottery.name=陶瓷壶(葡萄酒)
+item.Grape JuicePottery.name=陶瓷壶(葡萄汁)
+item.MeadPottery.name=陶瓷壶(蜂蜜酒)
+item.FruitWinePottery.name=陶瓷壶(樱桃酒)
+item.FruitBrandyPottery.name=陶瓷壶(樱桃白兰地)
+item.HoneyJackPottery.name=陶瓷壶(蜂蜜白兰地)
+item.Cane JuicePottery.name=陶瓷壶(甘蔗汁)
+item.Agave JuicePottery.name=陶瓷壶(龙舌兰汁)
+
+item.Cherry JuicePottery.name=陶瓷壶(樱桃汁)
+item.Peach JuicePottery.name=陶瓷壶(桃汁)
+item.Apple JuicePottery.name=陶瓷壶(苹果汁)
+item.Plum JuicePottery.name=陶瓷壶(李子汁)
+item.Orange JuicePottery.name=陶瓷壶(橙汁)
+item.Lemon JuicePottery.name=陶瓷壶(柠檬汁)
+item.Date JuicePottery.name=陶瓷壶(椰枣汁)
+item.CoconutJuicePottery.name=陶瓷壶(椰汁)
+item.Papaya JuicePottery.name=陶瓷壶(木瓜汁)
+item.Fig JuicePottery.name=陶瓷壶(无花果汁)
+item.Berry JuicePottery.name=陶瓷壶(浆果汁)
+item.PlumWinePottery.name=陶瓷壶(李子酒)
+item.PeachWinePottery.name=陶瓷壶(桃子酒)
+item.OrangeWinePottery.name=陶瓷壶(橙子酒)
+item.LemonWinePottery.name=陶瓷壶(柠檬酒)
+item.DateWinePottery.name=陶瓷壶(椰枣酒)
+item.PapayaWinePottery.name=陶瓷壶(木瓜酒)
+item.FigWinePottery.name=陶瓷壶(无花果酒)
+item.PlumBrandyPottery.name=陶瓷壶(李子白兰地)
+item.PeachBrandyPottery.name=陶瓷壶(桃子白兰地)
+item.DateBrandyPottery.name=陶瓷壶(椰枣白兰地)
+item.PapayaBrandyPottery.name=陶瓷壶(木瓜白兰地)
+item.FigBrandyPottery.name=陶瓷壶(无花果白兰地)
+item.OrangeBrandyPottery.name=陶瓷壶(橙子白兰地)
+item.LemonBrandyPottery.name=陶瓷壶(柠檬白兰地)
+item.MilkPottery.name=陶瓷壶(奶)
+
+tile.ResinKnife.name=刀
+item.StickBundle.name=棒束
+item.RopeLadder.name=绳梯
+tile.Rope Ladder.name=绳梯
+
+interact.torchesBurn=火把能点燃方块！当心！
+
+tile.SilverCandle.name=被点亮的银烛台
+tile.Candle.name=被点亮的蜡烛
+tile.BrassCandle.name=被点亮的黄铜烛台
+tile.SterlingSilverCandle.name=被点亮的纯银烛台
+tile.RoseGoldCandle.name=被点亮的玫瑰金烛台
+tile.PewterCandle.name=被点亮的白镴烛台
+tile.GoldCandle.name=被点亮的金烛台
+tile.SilverCandleOff.name=银烛台
+tile.CandleOff.name=蜡烛
+tile.BrassCandleOff.name=黄铜烛台
+tile.SterlingSilverCandleOff.name=纯银烛台
+tile.RoseGoldCandleOff.name=玫瑰金烛台
+tile.PewterCandleOff.name=白镴烛台
+tile.GoldCandleOff.name=金烛台
+
+tile.UnlitPumpkin.name=熄灭的南瓜灯
+
+item.2x Candle Holder Mold.Clay Mold 2x Candle Holder.name=粘土双头烛台模具
+item.3x Candle Holder Mold.Clay Mold 3x Candle Holder.name=粘土三头烛台模具
+item.Candle Holder Mold.Clay Mold Candle Holder.name=粘土烛台模具
+item.2x Candle Holder Mold.Ceramic Mold 2x Candle Holder.name=双头烛台模具
+item.3x Candle Holder Mold.Ceramic Mold 3x Candle Holder.name=三头烛台模具
+item.Candle Holder Mold.Ceramic Mold Candle Holder.name=烛台模具
+item.2x Candle Holder Mold.Ceramic Mold Candle Holder Silver.name=双头烛台模具(银)
+item.3x Candle Holder Mold.Ceramic Mold Candle Holder Gold.name=三头烛台模具(金)
+item.2x Candle Holder Mold.Ceramic Mold Candle Holder Sterling Silver.name=双头烛台模具(纯银)
+item.3x Candle Holder Mold.Ceramic Mold Candle Holder Rose Gold.name=三头烛台模具(玫瑰金)
+item.Candle Holder Mold.Ceramic Mold Candle Holder Brass.name=烛台模具(黄铜)
+item.Candle Holder Mold.Ceramic Mold Candle Holder Pewter.name=烛台模具(白镴)
+item.Brass Candle Holder.name=黄铜烛台
+item.Pewter Candle Holder.name=白镴烛台
+item.Rose Gold Candle Holder.name=玫瑰金烛台
+item.Gold Candle Holder.name=金烛台
+item.Sterling Silver Candle Holder.name=纯银烛台
+item.Silver Candle Holder.name=银烛台
+
+item.Bullet Mold.Clay Mold Bullets.name=粘土弹丸模具
+item.Bullet Mold.Ceramic Mold Bullets.name=陶瓷弹丸模具
+item.Bullet Mold.Ceramic Mold Bullets Lead.name=陶瓷弹丸模具(铅)
+
+item.primitiveSling.name=原始投石索
+item.leatherSling.name=皮革投石索
+item.clothSling.name=布投石索
+
+tile.shrub.name=灌木
+tile.Beehive.name=篮式蜂箱
+tile.WildBeehive.name=蜂巢
+tile.WildTreehive.name=蜂巢
+item.StrawCordage.name=草绳
+
+item.Wooden Bucket Honey.name=木桶(蜂蜜)
+item.Ceramic Bucket Honey.name=陶瓷桶(蜂蜜)
+item.HoneyBowl.HoneyBowlCeramic.name=陶瓷碗(蜂蜜)
+item.HoneyBowl.HoneyBowl.name=碗(蜂蜜)
+item.EmptyHoneycomb.name=空蜂窝
+item.Honeycomb.name=蜂窝
+item.FertileHoneycomb.name=含蛹蜂窝
+
+#===========
+#== Glass ==
+#===========
+item.Soda.name=苏打灰
+item.Lime.name=石灰
+item.Silica.name=二氧化硅
+item.Liquid Soda.name=熔融苏打
+item.Liquid Lime.name=熔融石灰
+item.Liquid Silica.name=熔融二氧化硅
+item.Molten Glass.name=熔融玻璃
+item.Glass.name=玻璃
+
+#===========
+#= Pottery =
+#===========
+item.Clay.Clay.name=粘土
+item.Clay.Fire Clay.name=耐火粘土
+
+item.Clay Tile.Ceramic Tile.name=陶瓷瓦片
+item.Clay Tile.Clay Tile.name=粘土瓦片
+item.Slate Shingle.name=石板瓦
+tile.TileRoof.name=陶瓷屋顶
+tile.SlateRoof.name=板岩屋顶
+tile.CopperRoof.name=铜屋顶
+tile.GreenCopperRoof.name=铜绿屋顶
+tile.TileRoofPeak.name=陶瓷屋顶尖
+tile.SlateRoofPeak.name=板岩屋顶尖
+tile.CopperRoofPeak.name=铜屋顶尖
+tile.GreenCopperRoofPeak.name=铜绿屋顶尖
+tile.ThatchRoofPeak.name=茅草屋顶尖
+tile.SteepTileRoof.name=陶瓷陡屋顶
+tile.SteepSlateRoof.name=板岩陡屋顶
+tile.SteepThatchRoof.name=茅草陡屋顶
+tile.SteepCopperRoof.name=铜陡屋顶
+tile.SteepGreenCopperRoof.name=铜绿陡屋顶
+tile.SteepTileRoofPeak.name=陶瓷陡屋顶尖
+tile.SteepSlateRoofPeak.name=板岩陡屋顶尖
+tile.SteepThatchRoofPeak.name=茅草陡屋顶尖
+tile.SteepCopperRoofPeak.name=铜陡屋顶尖
+tile.SteepGreenCopperRoofPeak.name=铜绿陡屋顶尖
+tile.ShallowTileRoof.name=陶瓷缓屋顶
+tile.ShallowSlateRoof.name=板岩缓屋顶
+tile.ShallowThatchRoof.name=茅草缓屋顶
+tile.ShallowCopperRoof.name=铜缓屋顶
+tile.ShallowGreenCopperRoof.name=铜绿缓屋顶
+tile.ShallowTileRoofPeak.name=陶瓷缓屋顶尖
+tile.ShallowSlateRoofPeak.name=板岩缓屋顶尖
+tile.ShallowThatchRoofPeak.name=茅草缓屋顶尖
+tile.ShallowCopperRoofPeak.name=铜缓屋顶尖
+tile.ShallowGreenCopperRoofPeak.name=铜绿缓屋顶尖
+
+item.AmmoniumChlorideBall.name=氯化铵棉球
+item.Powder.Ammonium Chloride Powder.name=氯化铵粉
+tile.Salammoniac.name=氯化铵
+
+tile.Wattle Wall.name=编条篱笆墙
+tile.Wattle and Daub.name=抹泥篱笆墙
+
+item.Flat Clay.clay flat light.name=压平的浅色粘土
+item.Flat Clay.clay flat dark.name=压平的深色粘土
+item.Flat Clay.clay flat fire.name=压平的耐火粘土
+item.Flat Clay.clay flat dark fire.name=压平的深色耐火粘土
+
+item.Jug.Clay Jug.name=粘土壶
+item.Jug.Ceramic Jug.name=陶瓷壶
+item.Jug.Water Jug.name=陶瓷壶(水)
+item.Water BottlePottery.name=陶瓷壶(水)
+
+item.Pot.Clay Pot.name=粘土罐
+item.Pot.Ceramic Pot.name=陶瓷罐
+
+item.Mud.name=泥浆
+item.Unfired Clay Bucket.Clay Bucket Unfired.name=粘土桶
+item.Ceramic Bucket Empty.name=陶瓷桶
+item.Ceramic Bucket Water.name=陶瓷桶(淡水)
+item.Ceramic Bucket Salt Water.name=陶瓷桶(盐水)
+item.Ceramic Bucket Milk.name=陶瓷桶(牛奶)
+item.Ceramic Bucket Vinegar.name=陶瓷桶(醋)
+item.Ceramic Bucket Gypsum.name=熟石膏(固态)
+item.Ceramic Bucket Plaster.name=熟石膏(液态)
+item.Ceramic Bucket Pitch.name=陶瓷桶(沥青)
+item.Wooden Bucket Pitch.name=木桶(沥青)
+
+item.Small Vessel.Clay Vessel.name=粘土小缸
+item.Small Vessel.Ceramic Vessel.name=陶瓷小缸
+
+item.Burlap Sack.Burlap Sack.name=粗麻布袋
+
+item.Large Vessel.Clay Vessel [Large].name=粘土大缸
+item.Large Vessel.Ceramic Vessel [Large].name=大缸
+
+item.Mold.Clay Mold.name=粘土模具
+item.Mold.Ceramic Mold.name=陶瓷模具
+
+item.Blowpipe.Clay Blowpipe.name=粘土吹管
+item.Blowpipe.Ceramic Blowpipe.name=吹管
+item.Blowpipe.Ceramic Blowpipe Glass.name=吹管(玻璃)
+
+item.Sheet Mold.Clay Mold Sheet.name=粘土板模具
+item.Sheet Mold.Ceramic Mold Sheet.name=板模具
+item.Sheet Mold.Ceramic Mold Sheet Copper.name=板模具(铜)
+item.Sheet Mold.Ceramic Mold Sheet Bronze.name=板模具(青铜)
+item.Sheet Mold.Ceramic Mold Sheet Black Bronze.name=板模具(黑青铜)
+item.Sheet Mold.Ceramic Mold Sheet Bismuth Bronze.name=板模具(铋青铜)
+item.Sheet Mold.Ceramic Mold Sheet Glass.name=板模具(玻璃)
+
+item.Axe Mold.Clay Mold Axe.name=粘土斧刃模具
+item.Axe Mold.Ceramic Mold Axe.name=斧刃模具
+item.Axe Mold.Ceramic Mold Axe Copper.name=斧刃模具(铜)
+item.Axe Mold.Ceramic Mold Axe Bronze.name=斧刃模具(青铜)
+item.Axe Mold.Ceramic Mold Axe Black Bronze.name=斧刃模具(黑青铜)
+item.Axe Mold.Ceramic Mold Axe Bismuth Bronze.name=斧刃模具(铋青铜)
+
+item.Chisel Mold.Clay Mold Chisel.name=粘土凿子头模具
+item.Chisel Mold.Ceramic Mold Chisel.name=凿子头模具
+item.Chisel Mold.Ceramic Mold Chisel Copper.name=凿子头模具(铜)
+item.Chisel Mold.Ceramic Mold Chisel Bronze.name=凿子头模具(青铜)
+item.Chisel Mold.Ceramic Mold Chisel Black Bronze.name=凿子头模具(黑青铜)
+item.Chisel Mold.Ceramic Mold Chisel Bismuth Bronze.name=凿子头模具(铋青铜)
+
+item.Hammer Mold.Clay Mold Hammer.name=粘土锤头模具
+item.Hammer Mold.Ceramic Mold Hammer.name=锤头模具
+item.Hammer Mold.Ceramic Mold Hammer Copper.name=锤头模具(铜)
+item.Hammer Mold.Ceramic Mold Hammer Bronze.name=锤头模具(青铜)
+item.Hammer Mold.Ceramic Mold Hammer Black Bronze.name=锤头模具(黑青铜)
+item.Hammer Mold.Ceramic Mold Hammer Bismuth Bronze.name=锤头模具(铋青铜)
+
+item.Hoe Mold.Clay Mold Hoe.name=粘土锄头模具
+item.Hoe Mold.Ceramic Mold Hoe.name=锄头模具
+item.Hoe Mold.Ceramic Mold Hoe Copper.name=锄头模具(铜)
+item.Hoe Mold.Ceramic Mold Hoe Bronze.name=锄头模具(青铜)
+item.Hoe Mold.Ceramic Mold Hoe Black Bronze.name=锄头模具(黑青铜)
+item.Hoe Mold.Ceramic Mold Hoe Bismuth Bronze.name=锄头模具(铋青铜)
+
+item.Knife Mold.Clay Mold Knife.name=粘土刀刃模具
+item.Knife Mold.Ceramic Mold Knife.name=刀刃模具
+item.Knife Mold.Ceramic Mold Knife Copper.name=刀刃模具(铜)
+item.Knife Mold.Ceramic Mold Knife Bronze.name=刀刃模具(青铜)
+item.Knife Mold.Ceramic Mold Knife Black Bronze.name=刀刃模具(黑青铜)
+item.Knife Mold.Ceramic Mold Knife Bismuth Bronze.name=刀刃模具(铋青铜)
+
+item.Javelin Mold.Clay Mold Javelin.name=粘土标枪头模具
+item.Javelin Mold.Ceramic Mold Javelin.name=标枪头模具
+item.Javelin Mold.Ceramic Mold Javelin Copper.name=标枪头模具(铜)
+item.Javelin Mold.Ceramic Mold Javelin Bronze.name=标枪头模具(青铜)
+item.Javelin Mold.Ceramic Mold Javelin Black Bronze.name=标枪头模具(黑青铜)
+item.Javelin Mold.Ceramic Mold Javelin Bismuth Bronze.name=标枪头模具(铋青铜)
+
+item.Mace Mold.Clay Mold Mace.name=粘土槌头模具
+item.Mace Mold.Ceramic Mold Mace.name=槌头模具
+item.Mace Mold.Ceramic Mold Mace Copper.name=槌头模具(铜)
+item.Mace Mold.Ceramic Mold Mace Bronze.name=槌头模具(青铜)
+item.Mace Mold.Ceramic Mold Mace Black Bronze.name=槌头模具(黑青铜)
+item.Mace Mold.Ceramic Mold Mace Bismuth Bronze.name=槌头模具(铋青铜)
+
+item.Pick Mold.Clay Mold Pick.name=粘土镐头模具
+item.Pick Mold.Ceramic Mold Pick.name=镐头模具
+item.Pick Mold.Ceramic Mold Pick Copper.name=镐头模具(铜)
+item.Pick Mold.Ceramic Mold Pick Bronze.name=镐头模具(青铜)
+item.Pick Mold.Ceramic Mold Pick Black Bronze.name=镐头模具(黑青铜)
+item.Pick Mold.Ceramic Mold Pick Bismuth Bronze.name=镐头模具(铋青铜)
+
+item.ProPick Mold.Clay Mold ProPick.name=粘土勘矿镐头模具
+item.ProPick Mold.Ceramic Mold ProPick.name=勘矿镐头模具
+item.ProPick Mold.Ceramic Mold ProPick Copper.name=勘矿镐头模具(铜)
+item.ProPick Mold.Ceramic Mold ProPick Bronze.name=勘矿镐头模具(青铜)
+item.ProPick Mold.Ceramic Mold ProPick Black Bronze.name=勘矿镐头模具(黑青铜)
+item.ProPick Mold.Ceramic Mold ProPick Bismuth Bronze.name=勘矿镐头模具(铋青铜)
+
+item.Trowel Mold.Clay Mold Trowel.name=粘土抹子板模具
+item.Trowel Mold.Ceramic Mold Trowel.name=抹子板模具
+item.Trowel Mold.Ceramic Mold Trowel Copper.name=抹子板模具(铜)
+item.Trowel Mold.Ceramic Mold Trowel Bronze.name=抹子板模具(青铜)
+item.Trowel Mold.Ceramic Mold Trowel Black Bronze.name=抹子板模具(黑青铜)
+item.Trowel Mold.Ceramic Mold Trowel Bismuth Bronze.name=抹子板模具(铋青铜)
+
+item.Saw Mold.Clay Mold Saw.name=粘土锯片模具
+item.Saw Mold.Ceramic Mold Saw.name=锯片模具
+item.Saw Mold.Ceramic Mold Saw Copper.name=锯片模具(铜)
+item.Saw Mold.Ceramic Mold Saw Bronze.name=锯片模具(青铜)
+item.Saw Mold.Ceramic Mold Saw Black Bronze.name=锯片模具(黑青铜)
+item.Saw Mold.Ceramic Mold Saw Bismuth Bronze.name=锯片模具(铋青铜)
+
+item.Scythe Mold.Clay Mold Scythe.name=粘土镰刀头模具
+item.Scythe Mold.Ceramic Mold Scythe.name=镰刀头模具
+item.Scythe Mold.Ceramic Mold Scythe Copper.name=镰刀头模具(铜)
+item.Scythe Mold.Ceramic Mold Scythe Bronze.name=镰刀头模具(青铜)
+item.Scythe Mold.Ceramic Mold Scythe Black Bronze.name=镰刀头模具(黑青铜)
+item.Scythe Mold.Ceramic Mold Scythe Bismuth Bronze.name=镰刀头模具(铋青铜)
+
+item.Shovel Mold.Clay Mold Shovel.name=粘土铲头模具
+item.Shovel Mold.Ceramic Mold Shovel.name=铲头模具
+item.Shovel Mold.Ceramic Mold Shovel Copper.name=铲头模具(铜)
+item.Shovel Mold.Ceramic Mold Shovel Bronze.name=铲头模具(青铜)
+item.Shovel Mold.Ceramic Mold Shovel Black Bronze.name=铲头模具(黑青铜)
+item.Shovel Mold.Ceramic Mold Shovel Bismuth Bronze.name=铲头模具(铋青铜)
+
+item.Sword Mold.Clay Mold Sword.name=粘土剑刃模具
+item.Sword Mold.Ceramic Mold Sword.name=剑刃模具
+item.Sword Mold.Ceramic Mold Sword Copper.name=剑刃模具(铜)
+item.Sword Mold.Ceramic Mold Sword Bronze.name=剑刃模具(青铜)
+item.Sword Mold.Ceramic Mold Sword Black Bronze.name=剑刃模具(黑青铜)
+item.Sword Mold.Ceramic Mold Sword Bismuth Bronze.name=剑刃模具(铋青铜)
+
+item.Spindle.name=纺锤
+item.Spindle Head.Clay Spindle.name=粘土纺锤
+item.Spindle Head.Spindle Head.name=纺锤头
+
+item.Fire Brick.Fire Brick.name=耐火砖
+item.Fire Brick.Clay Fire Brick.name=耐火粘土砖
+tile.FireBrick.name=耐火砖方块
+item.Brick.Brick.name=砖
+item.Brick.Clay Brick.name=粘土砖
+tile.Brick.name=砖块
+tile.Brick Chimney.Brick.name=砖制烟囱
+tile.Pottery.name=陶器
+
+item.ClayBowl.Ceramic Bowl.name=陶瓷碗
+item.ClayBowl.Bowl.name=碗
+item.ClayBowl.Clay Bowl.name=粘土碗
+
+#= Gems =
+item.rupee=卢比
+item.rupeeLore=这不是绿宝石吗...?
+item.Agate.Chipped.name=破裂的玛瑙
+item.Amethyst.Chipped.name=破裂的紫晶
+item.Beryl.Chipped.name=破裂的绿柱石
+item.Diamond.Chipped.name=破裂的钻石
+item.Emerald.Chipped.name=破裂的绿宝石
+item.Garnet.Chipped.name=破裂的石榴石
+item.Jade.Chipped.name=破裂的翡翠
+item.Jasper.Chipped.name=破裂的碧玉
+item.Opal.Chipped.name=破裂的蛋白石
+item.Ruby.Chipped.name=破裂的红宝石
+item.Sapphire.Chipped.name=破裂的蓝宝石
+item.Topaz.Chipped.name=破裂的黄玉
+item.Tourmaline.Chipped.name=破裂的碧玺
+
+item.Agate.Flawed.name=微瑕的玛瑙
+item.Amethyst.Flawed.name=微瑕的紫晶
+item.Beryl.Flawed.name=微瑕的绿柱石
+item.Diamond.Flawed.name=微瑕的钻石
+item.Emerald.Flawed.name=微瑕的绿宝石
+item.Garnet.Flawed.name=微瑕的石榴石
+item.Jade.Flawed.name=微瑕的翡翠
+item.Jasper.Flawed.name=微瑕的碧玉
+item.Opal.Flawed.name=微瑕的蛋白石
+item.Ruby.Flawed.name=微瑕的红宝石
+item.Sapphire.Flawed.name=微瑕的蓝宝石
+item.Topaz.Flawed.name=微瑕的黄玉
+item.Tourmaline.Flawed.name=微瑕的碧玺
+
+item.Agate.Normal.name=玛瑙
+item.Amethyst.Normal.name=紫晶
+item.Beryl.Normal.name=绿柱石
+item.Diamond.Normal.name=钻石
+item.Emerald.Normal.name=绿宝石
+item.Garnet.Normal.name=石榴石
+item.Jade.Normal.name=翡翠
+item.Jasper.Normal.name=碧玉
+item.Opal.Normal.name=蛋白石
+item.Ruby.Normal.name=红宝石
+item.Sapphire.Normal.name=蓝宝石
+item.Topaz.Normal.name=黄玉
+item.Tourmaline.Normal.name=碧玺
+
+item.Agate.Flawless.name=无瑕的玛瑙
+item.Amethyst.Flawless.name=无瑕的紫晶
+item.Beryl.Flawless.name=无瑕的绿柱石
+item.Diamond.Flawless.name=无瑕的钻石
+item.Emerald.Flawless.name=无瑕的绿宝石
+item.Garnet.Flawless.name=无瑕的石榴石
+item.Jade.Flawless.name=无瑕的翡翠
+item.Jasper.Flawless.name=无瑕的碧玉
+item.Opal.Flawless.name=无瑕的蛋白石
+item.Ruby.Flawless.name=无瑕的红宝石
+item.Sapphire.Flawless.name=无瑕的蓝宝石
+item.Topaz.Flawless.name=无瑕的黄玉
+item.Tourmaline.Flawless.name=无瑕的碧玺
+
+item.Agate.Exquisite.name=精美的玛瑙
+item.Amethyst.Exquisite.name=精美的紫晶
+item.Beryl.Exquisite.name=精美的绿柱石
+item.Diamond.Exquisite.name=精美的钻石
+item.Emerald.Exquisite.name=精美的绿宝石
+item.Garnet.Exquisite.name=精美的石榴石
+item.Jade.Exquisite.name=精美的翡翠
+item.Jasper.Exquisite.name=精美的碧玉
+item.Opal.Exquisite.name=精美的蛋白石
+item.Ruby.Exquisite.name=精美的红宝石
+item.Sapphire.Exquisite.name=精美的蓝宝石
+item.Topaz.Exquisite.name=精美的黄玉
+item.Tourmaline.Exquisite.name=精美的碧玺
+
+#===========
+#= Powders =
+#===========
+item.dyePowder.black.name=墨囊
+item.dyePowder.blue.name=青金石
+item.dyePowder.brown.name=可可豆
+item.dyePowder.cyan.name=青色颜料
+item.dyePowder.gray.name=灰色颜料
+item.dyePowder.green.name=绿色颜料
+item.dyePowder.lightBlue.name=淡蓝色颜料
+item.dyePowder.lime.name=黄绿色颜料
+item.dyePowder.magenta.name=品红色颜料
+item.dyePowder.orange.name=橙色颜料
+item.dyePowder.pink.name=粉色颜料
+item.dyePowder.purple.name=紫色颜料
+item.dyePowder.red.name=红色颜料
+item.dyePowder.silver.name=淡灰色颜料
+item.dyePowder.white.name=骨粉
+item.dyePowder.yellow.name=黄色颜料
+
+item.Coke.name=焦炭
+item.Powder.Flux.name=助焊剂
+item.Powder.Graphite Powder.name=石墨粉
+item.Powder.Hematite Powder.name=赤铁矿粉
+item.Powder.Kaolinite Powder.name=高岭石粉
+item.Powder.Lapis Lazuli Powder.name=青金石粉
+item.Powder.Limonite Powder.name=褐铁矿粉
+item.Powder.Malachite Powder.name=孔雀石粉
+item.Powder.Salt.name=盐
+item.Powder.Saltpeter Powder.name=硝石粉
+item.Powder.Sulfur Powder.name=硫磺粉
+item.Powder.Plaster.name=熟石膏粉
+item.Powder.Gypsum.name=石膏粉
+item.Powder.Sylvite.name=钾盐粉
+
+#=========
+#= Stone =
+#=========
+#== Stone Items ==
+item.LooseRock.Andesite.name=安山岩
+item.LooseRock.Basalt.name=玄武岩
+item.LooseRock.Chalk.name=白垩岩
+item.LooseRock.Chert.name=角岩
+item.LooseRock.Claystone.name=粘土岩
+item.LooseRock.Conglomerate.name=砾岩
+item.LooseRock.Sandstone.name=砂岩
+item.LooseRock.Dacite.name=英安岩
+item.LooseRock.Diorite.name=闪长岩
+item.LooseRock.Dolomite.name=白云岩
+item.LooseRock.Gabbro.name=辉长岩
+item.LooseRock.Gneiss.name=片麻岩
+item.LooseRock.Granite.name=花岗岩
+item.LooseRock.Limestone.name=石灰岩
+item.LooseRock.Marble.name=大理石
+item.LooseRock.Phyllite.name=千枚岩
+item.LooseRock.Quartzite.name=硅岩
+item.LooseRock.Rhyolite.name=流纹岩
+item.LooseRock.Rock Salt.name=盐岩
+item.LooseRock.Schist.name=片岩
+item.LooseRock.Shale.name=页岩
+item.LooseRock.Slate.name=板岩
+
+item.ItemStoneBrick.Andesite.name=安山岩砖
+item.ItemStoneBrick.Basalt.name=玄武岩砖
+item.ItemStoneBrick.Chalk.name=白垩岩砖
+item.ItemStoneBrick.Chert.name=角岩砖
+item.ItemStoneBrick.Claystone.name=粘土岩砖
+item.ItemStoneBrick.Conglomerate.name=砾岩砖
+item.ItemStoneBrick.Sandstone.name=砂岩砖
+item.ItemStoneBrick.Dacite.name=英安岩砖
+item.ItemStoneBrick.Diorite.name=闪长岩砖
+item.ItemStoneBrick.Dolomite.name=白云岩砖
+item.ItemStoneBrick.Gabbro.name=辉长岩砖
+item.ItemStoneBrick.Gneiss.name=片麻岩砖
+item.ItemStoneBrick.Granite.name=花岗岩砖
+item.ItemStoneBrick.Limestone.name=石灰岩砖
+item.ItemStoneBrick.Marble.name=大理石砖
+item.ItemStoneBrick.Phyllite.name=千枚岩砖
+item.ItemStoneBrick.Quartzite.name=硅岩砖
+item.ItemStoneBrick.Rhyolite.name=流纹岩砖
+item.ItemStoneBrick.Rock Salt.name=盐岩砖
+item.ItemStoneBrick.Schist.name=片岩砖
+item.ItemStoneBrick.Shale.name=页岩砖
+item.ItemStoneBrick.Slate.name=板岩砖
+
+item.FlatRock.Andesite.name=安山岩
+item.FlatRock.Basalt.name=玄武岩
+item.FlatRock.Chalk.name=白垩岩
+item.FlatRock.Chert.name=角岩
+item.FlatRock.Claystone.name=粘土岩
+item.FlatRock.Conglomerate.name=砾岩
+item.FlatRock.Sandstone.name=砂岩
+item.FlatRock.Dacite.name=英安岩
+item.FlatRock.Diorite.name=闪长岩
+item.FlatRock.Dolomite.name=白云岩
+item.FlatRock.Gabbro.name=辉长岩
+item.FlatRock.Gneiss.name=片麻岩
+item.FlatRock.Granite.name=花岗岩
+item.FlatRock.Limestone.name=石灰岩
+item.FlatRock.Marble.name=大理石
+item.FlatRock.Phyllite.name=千枚岩
+item.FlatRock.Quartzite.name=硅岩
+item.FlatRock.Rhyolite.name=流纹岩
+item.FlatRock.Rock Salt.name=盐岩
+item.FlatRock.Schist.name=片岩
+item.FlatRock.Shale.name=页岩
+item.FlatRock.Slate=板岩
+
+#== Stone Blocks ==
+tile.StoneHopper.Andesite.name=安山岩漏斗
+tile.StoneHopper.Basalt.name=玄武岩漏斗
+tile.StoneHopper.Chalk.name=白垩岩漏斗
+tile.StoneHopper.Chert.name=角岩漏斗
+tile.StoneHopper.Claystone.name=粘土岩漏斗
+tile.StoneHopper.Conglomerate.name=砾岩漏斗
+tile.StoneHopper.Sandstone.name=砂岩漏斗
+tile.StoneHopper.Dacite.name=英安岩漏斗
+tile.StoneHopper.Diorite.name=闪长岩漏斗
+tile.StoneHopper.Dolomite.name=白云岩漏斗
+tile.StoneHopper.Gabbro.name=辉长岩漏斗
+tile.StoneHopper.Gneiss.name=片麻岩漏斗
+tile.StoneHopper.Granite.name=花岗岩漏斗
+tile.StoneHopper.Limestone.name=石灰岩漏斗
+tile.StoneHopper.Marble.name=大理石漏斗
+tile.StoneHopper.Phyllite.name=千枚岩漏斗
+tile.StoneHopper.Quartzite.name=硅岩漏斗
+tile.StoneHopper.Rhyolite.name=流纹岩漏斗
+tile.StoneHopper.Rock Salt.name=盐岩漏斗
+tile.StoneHopper.Schist.name=片岩漏斗
+tile.StoneHopper.Shale.name=页岩漏斗
+tile.StoneHopper.Slate.name=板岩漏斗
+
+tile.WallCobble.Andesite.name=安山岩圆石墙
+tile.WallCobble.Basalt.name=玄武岩圆石墙
+tile.WallCobble.Chalk.name=白垩岩圆石墙
+tile.WallCobble.Chert.name=角岩圆石墙
+tile.WallCobble.Claystone.name=粘土岩圆石墙
+tile.WallCobble.Conglomerate.name=砾岩圆石墙
+tile.WallCobble.Sandstone.name=砂岩圆石墙
+tile.WallCobble.Dacite.name=英安岩圆石墙
+tile.WallCobble.Diorite.name=闪长岩圆石墙
+tile.WallCobble.Dolomite.name=白云岩圆石墙
+tile.WallCobble.Gabbro.name=辉长岩圆石墙
+tile.WallCobble.Gneiss.name=片麻岩圆石墙
+tile.WallCobble.Granite.name=花岗岩圆石墙
+tile.WallCobble.Limestone.name=石灰岩圆石墙
+tile.WallCobble.Marble.name=大理石圆石墙
+tile.WallCobble.Phyllite.name=千枚岩圆石墙
+tile.WallCobble.Quartzite.name=硅岩圆石墙
+tile.WallCobble.Rhyolite.name=流纹岩圆石墙
+tile.WallCobble.Rock Salt.name=盐岩圆石墙
+tile.WallCobble.Schist.name=片岩圆石墙
+tile.WallCobble.Shale.name=页岩圆石墙
+tile.WallCobble.Slate.name=板岩圆石墙
+
+tile.WallRaw.Andesite.name=安山岩墙
+tile.WallRaw.Basalt.name=玄武岩墙
+tile.WallRaw.Chalk.name=白垩岩墙
+tile.WallRaw.Chert.name=角岩墙
+tile.WallRaw.Claystone.name=粘土岩墙
+tile.WallRaw.Conglomerate.name=砾岩墙
+tile.WallRaw.Sandstone.name=砂岩墙
+tile.WallRaw.Dacite.name=英安岩墙
+tile.WallRaw.Diorite.name=闪长岩墙
+tile.WallRaw.Dolomite.name=白云岩墙
+tile.WallRaw.Gabbro.name=辉长岩墙
+tile.WallRaw.Gneiss.name=片麻岩墙
+tile.WallRaw.Granite.name=花岗岩墙
+tile.WallRaw.Limestone.name=石灰岩墙
+tile.WallRaw.Marble.name=大理石墙
+tile.WallRaw.Phyllite.name=千枚岩墙
+tile.WallRaw.Quartzite.name=硅岩墙
+tile.WallRaw.Rhyolite.name=流纹岩墙
+tile.WallRaw.Rock Salt.name=盐岩墙
+tile.WallRaw.Schist.name=片岩墙
+tile.WallRaw.Shale.name=页岩墙
+tile.WallRaw.Slate.name=板岩墙
+
+tile.WallBrick.Andesite.name=安山岩砖墙
+tile.WallBrick.Basalt.name=玄武岩砖墙
+tile.WallBrick.Chalk.name=白垩岩砖墙
+tile.WallBrick.Chert.name=角岩砖墙
+tile.WallBrick.Claystone.name=粘土岩砖墙
+tile.WallBrick.Conglomerate.name=砾岩砖墙
+tile.WallBrick.Sandstone.name=砂岩砖墙
+tile.WallBrick.Dacite.name=英安岩砖墙
+tile.WallBrick.Diorite.name=闪长岩砖墙
+tile.WallBrick.Dolomite.name=白云岩砖墙
+tile.WallBrick.Gabbro.name=辉长岩砖墙
+tile.WallBrick.Gneiss.name=片麻岩砖墙
+tile.WallBrick.Granite.name=花岗岩砖墙
+tile.WallBrick.Limestone.name=石灰岩砖墙
+tile.WallBrick.Marble.name=大理石砖墙
+tile.WallBrick.Phyllite.name=千枚岩砖墙
+tile.WallBrick.Quartzite.name=硅岩砖墙
+tile.WallBrick.Rhyolite.name=流纹岩砖墙
+tile.WallBrick.Rock Salt.name=盐岩砖墙
+tile.WallBrick.Schist.name=片岩砖墙
+tile.WallBrick.Shale.name=页岩砖墙
+tile.WallBrick.Slate.name=板岩砖墙
+
+tile.WallSmooth.Andesite.name=光滑安山岩墙
+tile.WallSmooth.Basalt.name=光滑玄武岩墙
+tile.WallSmooth.Chalk.name=光滑白垩岩墙
+tile.WallSmooth.Chert.name=光滑角岩墙
+tile.WallSmooth.Claystone.name=光滑粘土岩墙
+tile.WallSmooth.Conglomerate.name=光滑砾岩墙
+tile.WallSmooth.Sandstone.name=光滑砂岩墙
+tile.WallSmooth.Dacite.name=光滑英安岩墙
+tile.WallSmooth.Diorite.name=光滑闪长岩墙
+tile.WallSmooth.Dolomite.name=光滑白云岩墙
+tile.WallSmooth.Gabbro.name=光滑辉长岩墙
+tile.WallSmooth.Gneiss.name=光滑片麻岩墙
+tile.WallSmooth.Granite.name=光滑花岗岩墙
+tile.WallSmooth.Limestone.name=光滑石灰岩墙
+tile.WallSmooth.Marble.name=光滑大理石墙
+tile.WallSmooth.Phyllite.name=光滑千枚岩墙
+tile.WallSmooth.Quartzite.name=光滑硅岩墙
+tile.WallSmooth.Rhyolite.name=光滑流纹岩墙
+tile.WallSmooth.Rock Salt.name=光滑盐岩墙
+tile.WallSmooth.Schist.name=光滑片岩墙
+tile.WallSmooth.Shale.name=光滑页岩墙
+tile.WallSmooth.Slate.name=光滑板岩墙
+
+tile.IgExRock.Andesite.name=安山岩
+tile.IgExRock.Basalt.name=玄武岩
+tile.SedRock.Chalk.name=白垩岩
+tile.SedRock.Chert.name=角岩
+tile.SedRock.Claystone.name=粘土岩
+tile.SedRock.Conglomerate.name=砾岩
+tile.SedRock.Sandstone.name=砂岩
+tile.IgExRock.Dacite.name=英安岩
+tile.IgInRock.Diorite.name=闪长岩
+tile.SedRock.Dolomite.name=白云岩
+tile.IgInRock.Gabbro.name=辉长岩
+tile.MMRock.Gneiss.name=片麻岩
+tile.IgInRock.Granite.name=花岗岩
+tile.SedRock.Limestone.name=石灰岩
+tile.MMRock.Marble.name=大理石
+tile.MMRock.Phyllite.name=千枚岩
+tile.MMRock.Quartzite.name=硅岩
+tile.IgExRock.Rhyolite.name=流纹岩
+tile.SedRock.Rock Salt.name=盐岩
+tile.MMRock.Schist.name=片岩
+tile.SedRock.Shale.name=页岩
+tile.MMRock.Slate.name=板岩
+
+tile.IgExRockCobble.Andesite.name=安山岩圆石
+tile.IgExRockCobble.Basalt.name=玄武岩圆石
+tile.SedRockCobble.Chalk.name=白垩岩圆石
+tile.SedRockCobble.Chert.name=角岩圆石
+tile.SedRockCobble.Claystone.name=粘土岩圆石
+tile.SedRockCobble.Conglomerate.name=砾岩圆石
+tile.SedRockCobble.Sandstone.name=砂岩圆石
+tile.IgExRockCobble.Dacite.name=英安岩圆石
+tile.IgInRockCobble.Diorite.name=闪长岩圆石
+tile.SedRockCobble.Dolomite.name=白云岩圆石
+tile.IgInRockCobble.Gabbro.name=辉长岩圆石
+tile.MMRockCobble.Gneiss.name=片麻岩圆石
+tile.IgInRockCobble.Granite.name=花岗岩圆石
+tile.SedRockCobble.Limestone.name=石灰岩圆石
+tile.MMRockCobble.Marble.name=大理石圆石
+tile.MMRockCobble.Phyllite.name=千枚岩圆石
+tile.MMRockCobble.Quartzite.name=硅岩圆石
+tile.IgExRockCobble.Rhyolite.name=流纹岩圆石
+tile.SedRockCobble.Rock Salt.name=盐岩圆石
+tile.MMRockCobble.Schist.name=片岩圆石
+tile.SedRockCobble.Shale.name=页岩圆石
+tile.MMRockCobble.Slate.name=板岩圆石
+
+tile.IgExRockSmooth.Andesite.name=光滑安山岩
+tile.IgExRockSmooth.Basalt.name=光滑玄武岩
+tile.SedRockSmooth.Chalk.name=光滑白垩岩
+tile.SedRockSmooth.Chert.name=光滑角岩
+tile.SedRockSmooth.Claystone.name=光滑粘土岩
+tile.SedRockSmooth.Conglomerate.name=光滑砾岩
+tile.SedRockSmooth.Sandstone.name=光滑砂岩
+tile.IgExRockSmooth.Dacite.name=光滑英安岩
+tile.IgInRockSmooth.Diorite.name=光滑闪长岩
+tile.SedRockSmooth.Dolomite.name=光滑白云岩
+tile.IgInRockSmooth.Gabbro.name=光滑辉长岩
+tile.MMRockSmooth.Gneiss.name=光滑片麻岩
+tile.IgInRockSmooth.Granite.name=光滑花岗岩
+tile.SedRockSmooth.Limestone.name=光滑石灰岩
+tile.MMRockSmooth.Marble.name=光滑大理石
+tile.MMRockSmooth.Phyllite.name=光滑千枚岩
+tile.MMRockSmooth.Quartzite.name=光滑硅岩
+tile.IgExRockSmooth.Rhyolite.name=光滑流纹岩
+tile.SedRockSmooth.Rock Salt.name=光滑盐岩
+tile.MMRockSmooth.Schist.name=光滑片岩
+tile.SedRockSmooth.Shale.name=光滑页岩
+tile.MMRockSmooth.Slate.name=光滑板岩
+
+tile.dryingBricks.name=泥砖
+
+tile.mudBricks.Andesite.name=安山岩泥砖
+tile.mudBricks.Basalt.name=玄武岩泥砖
+tile.mudBricks.Chalk.name=白垩岩泥砖
+tile.mudBricks.Chert.name=角岩泥砖
+tile.mudBricks.Claystone.name=粘土岩泥砖
+tile.mudBricks.Conglomerate.name=砾岩泥砖
+tile.mudBricks.Sandstone.name=砂岩泥砖
+tile.mudBricks.Dacite.name=英安岩泥砖
+tile.mudBricks.Diorite.name=闪长岩泥砖
+tile.mudBricks.Dolomite.name=白云岩泥砖
+tile.mudBricks.Gabbro.name=辉长岩泥砖
+tile.mudBricks2.Gneiss.name=片麻岩泥砖
+tile.mudBricks.Granite.name=花岗岩泥砖
+tile.mudBricks.Limestone.name=石灰岩泥砖
+tile.mudBricks2.Marble.name=大理石泥砖
+tile.mudBricks2.Phyllite.name=千枚岩泥砖
+tile.mudBricks.Quartzite.name=硅岩泥砖
+tile.mudBricks.Rhyolite.name=流纹岩泥砖
+tile.mudBricks.Rock Salt.name=盐岩泥砖
+tile.mudBricks2.Schist.name=片岩泥砖
+tile.mudBricks.Shale.name=页岩泥砖
+tile.mudBricks2.Slate.name=板岩泥砖
+tile.chimneyBricks.Andesite.name=烟囱(安山岩砖)
+tile.chimneyBricks.Basalt.name=烟囱(玄武岩砖)
+tile.chimneyBricks.Chalk.name=烟囱(白垩岩砖)
+tile.chimneyBricks.Chert.name=烟囱(角岩砖)
+tile.chimneyBricks.Claystone.name=烟囱(粘土岩砖)
+tile.chimneyBricks.Conglomerate.name=烟囱(砾岩砖)
+tile.chimneyBricks.Sandstone.name=烟囱(砂岩砖)
+tile.chimneyBricks.Dacite.name=烟囱(英安岩砖)
+tile.chimneyBricks.Diorite.name=烟囱(闪长岩砖)
+tile.chimneyBricks.Dolomite.name=烟囱(白云岩砖)
+tile.chimneyBricks.Gabbro.name=烟囱(辉长岩砖)
+tile.chimneyBricks2.Gneiss.name=烟囱(片麻岩砖)
+tile.chimneyBricks.Granite.name=烟囱(花岗岩砖)
+tile.chimneyBricks.Limestone.name=烟囱(石灰岩砖)
+tile.chimneyBricks2.Marble.name=烟囱(大理石砖)
+tile.chimneyBricks2.Phyllite.name=烟囱(千枚岩砖)
+tile.chimneyBricks.Quartzite.name=烟囱(硅岩砖)
+tile.chimneyBricks.Rhyolite.name=烟囱(流纹岩砖)
+tile.chimneyBricks.Rock Salt.name=烟囱(盐岩砖)
+tile.chimneyBricks2.Schist.name=烟囱(片岩砖)
+tile.chimneyBricks.Shale.name=烟囱(页岩砖)
+tile.chimneyBricks2.Slate.name=烟囱(板岩砖)
+tile.chimneyLargeBricks.Andesite.name=烟囱(光滑安山岩)
+tile.chimneyLargeBricks.Basalt.name=烟囱(光滑玄武岩)
+tile.chimneyLargeBricks.Chalk.name=烟囱(光滑白垩岩)
+tile.chimneyLargeBricks.Chert.name=烟囱(光滑角岩)
+tile.chimneyLargeBricks.Claystone.name=烟囱(光滑粘土岩)
+tile.chimneyLargeBricks.Conglomerate.name=烟囱(光滑砾岩)
+tile.chimneyLargeBricks.Sandstone.name=烟囱(光滑砂岩)
+tile.chimneyLargeBricks.Dacite.name=烟囱(光滑英安岩)
+tile.chimneyLargeBricks.Diorite.name=烟囱(光滑闪长岩)
+tile.chimneyLargeBricks.Dolomite.name=烟囱(光滑白云岩)
+tile.chimneyLargeBricks.Gabbro.name=烟囱(光滑辉长岩)
+tile.chimneyLargeBricks2.Gneiss.name=烟囱(光滑片麻岩)
+tile.chimneyLargeBricks.Granite.name=烟囱(光滑花岗岩)
+tile.chimneyLargeBricks.Limestone.name=烟囱(光滑石灰岩)
+tile.chimneyLargeBricks2.Marble.name=烟囱(光滑大理石)
+tile.chimneyLargeBricks2.Phyllite.name=烟囱(光滑千枚岩)
+tile.chimneyLargeBricks.Quartzite.name=烟囱(光滑硅岩)
+tile.chimneyLargeBricks.Rhyolite.name=烟囱(光滑流纹岩)
+tile.chimneyLargeBricks.Rock Salt.name=烟囱(光滑盐岩)
+tile.chimneyLargeBricks2.Schist.name=烟囱(光滑片岩)
+tile.chimneyLargeBricks.Shale.name=烟囱(光滑页岩)
+tile.chimneyLargeBricks2.Slate.name=烟囱(光滑板岩)
+
+tile.IgExRockBrick.Andesite.name=安山岩砖块
+tile.IgExRockBrick.Basalt.name=玄武岩砖块
+tile.SedRockBrick.Chalk.name=白垩岩砖块
+tile.SedRockBrick.Chert.name=角岩砖块
+tile.SedRockBrick.Claystone.name=粘土岩砖块
+tile.SedRockBrick.Conglomerate.name=砾岩砖块
+tile.SedRockBrick.Sandstone.name=砂岩砖块
+tile.IgExRockBrick.Dacite.name=英安岩砖块
+tile.IgInRockBrick.Diorite.name=闪长岩砖块
+tile.SedRockBrick.Dolomite.name=白云岩砖块
+tile.IgInRockBrick.Gabbro.name=辉长岩砖块
+tile.MMRockBrick.Gneiss.name=片麻岩砖块
+tile.IgInRockBrick.Granite.name=花岗岩砖块
+tile.SedRockBrick.Limestone.name=石灰岩砖块
+tile.MMRockBrick.Marble.name=大理石砖块
+tile.MMRockBrick.Phyllite.name=千枚岩砖块
+tile.MMRockBrick.Quartzite.name=硅岩砖块
+tile.IgExRockBrick.Rhyolite.name=流纹岩砖块
+tile.SedRockBrick.Rock Salt.name=盐岩砖块
+tile.MMRockBrick.Schist.name=片岩砖块
+tile.SedRockBrick.Shale.name=页岩砖块
+tile.MMRockBrick.Slate.name=板岩砖块
+tile.IgExRockLargeBrick.Andesite.name=安山岩砖块
+tile.IgExRockLargeBrick.Basalt.name=玄武岩砖块
+tile.SedRockLargeBrick.Chalk.name=白垩岩砖块
+tile.SedRockLargeBrick.Chert.name=角岩砖块
+tile.SedRockLargeBrick.Claystone.name=粘土岩砖块
+tile.SedRockLargeBrick.Conglomerate.name=砾岩砖块
+tile.SedRockLargeBrick.Sandstone.name=砂岩砖块
+tile.IgExRockLargeBrick.Dacite.name=英安岩砖块
+tile.IgInRockLargeBrick.Diorite.name=闪长岩砖块
+tile.SedRockLargeBrick.Dolomite.name=白云岩砖块
+tile.IgInRockLargeBrick.Gabbro.name=辉长岩砖块
+tile.MMRockLargeBrick.Gneiss.name=片麻岩砖块
+tile.IgInRockLargeBrick.Granite.name=花岗岩砖块
+tile.SedRockLargeBrick.Limestone.name=石灰岩砖块
+tile.MMRockLargeBrick.Marble.name=大理石砖块
+tile.MMRockLargeBrick.Phyllite.name=千枚岩砖块
+tile.MMRockLargeBrick.Quartzite.name=硅岩砖块
+tile.IgExRockLargeBrick.Rhyolite.name=流纹岩砖块
+tile.SedRockLargeBrick.Rock Salt.name=盐岩砖块
+tile.MMRockLargeBrick.Schist.name=片岩砖块
+tile.SedRockLargeBrick.Shale.name=页岩砖块
+tile.MMRockLargeBrick.Slate.name=板岩砖块
+
+#=======
+#= Ore =
+#=======
+#== Ore Items ==
+item.Ore.Bituminous Coal.name=烟煤
+item.Ore.Borax.name=硼砂
+item.Ore.Cinnabar.name=朱砂
+item.Ore.Cryolite.name=冰晶石
+item.Ore.Graphite.name=石墨
+item.Ore.Gypsum.name=石膏
+item.Ore.Jet.name=黑玉
+item.Ore.Kaolinite.name=高岭石
+item.Ore.Kimberlite.name=金伯利岩
+item.Ore.Lapis Lazuli.name=青金石
+item.Ore.Lignite.name=褐煤
+item.Ore.Microcline.name=微斜长石
+item.Ore.Olivine.name=橄榄石
+item.Ore.Petrified Wood.name=硅化木
+item.Ore.Pitchblende.name=沥青铀矿
+item.Ore.Saltpeter.name=硝石
+item.Ore.Satinspar.name=纤维石膏
+item.Ore.Selenite.name=月光石
+item.Ore.Serpentine.name=蛇纹石
+item.Ore.Sulfur.name=硫磺
+item.Ore.Sylvite.name=钾盐
+
+item.Ore.Bismuthinite.name=辉铋矿
+item.Ore.Cassiterite.name=锡精矿
+item.Ore.Galena.name=方铅矿
+item.Ore.Garnierite.name=硅镁镍矿
+item.Ore.Hematite.name=赤铁矿
+item.Ore.Limonite.name=褐铁矿
+item.Ore.Magnetite.name=磁铁矿
+item.Ore.Malachite.name=孔雀石
+item.Ore.Native Copper.name=原生铜
+item.Ore.Native Gold.name=原生金
+item.Ore.Native Platinum.name=原生铂
+item.Ore.Native Silver.name=原生银
+item.Ore.Sphalerite.name=闪锌矿
+item.Ore.Tetrahedrite.name=黝铜矿
+item.Ore.Chalcocite.name=辉铜矿
+item.Ore.Chalcopyrite.name=黄铜矿
+
+item.Ore.Rich Bismuthinite.name=富集辉铋矿
+item.Ore.Rich Cassiterite.name=富集锡精矿
+item.Ore.Rich Galena.name=富集方铅矿
+item.Ore.Rich Garnierite.name=富集硅镁镍矿
+item.Ore.Rich Hematite.name=富集赤铁矿
+item.Ore.Rich Limonite.name=富集褐铁矿
+item.Ore.Rich Magnetite.name=富集磁铁矿
+item.Ore.Rich Malachite.name=富集孔雀石
+item.Ore.Rich Native Copper.name=富集原生铜
+item.Ore.Rich Native Gold.name=富集原生金
+item.Ore.Rich Native Platinum.name=富集原生铂
+item.Ore.Rich Native Silver.name=富集原生银
+item.Ore.Rich Sphalerite.name=富集闪锌矿
+item.Ore.Rich Tetrahedrite.name=富集黝铜矿
+item.Ore.Rich Chalcocite.name=富集辉铜矿
+item.Ore.Rich Chalcopyrite.name=富集黄铜矿
+item.Ore.Rich Bituminous Coal.name=富集烟煤
+item.Ore.Rich Lignite.name=富集褐煤
+item.Ore.Poor Bituminous Coal.name=贫瘠烟煤
+item.Ore.Poor Lignite.name=贫瘠褐煤
+item.Small Ore.Bituminous Coal.name=烟煤粒
+item.Small Ore.Lignite.name=褐煤粒
+
+item.Ore.Poor Bismuthinite.name=贫瘠辉铋矿
+item.Ore.Poor Cassiterite.name=贫瘠锡精矿
+item.Ore.Poor Galena.name=贫瘠方铅矿
+item.Ore.Poor Garnierite.name=贫瘠硅镁镍矿
+item.Ore.Poor Hematite.name=贫瘠赤铁矿
+item.Ore.Poor Limonite.name=贫瘠褐铁矿
+item.Ore.Poor Magnetite.name=贫瘠磁铁矿
+item.Ore.Poor Malachite.name=贫瘠孔雀石
+item.Ore.Poor Native Copper.name=贫瘠原生铜
+item.Ore.Poor Native Gold.name=贫瘠原生金
+item.Ore.Poor Native Platinum.name=贫瘠原生铂
+item.Ore.Poor Native Silver.name=贫瘠原生银
+item.Ore.Poor Sphalerite.name=贫瘠闪锌矿
+item.Ore.Poor Tetrahedrite.name=贫瘠黝铜矿
+item.Ore.Poor Chalcocite.name=贫瘠辉铜矿
+item.Ore.Poor Chalcopyrite.name=贫瘠黄铜矿
+
+item.Small Ore.Bismuthinite.name=小型辉铋矿
+item.Small Ore.Cassiterite.name=小型锡精矿
+item.Small Ore.Galena.name=小型方铅矿
+item.Small Ore.Garnierite.name=小型硅镁镍矿
+item.Small Ore.Hematite.name=小型赤铁矿
+item.Small Ore.Limonite.name=小型褐铁矿
+item.Small Ore.Magnetite.name=小型磁铁矿
+item.Small Ore.Malachite.name=小型孔雀石
+item.Small Ore.Native Copper.name=原生铜粒
+item.Small Ore.Native Gold.name=原生金粒
+item.Small Ore.Native Platinum.name=原生铂粒
+item.Small Ore.Native Silver.name=原生银粒
+item.Small Ore.Sphalerite.name=小型闪锌矿
+item.Small Ore.Tetrahedrite.name=小型黝铜矿
+item.Small Ore.Chalcocite.name=小型辉铜矿
+item.Small Ore.Chalcopyrite.name=小型黄铜矿
+
+#== Ore Blocks ==
+tile.Ore.name=矿石
+tile.Ore.Bituminous Coal.name=烟煤
+tile.Ore.Borax.name=硼砂
+tile.Ore.Cinnabar.name=朱砂
+tile.Ore.Cryolite.name=冰晶石
+tile.Ore.Graphite.name=石墨
+tile.Ore.Gypsum.name=石膏
+tile.Ore.Jet.name=黑玉
+tile.Ore.Kaolinite.name=高岭石
+tile.Ore.Kimberlite.name=金伯利岩
+tile.Ore.Lapis Lazuli.name=青金石
+tile.Ore.Lignite.name=褐煤
+tile.Ore.Microcline.name=微斜长石
+tile.Ore.Olivine.name=橄榄石
+tile.Ore.Petrified Wood.name=硅化木
+tile.Ore.Pitchblende.name=沥青铀矿
+tile.Ore.Saltpeter.name=硝石
+tile.Ore.Satinspar.name=纤维石膏
+tile.Ore.Selenite.name=月光石
+tile.Ore.Serpentine.name=蛇纹石
+tile.Ore.Sulfur.name=硫磺
+tile.Ore.Sylvite.name=钾盐
+
+tile.Ore.Bismuthinite.name=辉铋矿
+tile.Ore.Cassiterite.name=锡精矿
+tile.Ore.Galena.name=方铅矿
+tile.Ore.Garnierite.name=硅镁镍矿
+tile.Ore.Hematite.name=赤铁矿
+tile.Ore.Limonite.name=褐铁矿
+tile.Ore.Magnetite.name=磁铁矿
+tile.Ore.Malachite.name=孔雀石
+tile.Ore.Native Copper.name=原生铜
+tile.Ore.Native Gold.name=原生金
+tile.Ore.Native Platinum.name=原生铂
+tile.Ore.Native Silver.name=原生银
+tile.Ore.Sphalerite.name=闪锌矿
+tile.Ore.Tetrahedrite.name=黝铜矿
+tile.Ore.Chalcocite.name=辉铜矿
+tile.Ore.Chalcopyrite.name=黄铜矿
+
+#========
+#= Wood =
+#========
+#== Wood Items ==
+item.Log.Acacia.name=金合欢原木
+item.Log.Ash.name=白蜡原木
+item.Log.Aspen.name=白杨原木
+item.Log.Birch.name=桦树原木
+item.Log.Chestnut.name=栗树原木
+item.Log.Douglas Fir.name=花旗松原木
+item.Log.Hickory.name=山核桃原木
+item.Log.Kapok.name=木棉原木
+item.Log.Maple.name=枫树原木
+item.Log.Oak.name=橡树原木
+item.Log.Pine.name=松树原木
+item.Log.Sequoia.name=红杉原木
+item.Log.Spruce.name=云杉原木
+item.Log.Sycamore.name=悬铃原木
+item.Log.White Cedar.name=北美香柏原木
+item.Log.White Elm.name=榆树原木
+item.Log.Willow.name=柳树原木
+item.Log.Palm.name=棕榈原木
+item.Log.Ebony.name=黑檀原木
+
+item.Thick Log.Acacia.name=大型金合欢原木
+item.Thick Log.Ash.name=大型白蜡原木
+item.Thick Log.Aspen.name=大型白杨原木
+item.Thick Log.Birch.name=大型桦树原木
+item.Thick Log.Chestnut.name=大型栗树原木
+item.Thick Log.Douglas Fir.name=大型花旗松原木
+item.Thick Log.Hickory.name=大型山核桃原木
+item.Thick Log.Kapok.name=大型木棉原木
+item.Thick Log.Maple.name=大型枫树原木
+item.Thick Log.Oak.name=大型橡树原木
+item.Thick Log.Pine.name=大型松树原木
+item.Thick Log.Sequoia.name=大型红杉原木
+item.Thick Log.Spruce.name=大型云杉原木
+item.Thick Log.Sycamore.name=大型悬铃原木
+item.Thick Log.White Cedar.name=大型北美香柏原木
+item.Thick Log.White Elm.name=大型榆树原木
+item.Thick Log.Willow.name=大型柳树原木
+item.Thick Log.Palm.name=大型棕榈原木
+item.Thick Log.Ebony.name=大型黑檀原木
+
+item.Stacked Log.Acacia.name=成堆金合欢原木
+item.Stacked Log.Ash.name=成堆白蜡原木
+item.Stacked Log.Aspen.name=成堆白杨原木
+item.Stacked Log.Birch.name=成堆桦树原木
+item.Stacked Log.Chestnut.name=成堆栗树原木
+item.Stacked Log.Douglas Fir.name=成堆花旗松原木
+item.Stacked Log.Hickory.name=成堆山核桃原木
+item.Stacked Log.Kapok.name=成堆木棉原木
+item.Stacked Log.Maple.name=成堆枫树原木
+item.Stacked Log.Oak.name=成堆橡树原木
+item.Stacked Log.Pine.name=成堆松树原木
+item.Stacked Log.Sequoia.name=成堆红杉原木
+item.Stacked Log.Spruce.name=成堆云杉原木
+item.Stacked Log.Sycamore.name=成堆悬铃原木
+item.Stacked Log.White Cedar.name=成堆北美香柏原木
+item.Stacked Log.White Elm.name=成堆榆树原木
+item.Stacked Log.Willow.name=成堆柳树原木
+item.Stacked Log.Palm.name=成堆棕榈原木
+item.Stacked Log.Ebony.name=成堆黑檀原木
+
+item.Log.Acacia Chopped.name=劈开的金合欢原木
+item.Log.Ash Chopped.name=劈开的白蜡原木
+item.Log.Aspen Chopped.name=劈开的白杨原木
+item.Log.Birch Chopped.name=劈开的桦树原木
+item.Log.Chestnut Chopped.name=劈开的栗树原木
+item.Log.Douglas Fir Chopped.name=劈开的花旗松原木
+item.Log.Hickory Chopped.name=劈开的山核桃原木
+item.Log.Kapok Chopped.name=劈开的木棉原木
+item.Log.Maple Chopped.name=劈开的枫树原木
+item.Log.Oak Chopped.name=劈开的橡树原木
+item.Log.Pine Chopped.name=劈开的松树原木
+item.Log.Sequoia Chopped.name=劈开的红杉原木
+item.Log.Spruce Chopped.name=劈开的云杉原木
+item.Log.Sycamore Chopped.name=劈开的悬铃原木
+item.Log.White Cedar Chopped.name=劈开的北美香柏原木
+item.Log.White Elm Chopped.name=劈开的榆树原木
+item.Log.Willow Chopped.name=劈开的柳树原木
+item.Log.Palm Chopped.name=劈开的棕榈原木
+item.Log.Ebony Chopped.name=劈开的黑檀原木
+
+item.Log.Fever.name=金鸡纳原木
+item.Thick Log.Fever.name=大型金鸡纳原木
+item.Stacked Log.Fever.name=成堆金鸡纳原木
+item.Log.Fever Chopped.name=劈开的金鸡纳原木
+item.SinglePlank.Fever.name=金鸡纳木材
+item.Fever Door.name=金鸡纳木门
+item.Barrel.Fever.name=金鸡纳木桶
+item.Loom.Fever.name=金鸡纳织布机
+tile.Chest.Fever.name=金鸡纳箱子
+tile.log2.Fever.name=金鸡纳原木
+tile.sapling2.Fever.name=金鸡纳树苗
+tile.wood2.Fever.name=金鸡纳木板
+tile.plaster wood2.Fever.name=打上石膏的金鸡纳木板
+tile.Door Fever.name=金鸡纳木门
+tile.Barrel.Fever.name=金鸡纳木桶
+tile.Loom.Fever.name=金鸡纳织布机
+tile.FenceTFC.Fever.name=金鸡纳木栅栏
+tile.FenceGateTFC.Fever.name=金鸡纳木栅栏门
+tile.ArmourStand.Fever.name=金鸡纳木盔甲架
+tile.WoodSupportV2.Fever.name=金鸡纳木支撑柱
+tile.WoodSupportH2.Fever.name=金鸡纳木支撑柱
+tile.Toolrack.Fever.name=金鸡纳木工具架
+
+tile.Primitive Loom.Oak.name=简易织布机
+item.Wattle Door.name=篱笆门
+tile.Door Wattle.name=篱笆门
+tile.plaster.name=石膏
+item.Fletching.name=箭羽
+item.FletchedArrow.name=带羽箭杆
+item.StoneFlake.name=石片
+
+item.Log.Mahogany.name=桃花心木原木
+item.Thick Log.Mahogany.name=大型桃花心木原木
+item.Stacked Log.Mahogany.name=成堆桃花心木原木
+item.Log.Mahogany Chopped.name=劈开的桃花心木原木
+item.SinglePlank.Mahogany.name=桃花心木木材
+item.Mahogany Door.name=桃花心木门
+item.Barrel.Mahogany.name=桃花心木桶
+item.Loom.Mahogany.name=桃花心木织布机
+tile.Chest.Mahogany.name=桃花心木箱子
+tile.log2.Mahogany.name=桃花心木原木
+
+tile.sapling2.Mahogany.name=桃花心木树苗
+tile.wood2.Mahogany.name=桃花心木木板
+tile.plaster wood2.Mahogany.name=打上石膏的桃花心木木板
+tile.Door Mahogany.name=桃花心木门
+tile.Barrel.Mahogany.name=桃花心木桶
+tile.Loom.Mahogany.name=桃花心木织布机
+tile.FenceTFC.Mahogany.name=桃花心木栅栏
+tile.FenceGateTFC.Mahogany.name=桃花心木栅栏门
+tile.ArmourStand.Mahogany.name=桃花心木盔甲架
+tile.WoodSupportV2.Mahogany.name=桃花心木支撑柱
+tile.WoodSupportH2.Mahogany.name=桃花心木支撑柱
+tile.Toolrack.Mahogany.name=桃花心木工具架
+
+item.Log.Teak.name=柚木原木
+item.Thick Log.Teak.name=大型柚木原木
+item.Stacked Log.Teak.name=成堆柚木原木
+item.Log.Teak Chopped.name=劈开的柚木原木
+item.SinglePlank.Teak.name=柚木木材
+item.Teak Door.name=柚木门
+item.Barrel.Teak.name=柚木桶
+item.Loom.Teak.name=柚木织布机
+tile.Chest.Teak.name=柚木箱子
+tile.log2.Teak.name=柚木原木
+tile.sapling2.Teak.name=柚木树苗
+tile.wood2.Teak.name=柚木木板
+tile.plaster wood2.Teak.name=打上石膏的柚木木板
+tile.Door Teak.name=柚木木门
+tile.Barrel.Teak.name=柚木桶
+tile.Loom.Teak.name=柚木织布机
+tile.FenceTFC.Teak.name=柚木栅栏
+tile.FenceGateTFC.Teak.name=柚木栅栏门
+tile.ArmourStand.Teak.name=柚木盔甲架
+tile.WoodSupportV2.Teak.name=柚木支撑柱
+tile.WoodSupportH2.Teak.name=柚木支撑柱
+tile.Toolrack.Teak.name=柚木工具架
+
+item.Log.Gingko.name=银杏原木
+item.Thick Log.Gingko.name=大型银杏原木
+item.Stacked Log.Gingko.name=成堆银杏原木
+item.Log.Gingko Chopped.name=劈开的银杏原木
+item.SinglePlank.Gingko.name=银杏木材
+item.Gingko Door.name=银杏木门
+item.Barrel.Gingko.name=银杏木桶
+item.Loom.Gingko.name=银杏织布机
+tile.Chest.Gingko.name=银杏木箱子
+tile.log2.Gingko.name=银杏原木
+tile.sapling2.Gingko.name=银杏树苗
+tile.wood2.Gingko.name=银杏木板
+tile.plaster wood2.Gingko.name=打上石膏的银杏木板
+tile.Door Gingko.name=银杏木门
+tile.Barrel.Gingko.name=银杏木桶
+tile.Loom.Gingko.name=银杏织布机
+tile.FenceTFC.Gingko.name=银杏木栅栏
+tile.FenceGateTFC.Gingko.name=银杏木栅栏门
+tile.ArmourStand.Gingko.name=银杏木盔甲架
+tile.WoodSupportV2.Gingko.name=银杏木支撑柱
+tile.WoodSupportH2.Gingko.name=银杏木支撑柱
+tile.Toolrack.Gingko.name=银杏木工具架
+
+item.Log.Fruitwood.name=果木原木
+item.Thick Log.Fruitwood.name=大型果木原木
+item.Stacked Log.Fruitwood.name=成堆果木原木
+item.Log.Fruitwood Chopped.name=劈开的果木原木
+item.SinglePlank.Fruitwood.name=果木木材
+item.Fruitwood Door.name=果木门
+item.Barrel.Fruitwood.name=果木桶
+item.Loom.Fruitwood.name=果木织布机
+tile.Chest.Fruitwood.name=果木箱子
+tile.log2.Fruitwood.name=果木原木
+tile.sapling2.Fruitwood.name=果木树苗
+tile.wood2.Fruitwood.name=果木木板
+tile.plaster wood2.Fruitwood.name=打上石膏的果木木板
+tile.Door Fruitwood.name=果木门
+tile.Barrel.Fruitwood.name=果木桶
+tile.Loom.Fruitwood.name=果木织布机
+tile.FenceTFC.Fruitwood.name=果木栅栏
+tile.FenceGateTFC.Fruitwood.name=果木栅栏门
+tile.ArmourStand.Fruitwood.name=果木盔甲架
+tile.WoodSupportV2.Fruitwood.name=果木支撑柱
+tile.WoodSupportH2.Fruitwood.name=果木支撑柱
+tile.Toolrack.Fruitwood.name=果木工具架
+
+item.Log.Mangrove.name=红树原木
+item.Thick Log.Mangrove.name=大型红树原木
+item.Stacked Log.Mangrove.name=成堆红树原木
+item.Log.Mangrove Chopped.name=劈开的红树原木
+item.SinglePlank.Mangrove.name=红树木材
+item.Mangrove Door.name=红树木门
+item.Barrel.Mangrove.name=红树木桶
+item.Loom.Mangrove.name=红树木织布机
+tile.Chest.Mangrove.name=红树木箱子
+tile.log2.Mangrove.name=红树原木
+tile.sapling2.Mangrove.name=红树树苗
+tile.wood2.Mangrove.name=红树木板
+tile.plaster wood2.Mangrove.name=打上石膏的红树木板
+tile.Door Mangrove.name=红树木门
+tile.Barrel.Mangrove.name=红树木桶
+tile.Loom.Mangrove.name=红树木织布机
+tile.FenceTFC.Mangrove.name=红树木栅栏
+tile.FenceGateTFC.Mangrove.name=红树木栅栏门
+tile.ArmourStand.Mangrove.name=红树木盔甲架
+tile.WoodSupportV2.Mangrove.name=红树木支撑柱
+tile.WoodSupportH2.Mangrove.name=红树木支撑柱
+tile.Toolrack.Mangrove.name=红树木工具架
+
+item.Log.Ghaf.name=牧豆原木
+tile.Branch2.Ghaf.name=牧豆原木
+tile.leaves2.Ghaf.name=牧豆树叶
+item.Thick Log.Ghaf.name=大型牧豆原木
+item.Stacked Log.Ghaf.name=成堆牧豆原木
+item.Log.Ghaf Chopped.name=劈开的牧豆原木
+item.SinglePlank.Ghaf.name=牧豆树木材
+item.Ghaf Door.name=牧豆木门
+item.Barrel.Ghaf.name=牧豆木桶
+item.Loom.Ghaf.name=牧豆木织布机
+tile.Chest.Ghaf.name=牧豆木箱子
+tile.log2.Ghaf.name=牧豆原木
+tile.sapling2.Ghaf.name=牧豆树苗
+tile.wood2.Ghaf.name=牧豆木板
+tile.plaster wood2.Ghaf.name=打上石膏的牧豆木木板
+tile.Door Ghaf.name=牧豆木门
+tile.Barrel.Ghaf.name=牧豆木桶
+tile.Loom.Ghaf.name=牧豆木织布机
+tile.FenceTFC.Ghaf.name=牧豆木栅栏
+tile.FenceGateTFC.Ghaf.name=牧豆木栅栏门
+tile.ArmourStand.Ghaf.name=牧豆木盔甲架
+tile.WoodSupportV2.Ghaf.name=牧豆木支撑柱
+tile.WoodSupportH2.Ghaf.name=牧豆木支撑柱
+tile.Toolrack.Ghaf.name=牧豆木工具架
+
+item.Log.Mahoe.name=黄槿原木
+tile.Branch2.Mahoe.name=黄槿原木
+tile.leaves2.Mahoe.name=黄槿树叶
+item.Thick Log.Mahoe.name=大型黄槿原木
+item.Stacked Log.Mahoe.name=成堆黄槿原木
+item.Log.Mahoe Chopped.name=劈开的黄槿原木
+item.SinglePlank.Mahoe.name=黄槿木材
+item.Mahoe Door.name=黄槿木门
+item.Barrel.Mahoe.name=黄槿木桶
+item.Loom.Mahoe.name=黄槿木织布机
+tile.Chest.Mahoe.name=黄槿木箱子
+tile.log2.Mahoe.name=黄槿原木
+tile.sapling2.Mahoe.name=黄槿树苗
+tile.wood2.Mahoe.name=黄槿木板
+tile.plaster wood2.Mahoe.name=打上石膏的黄槿木板
+tile.Door Mahoe.name=黄槿木门
+tile.Barrel.Mahoe.name=黄槿木桶
+tile.Loom.Mahoe.name=黄槿木织布机
+tile.FenceTFC.Mahoe.name=黄槿木栅栏
+tile.FenceGateTFC.Mahoe.name=黄槿木栅栏门
+tile.ArmourStand.Mahoe.name=黄槿木盔甲架
+tile.WoodSupportV2.Mahoe.name=黄槿木支撑柱
+tile.WoodSupportH2.Mahoe.name=黄槿木支撑柱
+tile.Toolrack.Mahoe.name=黄槿木工具架
+
+item.Log.Laurel.name=月桂原木
+tile.Branch2.Laurel.name=月桂原木
+tile.leaves2.Laurel.name=月桂树叶
+item.Thick Log.Laurel.name=大型月桂原木
+item.Stacked Log.Laurel.name=成堆月桂原木
+item.Log.Laurel Chopped.name=劈开的月桂原木
+item.SinglePlank.Laurel.name=月桂木材
+item.Laurel Door.name=月桂木门
+item.Barrel.Laurel.name=月桂木桶
+item.Loom.Laurel.name=月桂木织布机
+tile.Chest.Laurel.name=月桂木箱子
+tile.log2.Laurel.name=月桂原木
+tile.sapling2.Laurel.name=月桂树苗
+tile.wood2.Laurel.name=月桂木板
+tile.plaster wood2.Laurel.name=打上石膏的月桂木板
+tile.Door Laurel.name=月桂木门
+tile.Barrel.Laurel.name=月桂木桶
+tile.Loom.Laurel.name=月桂木织布机
+tile.FenceTFC.Laurel.name=月桂木栅栏
+tile.FenceGateTFC.Laurel.name=月桂木栅栏门
+tile.ArmourStand.Laurel.name=月桂木盔甲架
+tile.WoodSupportV2.Laurel.name=月桂木支撑柱
+tile.WoodSupportH2.Laurel.name=月桂木支撑柱
+tile.Toolrack.Laurel.name=月桂木工具架
+
+item.Log.Joshua.name=约书亚原木
+tile.Branch2.Joshua.name=约书亚原木
+tile.leaves2.Joshua.name=约书亚树叶
+item.Thick Log.Joshua.name=大型约书亚原木
+item.Stacked Log.Joshua.name=成堆约书亚原木
+item.Log.Joshua Chopped.name=劈开的约书亚原木
+item.SinglePlank.Joshua.name=约书亚木材
+item.Joshua Door.name=约书亚木门
+item.Barrel.Joshua.name=约书亚木桶
+item.Loom.Joshua.name=约书亚木织布机
+tile.Chest.Joshua.name=约书亚木箱子
+tile.log2.Joshua.name=约书亚原木
+tile.sapling2.Joshua.name=约书亚树苗
+tile.wood2.Joshua.name=约书亚木板
+tile.plaster wood2.Joshua.name=打上石膏的约书亚木板
+tile.Door Joshua.name=约书亚木门
+tile.Barrel.Joshua.name=约书亚木桶
+tile.Loom.Joshua.name=约书亚木织布机
+tile.FenceTFC.Joshua.name=约书亚木栅栏
+tile.FenceGateTFC.Joshua.name=约书亚木栅栏门
+tile.ArmourStand.Joshua.name=约书亚木盔甲架
+tile.WoodSupportV2.Joshua.name=约书亚木支撑柱
+tile.WoodSupportH2.Joshua.name=约书亚木支撑柱
+tile.Toolrack.Joshua.name=约书亚木工具架
+
+item.Log.Yew.name=紫杉原木
+tile.Branch3.Yew.name=紫杉原木
+tile.leaves2.Yew.name=紫杉树叶
+tile.leaves3.Yew.name=紫杉树叶
+item.Thick Log.Yew.name=大型紫杉原木
+item.Stacked Log.Yew.name=成堆紫杉原木
+item.Log.Yew Chopped.name=劈开的紫杉原木
+item.SinglePlank.Yew.name=紫杉木材
+item.Yew Door.name=紫杉木门
+item.Barrel.Yew.name=紫杉木桶
+item.Loom.Yew.name=紫杉木织布机
+tile.Chest.Yew.name=紫杉木箱子
+tile.log3.Yew.name=紫杉原木
+tile.sapling3.Yew.name=紫杉树苗
+tile.wood3.Yew.name=紫杉木板
+tile.plaster wood2.Yew.name=打上石膏的紫杉木板
+tile.Door Yew.name=紫杉木门
+tile.Barrel.Yew.name=紫杉木桶
+tile.Loom.Yew.name=紫杉木织布机
+tile.FenceTFC.Yew.name=紫杉木栅栏
+tile.FenceGateTFC.Yew.name=紫杉木栅栏门
+tile.ArmourStand.Yew.name=紫杉木盔甲架
+tile.WoodSupportV3.Yew.name=紫杉木支撑柱
+tile.WoodSupportH3.Yew.name=紫杉木支撑柱
+tile.Toolrack.Yew.name=紫杉木工具架
+
+item.Log.Baobab.name=猴面包原木
+item.Thick Log.Baobab.name=大型猴面包原木
+item.Stacked Log.Baobab.name=成堆猴面包原木
+item.Log.Baobab Chopped.name=劈开的猴面包原木
+item.SinglePlank.Baobab.name=猴面包木材
+item.Baobab Door.name=猴面包木门
+item.Barrel.Baobab.name=猴面包木桶
+item.Loom.Baobab.name=猴面包织布机
+tile.Chest.Baobab.name=猴面包木箱子
+tile.log2.Baobab.name=猴面包原木
+tile.sapling2.Baobab.name=猴面包树苗
+tile.wood2.Baobab.name=猴面包木板
+tile.plaster wood2.Baobab.name=打上石膏的猴面包木板
+tile.Door Baobab.name=猴面包木门
+tile.Barrel.Baobab.name=猴面包木桶
+tile.Loom.Baobab.name=猴面包织布机
+tile.FenceTFC.Baobab.name=猴面包木栅栏
+tile.FenceGateTFC.Baobab.name=猴面包木栅栏门
+tile.ArmourStand.Baobab.name=猴面包木盔甲架
+tile.WoodSupportV2.Baobab.name=猴面包木支撑柱
+tile.WoodSupportH2.Baobab.name=猴面包木支撑柱
+tile.Toolrack.Baobab.name=猴面包木工具架
+
+item.Log.Bamboo.name=竹子
+item.Thick Log.Bamboo.name=大型竹子
+item.Stacked Log.Bamboo.name=成堆竹子
+item.Log.Bamboo Chopped.name=劈开的竹子
+item.SinglePlank.Bamboo.name=竹材
+item.Bamboo Door.name=竹门
+item.Barrel.Bamboo.name=竹桶
+item.Loom.Bamboo.name=竹织布机
+tile.Chest.Bamboo.name=竹箱子
+tile.log2.Bamboo.name=竹子
+tile.sapling2.Bamboo.name=竹笋
+tile.wood2.Bamboo.name=竹板
+tile.plaster wood2.Bamboo.name=打上石膏的竹板
+tile.Door Bamboo.name=竹门
+tile.Barrel.Bamboo.name=竹桶
+tile.Loom.Bamboo.name=竹织布机
+tile.FenceTFC.Bamboo.name=竹栅栏
+tile.FenceGateTFC.Bamboo.name=竹栅栏门
+tile.ArmourStand.Bamboo.name=竹盔甲架
+tile.WoodSupportV2.Bamboo.name=竹支撑柱
+tile.WoodSupportH2.Bamboo.name=竹支撑柱
+tile.Toolrack.Bamboo.name=竹工具架
+
+item.Log.Limba.name=榄仁原木
+item.Thick Log.Limba.name=大型榄仁原木
+item.Stacked Log.Limba.name=成堆榄仁原木
+item.Log.Limba Chopped.name=劈开的榄仁原木
+item.SinglePlank.Limba.name=榄仁木材
+item.Limba Door.name=榄仁木门
+item.Barrel.Limba.name=榄仁木桶
+item.Loom.Limba.name=榄仁织布机
+tile.Chest.Limba.name=榄仁木箱子
+tile.log2.Limba.name=榄仁原木
+tile.sapling2.Limba.name=榄仁树苗
+tile.wood2.Limba.name=榄仁木板
+tile.plaster wood2.Limba.name=打上石膏的榄仁木材
+tile.Door Limba.name=榄仁木门
+tile.Barrel.Limba.name=榄仁木桶
+tile.Loom.Limba.name=榄仁织布机
+tile.FenceTFC.Limba.name=榄仁木栅栏
+tile.FenceGateTFC.Limba.name=榄仁木栅栏门
+tile.ArmourStand.Limba.name=榄仁木盔甲架
+tile.WoodSupportV2.Limba.name=榄仁木支撑柱
+tile.WoodSupportH2.Limba.name=榄仁木支撑柱
+tile.Toolrack.Limba.name=榄仁木工具架
+
+item.SinglePlank.Acacia.name=金合欢木材
+item.SinglePlank.Ash.name=白蜡木材
+item.SinglePlank.Aspen.name=白杨木材
+item.SinglePlank.Birch.name=桦树木材
+item.SinglePlank.Chestnut.name=栗树木材
+item.SinglePlank.Douglas Fir.name=花旗松木材
+item.SinglePlank.Hickory.name=山核桃木材
+item.SinglePlank.Kapok.name=木棉木材
+item.SinglePlank.Maple.name=枫树木材
+item.SinglePlank.Oak.name=橡树木材
+item.SinglePlank.Pine.name=松树木材
+item.SinglePlank.Sequoia.name=红杉木材
+item.SinglePlank.Spruce.name=云杉木材
+item.SinglePlank.Sycamore.name=悬铃木材
+item.SinglePlank.White Cedar.name=北美香柏木材
+item.SinglePlank.White Elm.name=榆树木材
+item.SinglePlank.Willow.name=柳木木材
+item.SinglePlank.Palm.name=棕榈木材
+item.SinglePlank.Ebony.name=黑檀木材
+
+item.Acacia Door.name=金合欢木门
+item.Ash Door.name=白蜡木门
+item.Aspen Door.name=白杨木门
+item.Birch Door.name=桦木门
+item.Chestnut Door.name=栗木门
+item.Douglas Fir Door.name=花旗松木门
+item.Hickory Door.name=山核桃木门
+item.Kapok Door.name=木棉木门
+item.Maple Door.name=枫木门
+item.Oak Door.name=橡木门
+item.Pine Door.name=松木门
+item.Sequoia Door.name=红杉木门
+item.Spruce Door.name=云杉木门
+item.Sycamore Door.name=悬铃木门
+item.White Cedar Door.name=北美香柏木门
+item.White Elm Door.name=榆树木门
+item.Willow Door.name=柳木门
+item.Palm Door.name=棕榈木门
+item.Ebony Door.name=黑檀木门
+
+item.Barrel.Acacia.name=金合欢木桶
+item.Barrel.Ash.name=白蜡木桶
+item.Barrel.Aspen.name=白杨木桶
+item.Barrel.Birch.name=桦木桶
+item.Barrel.Chestnut.name=栗木桶
+item.Barrel.Douglas Fir.name=花旗松木桶
+item.Barrel.Hickory.name=山核桃木桶
+item.Barrel.Kapok.name=木棉木桶
+item.Barrel.Maple.name=枫木桶
+item.Barrel.Oak.name=橡木桶
+item.Barrel.Pine.name=松木桶
+item.Barrel.Sequoia.name=红杉木桶
+item.Barrel.Spruce.name=云杉木桶
+item.Barrel.Sycamore.name=悬铃木桶
+item.Barrel.White Cedar.name=北美香柏木桶
+item.Barrel.White Elm.name=榆树木桶
+item.Barrel.Willow.name=柳木桶
+item.Barrel.Palm.name=棕榈木桶
+item.Barrel.Ebony.name=黑檀木桶
+
+item.Loom.Acacia.name=金合欢织布机
+item.Loom.Ash.name=白蜡树织布机
+item.Loom.Aspen.name=白杨树织布机
+item.Loom.Birch.name=桦木织布机
+item.Loom.Chestnut.name=栗树织布机
+item.Loom.Douglas Fir.name=花旗松织布机
+item.Loom.Hickory.name=山核桃织布机
+item.Loom.Kapok.name=木棉织布机
+item.Loom.Maple.name=枫树织布机
+item.Loom.Oak.name=橡树织布机
+item.Loom.Pine.name=松树织布机
+item.Loom.Sequoia.name=红杉织布机
+item.Loom.Spruce.name=云杉织布机
+item.Loom.Sycamore.name=悬铃木织布机
+item.Loom.White Cedar.name=北美香柏树织布机
+item.Loom.White Elm.name=榆树织布机
+item.Loom.Willow.name=柳木织布机
+item.Loom.Palm.name=棕榈织布机
+item.Loom.Ebony.name=黑檀织布机
+
+#== Wood Blocks ==
+tile.Chest.Acacia.name=金合欢箱子
+tile.Chest.Ash.name=白蜡树箱子
+tile.Chest.Aspen.name=白杨树箱子
+tile.Chest.Birch.name=桦木箱子
+tile.Chest.Chestnut.name=栗树箱子
+tile.Chest.Douglas Fir.name=花旗松箱子
+tile.Chest.Hickory.name=山核桃箱子
+tile.Chest.Kapok.name=木棉箱子
+tile.Chest.Maple.name=枫树箱子
+tile.Chest.Oak.name=橡树箱子
+tile.Chest.Pine.name=松树箱子
+tile.Chest.Sequoia.name=红杉箱子
+tile.Chest.Spruce.name=云杉箱子
+tile.Chest.Sycamore.name=悬铃木箱子
+tile.Chest.White Cedar.name=北美香柏树箱子
+tile.Chest.White Elm.name=榆树箱子
+tile.Chest.Willow.name=柳木箱子
+tile.Chest.Palm.name=棕榈箱子
+tile.Chest.Ebony.name=黑檀箱子
+
+tile.log2.Acacia.name=金合欢原木
+tile.log.Ash.name=白蜡原木
+tile.log.Aspen.name=白杨原木
+tile.log.Birch.name=桦原木
+tile.log.Chestnut.name=栗原木
+tile.log.Douglas Fir.name=花旗松原木
+tile.log.Hickory.name=山核桃原木
+tile.log.Kapok.name=木棉原木
+tile.log.Maple.name=枫原木
+tile.log.Oak.name=橡原木
+tile.log.Pine.name=松原木
+tile.log.Sequoia.name=红杉原木
+tile.log.Spruce.name=云杉原木
+tile.log.Sycamore.name=悬铃原木
+tile.log.White Cedar.name=北美香柏原木
+tile.log.White Elm.name=榆树原木
+tile.log.Willow.name=柳树原木
+tile.log2.Palm.name=棕榈原木
+tile.log2.Ebony.name=黑檀原木
+
+tile.WoodVert2.Acacia.name=金合欢原木
+tile.WoodVert.Ash.name=白蜡原木
+tile.WoodVert.Aspen.name=白杨原木
+tile.WoodVert.Birch.name=桦原木
+tile.WoodVert.Chestnut.name=栗原木
+tile.WoodVert.Douglas Fir.name=花旗松原木
+tile.WoodVert.Hickory.name=山核桃原木
+tile.WoodVert.Kapok.name=木棉原木
+tile.WoodVert.Maple.name=枫原木
+tile.WoodVert.Oak.name=橡原木
+tile.WoodVert.Pine.name=松原木
+tile.WoodVert.Sequoia.name=红杉原木
+tile.WoodVert.Spruce.name=云杉原木
+tile.WoodVert.Sycamore.name=悬铃原木
+tile.WoodVert.White Cedar.name=北美香柏原木
+tile.WoodVert.White Elm.name=榆树原木
+tile.WoodVert.Willow.name=柳树原木
+tile.WoodVert2.Palm.name=棕榈原木
+tile.WoodVert2.Ebony.name=黑檀原木
+tile.WoodVert2.Yew.name=紫杉原木
+tile.WoodHoriz5.Yew.name=紫杉原木
+tile.StackedHoriz5.Yew.name=成堆紫杉原木
+
+tile.WoodVert2.Fever.name=金鸡纳原木
+tile.WoodHoriz3.Fever.name=金鸡纳原木
+tile.WoodVert2.Mahogany.name=桃花心木原木
+tile.WoodHoriz3.Mahogany.name=桃花心木原木
+tile.WoodVert2.Teak.name=柚木原木
+tile.WoodHoriz3.Teak.name=柚木原木
+tile.WoodVert2.Gingko.name=银杏树原木
+tile.WoodHoriz4.Gingko.name=银杏树原木
+tile.WoodVert2.Fruitwood.name=果木原木
+tile.WoodHoriz4.Fruitwood.name=果木原木
+tile.WoodVert2.Baobab.name=猴面包原木
+tile.WoodHoriz3.Baobab.name=猴面包原木
+tile.WoodVert2.Bamboo.name=竹子
+tile.WoodHoriz4.Bamboo.name=竹子
+tile.WoodVert2.Limba.name=榄仁原木
+tile.WoodHoriz3.Limba.name=榄仁原木
+
+tile.StackedWoodVert2.Fever.name=成堆金鸡纳原木
+tile.StackedWoodHoriz3.Fever.name=成堆金鸡纳原木
+tile.StackedWoodVert2.Mahogany.name=成堆桃花心木原木
+tile.StackedWoodHoriz3.Mahogany.name=成堆桃花心木原木
+tile.StackedWoodVert2.Teak.name=成堆柚木原木
+tile.StackedWoodHoriz3.Teak.name=成堆柚木原木
+tile.StackedWoodVert2.Gingko.name=成堆银杏原木
+tile.StackedWoodHoriz4.Gingko.name=成堆银杏原木
+tile.StackedWoodVert2.Fruitwood.name=成堆果木原木
+tile.StackedWoodHoriz4.Fruitwood.name=成堆果木原木
+tile.StackedWoodVert2.Baobab.name=成堆猴面包原木
+tile.StackedWoodHoriz3.Baobab.name=成堆猴面包原木
+tile.StackedWoodVert2.Bamboo.name=成堆竹子
+tile.StackedWoodHoriz4.Bamboo.name=成堆竹子
+tile.StackedWoodVert2.Limba.name=成堆榄仁原木
+tile.StackedWoodHoriz3.Limba.name=成堆榄仁原木
+tile.StackedWoodHoriz5.Yew.name=成堆紫杉原木
+
+tile.StackedWoodVert2.Acacia.name=成堆金合欢原木
+tile.StackedWoodVert.Ash.name=成堆白蜡原木
+tile.StackedWoodVert.Aspen.name=成堆白杨原木
+tile.StackedWoodVert.Birch.name=成堆桦原木
+tile.StackedWoodVert.Chestnut.name=成堆栗原木
+tile.StackedWoodVert.Douglas Fir.name=成堆花旗松原木
+tile.StackedWoodVert.Hickory.name=成堆山核桃原木
+tile.StackedWoodVert.Kapok.name=成堆木棉原木
+tile.StackedWoodVert.Maple.name=成堆枫原木
+tile.StackedWoodVert.Oak.name=成堆橡原木
+tile.StackedWoodVert.Pine.name=成堆松原木
+tile.StackedWoodVert.Sequoia.name=成堆红杉原木
+tile.StackedWoodVert.Spruce.name=成堆云杉原木
+tile.StackedWoodVert.Sycamore.name=成堆悬铃原木
+tile.StackedWoodVert.White Cedar.name=成堆北美香柏原木
+tile.StackedWoodVert.White Elm.name=成堆榆树原木
+tile.StackedWoodVert.Willow.name=成堆柳树原木
+tile.StackedWoodVert2.Palm.name=成堆棕榈原木
+tile.StackedWoodVert2.Ebony.name=成堆黑檀原木
+tile.StackedWoodVert2.Mangrove.name=成堆红树原木
+tile.StackedWoodVert2.Ghaf.name=成堆牧豆原木
+tile.StackedWoodVert2.Mahoe.name=成堆黄槿原木
+tile.StackedWoodVert2.Joshua.name=成堆约书亚原木
+tile.StackedWoodVert2.Laurel.name=成堆月桂原木
+tile.StackedWoodVert3.Yew.name=成堆紫杉原木
+
+tile.WoodHoriz3.Acacia.name=金合欢原木
+tile.WoodHoriz.Ash.name=白蜡原木
+tile.WoodHoriz.Aspen.name=白杨原木
+tile.WoodHoriz.Birch.name=桦原木
+tile.WoodHoriz.Chestnut.name=栗原木
+tile.WoodHoriz.Douglas Fir.name=花旗松原木
+tile.WoodHoriz.Hickory.name=山核桃原木
+tile.WoodHoriz2.Kapok.name=木棉原木
+tile.WoodHoriz.Maple.name=枫原木
+tile.WoodHoriz.Oak.name=橡原木
+tile.WoodHoriz2.Pine.name=松原木
+tile.WoodHoriz2.Sequoia.name=红杉原木
+tile.WoodHoriz2.Spruce.name=云杉原木
+tile.WoodHoriz2.Sycamore.name=悬铃原木
+tile.WoodHoriz2.White Cedar.name=北美香柏原木
+tile.WoodHoriz2.White Elm.name=榆树原木
+tile.WoodHoriz2.Willow.name=柳树原木
+tile.WoodHoriz3.Palm.name=棕榈原木
+tile.WoodHoriz3.Ebony.name=黑檀原木
+
+tile.StackedWoodHoriz3.Acacia.name=成堆金合欢原木
+tile.StackedWoodHoriz.Ash.name=成堆白蜡原木
+tile.StackedWoodHoriz.Aspen.name=成堆白杨原木
+tile.StackedWoodHoriz.Birch.name=成堆桦树原木
+tile.StackedWoodHoriz.Chestnut.name=成堆栗树原木
+tile.StackedWoodHoriz.Douglas Fir.name=成堆花旗松原木
+tile.StackedWoodHoriz.Hickory.name=成堆山核桃原木
+tile.StackedWoodHoriz2.Kapok.name=成堆木棉原木
+tile.StackedWoodHoriz.Maple.name=成堆枫树原木
+tile.StackedWoodHoriz.Oak.name=成堆橡树原木
+tile.StackedWoodHoriz2.Pine.name=成堆松树原木
+tile.StackedWoodHoriz2.Sequoia.name=成堆红杉原木
+tile.StackedWoodHoriz2.Spruce.name=成堆云杉原木
+tile.StackedWoodHoriz2.Sycamore.name=成堆悬铃原木
+tile.StackedWoodHoriz2.White Cedar.name=成堆北美香柏原木
+tile.StackedWoodHoriz2.White Elm.name=成堆榆树原木
+tile.StackedWoodHoriz2.Willow.name=成堆柳树原木
+tile.StackedWoodHoriz3.Palm.name=成堆棕榈原木
+tile.StackedWoodHoriz3.Ebony.name=成堆黑檀原木
+
+tile.sapling2.Acacia.name=金合欢树苗
+tile.sapling.Ash.name=白蜡树苗
+tile.sapling.Aspen.name=白杨树苗
+tile.sapling.Birch.name=桦树苗
+tile.sapling.Chestnut.name=栗树苗
+tile.sapling.Douglas Fir.name=花旗松树苗
+tile.sapling.Hickory.name=山核桃树苗
+tile.sapling.Kapok.name=木棉树苗
+tile.sapling.Maple.name=枫树苗
+tile.sapling.Oak.name=橡树苗
+tile.sapling.Pine.name=松树苗
+tile.sapling.Sequoia.name=红杉树苗
+tile.sapling.Spruce.name=云杉树苗
+tile.sapling.Sycamore.name=悬铃树苗
+tile.sapling.White Cedar.name=北美香柏树苗
+tile.sapling.White Elm.name=榆树树苗
+tile.sapling.Willow.name=柳树苗
+tile.sapling2.Palm.name=棕榈树苗
+tile.sapling2.Ebony.name=黑檀树苗
+
+tile.leaves2.name=金合欢树叶
+tile.leaves2.Acacia.name=金合欢树叶
+tile.leaves.Ash.name=白蜡树叶
+tile.leaves.Aspen.name=白杨树叶
+tile.leaves.Birch.name=桦树叶
+tile.leaves.Chestnut.name=栗树叶
+tile.leaves.Douglas Fir.name=花旗松树叶
+tile.leaves.Hickory.name=山核桃树叶
+tile.leaves.Kapok.name=木棉树叶
+tile.leaves.Maple.name=枫树叶
+tile.leaves.Oak.name=橡树叶
+tile.leaves.Pine.name=松树叶
+tile.leaves.Sequoia.name=红杉树叶
+tile.leaves.Spruce.name=云杉树叶
+tile.leaves.Sycamore.name=悬铃树叶
+tile.leaves.White Cedar.name=北美香柏树叶
+tile.leaves.White Elm.name=榆树树叶
+tile.leaves.Willow.name=柳树叶
+tile.leaves2.Ebony.name=黑檀树叶
+tile.leaves2.Fever.name=金鸡纳树叶
+tile.leaves2.Baobab.name=猴面包树叶
+tile.leaves2.Limba.name=榄仁树树叶
+tile.leaves2.Mahogany.name=桃花心木树叶
+tile.leaves2.Teak.name=柚木树叶
+tile.leaves2.Bamboo.name=竹叶
+tile.leaves2.Gingko.name=银杏树树叶
+tile.leaves2.Fruitwood.name=果木树叶
+tile.leaves2.Mangrove.name=红树树叶
+
+tile.wood2.Acacia.name=金合欢木板
+tile.wood.Ash.name=白蜡木板
+tile.wood.Aspen.name=白杨木板
+tile.wood.Birch.name=桦木板
+tile.wood.Chestnut.name=栗木板
+tile.wood.Douglas Fir.name=花旗松木板
+tile.wood.Hickory.name=山核桃木板
+tile.wood.Kapok.name=木棉木板
+tile.wood.Maple.name=枫木板
+tile.wood.Oak.name=橡木板
+tile.wood.Pine.name=松木板
+tile.wood.Sequoia.name=红杉木板
+tile.wood.Spruce.name=云杉木板
+tile.wood.Sycamore.name=悬铃木板
+tile.wood.White Cedar.name=北美香柏木板
+tile.wood.White Elm.name=榆树木板
+tile.wood.Willow.name=柳木板
+tile.wood2.Palm.name=棕榈木板
+tile.wood2.Ebony.name=黑檀木板
+
+tile.plaster wood2.Acacia.name=打上石膏的金合欢木板
+tile.plaster wood.Ash.name=打上石膏的白蜡木板
+tile.plaster wood.Aspen.name=打上石膏的白杨木板
+tile.plaster wood.Birch.name=打上石膏的桦木板
+tile.plaster wood.Chestnut.name=打上石膏的栗木板
+tile.plaster wood.Douglas Fir.name=打上石膏的花旗松木板
+tile.plaster wood.Hickory.name=打上石膏的山核桃木板
+tile.plaster wood.Kapok.name=打上石膏的木棉木板
+tile.plaster wood.Maple.name=打上石膏的枫木板
+tile.plaster wood.Oak.name=打上石膏的橡木板
+tile.plaster wood.Pine.name=打上石膏的松木板
+tile.plaster wood.Sequoia.name=打上石膏的红杉木板
+tile.plaster wood.Spruce.name=打上石膏的云杉木板
+tile.plaster wood.Sycamore.name=打上石膏的悬铃木板
+tile.plaster wood.White Cedar.name=打上石膏的北美香柏木板
+tile.plaster wood.White Elm.name=打上石膏的榆树木板
+tile.plaster wood.Willow.name=打上石膏的柳木板
+tile.plaster wood2.Palm.name=打上石膏的棕榈木板
+tile.plaster wood2.Ebony.name=打上石膏的黑檀木板
+
+tile.fruitTreeWood.name=果树
+tile.fruitTreeLeaves.name=果树树叶
+tile.fruitTreeLeaves2.name=果树树叶
+
+tile.Door Acacia.name=金合欢木门
+tile.Door Ash.name=白蜡木门
+tile.Door Aspen.name=白杨木门
+tile.Door Birch.name=桦木门
+tile.Door Chestnut.name=栗木门
+tile.Door Douglas Fir.name=花旗松木门
+tile.Door Hickory.name=山核桃木门
+tile.Door Kapok.name=木棉木门
+tile.Door Maple.name=枫木门
+tile.Door Oak.name=橡木门
+tile.Door Pine.name=松木门
+tile.Door Sequoia.name=红杉木门
+tile.Door Spruce.name=云杉木门
+tile.Door Sycamore.name=悬铃木门
+tile.Door White Cedar.name=北美香柏木门
+tile.Door White Elm.name=榆树木门
+tile.Door Willow.name=柳木门
+tile.Door Palm.name=棕榈木门
+tile.Door Ebony.name=黑檀木门
+
+tile.Barrel.Acacia.name=金合欢木桶
+tile.Barrel.Ash.name=白蜡木桶
+tile.Barrel.Aspen.name=白杨木桶
+tile.Barrel.Birch.name=桦木桶
+tile.Barrel.Chestnut.name=栗木桶
+tile.Barrel.Douglas Fir.name=花旗松木桶
+tile.Barrel.Hickory.name=山核桃木桶
+tile.Barrel.Kapok.name=木棉木桶
+tile.Barrel.Maple.name=枫木桶
+tile.Barrel.Oak.name=橡木桶
+tile.Barrel.Pine.name=松木桶
+tile.Barrel.Sequoia.name=红杉木桶
+tile.Barrel.Spruce.name=云杉木桶
+tile.Barrel.Sycamore.name=悬铃木桶
+tile.Barrel.White Cedar.name=北美香柏木桶
+tile.Barrel.White Elm.name=榆树木桶
+tile.Barrel.Willow.name=柳木桶
+tile.Barrel.Palm.name=棕榈木桶
+tile.Barrel.Ebony.name=黑檀木桶
+
+tile.Loom.Acacia.name=金合欢织布机
+tile.Loom.Ash.name=白蜡树织布机
+tile.Loom.Aspen.name=白杨木织布机
+tile.Loom.Birch.name=桦树织布机
+tile.Loom.Chestnut.name=栗树织布机
+tile.Loom.Douglas Fir.name=花旗松织布机
+tile.Loom.Hickory.name=山核桃织布机
+tile.Loom.Kapok.name=木棉织布机
+tile.Loom.Maple.name=枫树织布机
+tile.Loom.Oak.name=橡树织布机
+tile.Loom.Pine.name=松树织布机
+tile.Loom.Sequoia.name=红杉织布机
+tile.Loom.Spruce.name=云杉织布机
+tile.Loom.Sycamore.name=悬铃木织布机
+tile.Loom.White Cedar.name=北美香柏树织布机
+tile.Loom.White Elm.name=榆树织布机
+tile.Loom.Willow.name=柳木织布机
+tile.Loom.Palm.name=棕榈织布机
+tile.Loom.Ebony.name=黑檀织布机
+
+tile.FenceTFC.Acacia.name=金合欢木栅栏
+tile.FenceTFC.Ash.name=白蜡木栅栏
+tile.FenceTFC.Aspen.name=白杨木栅栏
+tile.FenceTFC.Birch.name=桦木栅栏
+tile.FenceTFC.Chestnut.name=栗木栅栏
+tile.FenceTFC.Douglas Fir.name=花旗松木栅栏
+tile.FenceTFC.Hickory.name=山核桃木栅栏
+tile.FenceTFC.Kapok.name=木棉木栅栏
+tile.FenceTFC.Maple.name=枫木栅栏
+tile.FenceTFC.Oak.name=橡木栅栏
+tile.FenceTFC.Pine.name=松木栅栏
+tile.FenceTFC.Sequoia.name=红杉木栅栏
+tile.FenceTFC.Spruce.name=云杉木栅栏
+tile.FenceTFC.Sycamore.name=悬铃木栅栏
+tile.FenceTFC.White Cedar.name=北美香柏木栅栏
+tile.FenceTFC.White Elm.name=榆树木栅栏
+tile.FenceTFC.Willow.name=柳木栅栏
+tile.FenceTFC.Palm.name=棕榈木栅栏
+tile.FenceTFC.Ebony.name=黑檀木栅栏
+
+tile.FenceGateTFC.Acacia.name=金合欢木栅栏门
+tile.FenceGateTFC.Ash.name=白蜡木栅栏门
+tile.FenceGateTFC.Aspen.name=白杨木栅栏门
+tile.FenceGateTFC.Birch.name=桦木栅栏门
+tile.FenceGateTFC.Chestnut.name=栗木栅栏门
+tile.FenceGateTFC.Douglas Fir.name=花旗松木栅栏门
+tile.FenceGateTFC.Hickory.name=山核桃木栅栏门
+tile.FenceGateTFC.Kapok.name=木棉木栅栏门
+tile.FenceGateTFC.Maple.name=枫木栅栏门
+tile.FenceGateTFC.Oak.name=橡木栅栏门
+tile.FenceGateTFC.Pine.name=松木栅栏门
+tile.FenceGateTFC.Sequoia.name=红杉木栅栏门
+tile.FenceGateTFC.Spruce.name=云杉木栅栏门
+tile.FenceGateTFC.Sycamore.name=悬铃木栅栏门
+tile.FenceGateTFC.White Cedar.name=北美香柏木栅栏门
+tile.FenceGateTFC.White Elm.name=榆树木栅栏门
+tile.FenceGateTFC.Willow.name=柳木栅栏门
+tile.FenceGateTFC.Palm.name=棕榈木栅栏门
+tile.FenceGateTFC.Ebony.name=黑檀木栅栏门
+
+tile.ArmourStand.Acacia.name=金合欢木盔甲架
+tile.ArmourStand.Ash.name=白蜡木盔甲架
+tile.ArmourStand.Aspen.name=白杨木盔甲架
+tile.ArmourStand.Birch.name=桦木盔甲架
+tile.ArmourStand.Chestnut.name=栗木盔甲架
+tile.ArmourStand.Douglas Fir.name=花旗松木盔甲架
+tile.ArmourStand.Hickory.name=山核桃木盔甲架
+tile.ArmourStand.Kapok.name=木棉木盔甲架
+tile.ArmourStand.Maple.name=枫木盔甲架
+tile.ArmourStand.Oak.name=橡木盔甲架
+tile.ArmourStand.Pine.name=松木盔甲架
+tile.ArmourStand.Sequoia.name=红杉木盔甲架
+tile.ArmourStand.Spruce.name=云杉木盔甲架
+tile.ArmourStand.Sycamore.name=悬铃木盔甲架
+tile.ArmourStand.White Cedar.name=北美香柏木盔甲架
+tile.ArmourStand.White Elm.name=榆树木盔甲架
+tile.ArmourStand.Willow.name=柳木盔甲架
+tile.ArmourStand.Palm.name=棕榈木盔甲架
+tile.ArmourStand.Ebony.name=黑檀木盔甲架
+
+tile.WoodSupportV2.Acacia.name=金合欢木支撑柱
+tile.WoodSupportV.Ash.name=白蜡木支撑柱
+tile.WoodSupportV.Aspen.name=白杨木支撑柱
+tile.WoodSupportV.Birch.name=桦木支撑柱
+tile.WoodSupportV.Chestnut.name=栗木支撑柱
+tile.WoodSupportV.Douglas Fir.name=花旗松支撑柱
+tile.WoodSupportV.Hickory.name=山核桃木支撑柱
+tile.WoodSupportV.Kapok.name=木棉木支撑柱
+tile.WoodSupportV.Maple.name=枫木支撑柱
+tile.WoodSupportV.Oak.name=橡木支撑柱
+tile.WoodSupportV.Pine.name=松木支撑柱
+tile.WoodSupportV.Sequoia.name=红杉木支撑柱
+tile.WoodSupportV.Spruce.name=云杉木支撑柱
+tile.WoodSupportV.Sycamore.name=悬铃木支撑柱
+tile.WoodSupportV.White Cedar.name=北美香柏树支撑柱
+tile.WoodSupportV.White Elm.name=榆树木支撑柱
+tile.WoodSupportV.Willow.name=柳木支撑柱
+tile.WoodSupportV2.Palm.name=棕榈木支撑柱
+tile.WoodSupportV2.Ebony.name=黑檀木支撑柱
+
+tile.WoodSupportH2.name=木支撑柱
+tile.WoodSupportH2.Acacia.name=金合欢木支撑柱
+tile.WoodSupportH.Ash.name=白蜡木支撑柱
+tile.WoodSupportH.Aspen.name=白杨木支撑柱
+tile.WoodSupportH.Birch.name=桦木支撑柱
+tile.WoodSupportH.Chestnut.name=栗木支撑柱
+tile.WoodSupportH.Douglas Fir.name=花旗松支撑柱
+tile.WoodSupportH.Hickory.name=山核桃木支撑柱
+tile.WoodSupportH.Kapok.name=木棉木支撑柱
+tile.WoodSupportH.Maple.name=枫木支撑柱
+tile.WoodSupportH.Oak.name=橡木支撑柱
+tile.WoodSupportH.Pine.name=松木支撑柱
+tile.WoodSupportH.Sequoia.name=红杉木支撑柱
+tile.WoodSupportH.Spruce.name=云杉木支撑柱
+tile.WoodSupportH.Sycamore.name=悬铃木支撑柱
+tile.WoodSupportH.White Cedar.name=北美香柏树支撑柱
+tile.WoodSupportH.White Elm.name=榆树木支撑柱
+tile.WoodSupportH.Willow.name=柳木支撑柱
+tile.WoodSupportH2.Palm.name=棕榈木支撑柱
+tile.WoodSupportH2.Ebony.name=黑檀木支撑柱
+
+tile.Toolrack.Acacia.name=金合欢木工具架
+tile.Toolrack.Ash.name=白蜡木工具架
+tile.Toolrack.Aspen.name=白杨木工具架
+tile.Toolrack.Birch.name=桦木工具架
+tile.Toolrack.Chestnut.name=栗木工具架
+tile.Toolrack.Douglas Fir.name=花旗松木工具架
+tile.Toolrack.Hickory.name=山核桃木工具架
+tile.Toolrack.Kapok.name=木棉木工具架
+tile.Toolrack.Maple.name=枫木工具架
+tile.Toolrack.Oak.name=橡木工具架
+tile.Toolrack.Pine.name=松木工具架
+tile.Toolrack.Sequoia.name=红杉木工具架
+tile.Toolrack.Spruce.name=云杉木工具架
+tile.Toolrack.Sycamore.name=悬铃木工具架
+tile.Toolrack.White Cedar.name=北美香柏木工具架
+tile.Toolrack.White Elm.name=榆树木工具架
+tile.Toolrack.Willow.name=柳木工具架
+tile.Toolrack.Palm.name=棕榈木工具架
+tile.Toolrack.Ebony.name=黑檀木工具架
+
+#=======================
+#= Tools/Weapons/Armor =
+#=======================
+
+#== Stone Heads ==
+item.Stone Hammer Head.name=石锤头
+item.Stone Knife Blade.name=石刀刃
+
+item.IgIn Stone Axe Head.name=石斧刃
+item.IgIn Stone Hoe Head.name=石锄头
+item.IgIn Stone Javelin Head.name=石标枪头
+item.IgIn Stone Shovel Head.name=石铲头
+
+item.Sed Stone Axe Head.name=石斧刃
+item.Sed Stone Hoe Head.name=石锄头
+item.Sed Stone Javelin Head.name=石标枪头
+item.Sed Stone Shovel Head.name=石铲头
+
+item.IgEx Stone Axe Head.name=石斧刃
+item.IgEx Stone Hoe Head.name=石锄头
+item.IgEx Stone Javelin Head.name=石标枪头
+item.IgEx Stone Shovel Head.name=石铲头
+
+item.MM Stone Axe Head.name=石斧刃
+item.MM Stone Hoe Head.name=石锄头
+item.MM Stone Javelin Head.name=石标枪头
+item.MM Stone Shovel Head.name=石铲头
+
+#== Stone Tools ==
+item.Stone Axe.name=石斧
+item.IgIn Stone Axe.name=石斧
+item.Sed Stone Axe.name=石斧
+item.IgEx Stone Axe.name=石斧
+item.MM Stone Axe.name=石斧
+
+item.Stone Hammer.name=石锤
+
+item.Stone Hoe.name=石锄
+item.IgIn Stone Hoe.name=石锄
+item.Sed Stone Hoe.name=石锄
+item.IgEx Stone Hoe.name=石锄
+item.MM Stone Hoe.name=石锄
+
+item.Stone Javelin.name=石标枪
+item.IgIn Stone Javelin.name=石标枪
+item.Sed Stone Javelin.name=石标枪
+item.IgEx Stone Javelin.name=石标枪
+item.MM Stone Javelin.name=石标枪
+
+item.Stone Knife.name=石刀
+
+item.Stone Shovel.name=石铲
+item.IgIn Stone Shovel.name=石铲
+item.Sed Stone Shovel.name=石铲
+item.IgEx Stone Shovel.name=石铲
+item.MM Stone Shovel.name=石铲
+
+#== Metal Heads ==
+#=== Axe Head ===
+item.Bismuth Bronze Axe Head.name=铋青铜斧刃
+item.Black Bronze Axe Head.name=黑青铜斧刃
+item.Black Steel Axe Head.name=黑钢斧刃
+item.Blue Steel Axe Head.name=蓝钢斧刃
+item.Bronze Axe Head.name=青铜斧刃
+item.Copper Axe Head.name=铜斧刃
+item.Red Steel Axe Head.name=红钢斧刃
+item.Steel Axe Head.name=钢斧刃
+item.Wrought Iron Axe Head.name=锻铁斧刃
+
+#=== Chisel Head ===
+item.Bismuth Bronze Chisel Head.name=铋青铜凿子头
+item.Black Bronze Chisel Head.name=黑青铜凿子头
+item.Black Steel Chisel Head.name=黑钢凿子头
+item.Blue Steel Chisel Head.name=蓝钢凿子头
+item.Bronze Chisel Head.name=青铜凿子头
+item.Copper Chisel Head.name=铜凿子头
+item.Red Steel Chisel Head.name=红钢凿子头
+item.Steel Chisel Head.name=钢凿子头
+item.Wrought Iron Chisel Head.name=锻铁凿子头
+
+#=== Hammer Head ===
+item.Bismuth Bronze Hammer Head.name=铋青铜锤头
+item.Black Bronze Hammer Head.name=黑青铜锤头
+item.Black Steel Hammer Head.name=黑钢锤头
+item.Blue Steel Hammer Head.name=蓝钢锤头
+item.Bronze Hammer Head.name=青铜锤头
+item.Copper Hammer Head.name=铜锤头
+item.Red Steel Hammer Head.name=红钢锤头
+item.Steel Hammer Head.name=钢锤头
+item.Wrought Iron Hammer Head.name=锻铁锤头
+
+#=== Hoe Head ===
+item.Bismuth Bronze Hoe Head.name=铋青铜锄头
+item.Black Bronze Hoe Head.name=黑青铜锄头
+item.Black Steel Hoe Head.name=黑钢锄头
+item.Blue Steel Hoe Head.name=蓝钢锄头
+item.Bronze Hoe Head.name=青铜锄头
+item.Copper Hoe Head.name=铜锄头
+item.Red Steel Hoe Head.name=红钢锄头
+item.Steel Hoe Head.name=钢锄头
+item.Wrought Iron Hoe Head.name=锻铁锄头
+
+#=== Javelin Head ===
+item.Bismuth Bronze Javelin Head.name=铋青铜标枪头
+item.Black Bronze Javelin Head.name=黑青铜标枪头
+item.Black Steel Javelin Head.name=黑钢标枪头
+item.Blue Steel Javelin Head.name=蓝钢标枪头
+item.Bronze Javelin Head.name=青铜标枪头
+item.Copper Javelin Head.name=铜标枪头
+item.Red Steel Javelin Head.name=红钢标枪头
+item.Steel Javelin Head.name=钢标枪头
+item.Wrought Iron Javelin Head.name=锻铁标枪头
+
+#=== Knife Blade ===
+item.Bismuth Bronze Knife Blade.name=铋青铜刀刃
+item.Black Bronze Knife Blade.name=黑青铜刀刃
+item.Black Steel Knife Blade.name=黑钢刀刃
+item.Blue Steel Knife Blade.name=蓝钢刀刃
+item.Bronze Knife Blade.name=青铜刀刃
+item.Copper Knife Blade.name=铜刀刃
+item.Red Steel Knife Blade.name=红钢刀刃
+item.Steel Knife Blade.name=钢刀刃
+item.Wrought Iron Knife Blade.name=锻铁刀刃
+
+#=== Mace Head ===
+item.Bismuth Bronze Mace Head.name=铋青铜槌头
+item.Black Bronze Mace Head.name=黑青铜槌头
+item.Black Steel Mace Head.name=黑钢槌头
+item.Blue Steel Mace Head.name=蓝钢槌头
+item.Bronze Mace Head.name=青铜槌头
+item.Copper Mace Head.name=铜槌头
+item.Red Steel Mace Head.name=红钢槌头
+item.Steel Mace Head.name=钢槌头
+item.Wrought Iron Mace Head.name=锻铁槌头
+
+#=== Pickaxe Head ===
+item.Bismuth Bronze Pick Head.name=铋青铜镐头
+item.Black Bronze Pick Head.name=黑青铜镐头
+item.Black Steel Pick Head.name=黑钢镐头
+item.Blue Steel Pick Head.name=蓝钢镐头
+item.Bronze Pick Head.name=青铜镐头
+item.Copper Pick Head.name=铜镐头
+item.Red Steel Pick Head.name=红钢镐头
+item.Steel Pick Head.name=钢镐头
+item.Wrought Iron Pick Head.name=锻铁镐头
+
+#=== Prospector's Pick Head ===
+item.Bismuth Bronze ProPick Head.name=铋青铜勘矿镐头
+item.Black Bronze ProPick Head.name=黑青铜勘矿镐头
+item.Black Steel ProPick Head.name=黑钢勘矿镐头
+item.Blue Steel ProPick Head.name=蓝钢勘矿镐头
+item.Bronze ProPick Head.name=青铜勘矿镐头
+item.Copper ProPick Head.name=铜勘矿镐头
+item.Red Steel ProPick Head.name=红钢勘矿镐头
+item.Steel ProPick Head.name=钢勘矿镐头
+item.Wrought Iron ProPick Head.name=锻铁勘矿镐头
+
+#=== Trowel Head ===
+item.Bismuth Bronze Trowel Head.name=铋青铜抹子板
+item.Black Bronze Trowel Head.name=黑青铜抹子板
+item.Black Steel Trowel Head.name=黑钢抹子板
+item.Blue Steel Trowel Head.name=蓝钢抹子板
+item.Bronze Trowel Head.name=青铜抹子板
+item.Copper Trowel Head.name=铜抹子板
+item.Red Steel Trowel Head.name=红钢抹子板
+item.Steel Trowel Head.name=钢抹子板
+item.Wrought Iron Trowel Head.name=锻铁抹子板
+
+#=== Saw Blade ===
+item.Bismuth Bronze Saw Blade.name=铋青铜锯片
+item.Black Bronze Saw Blade.name=黑青铜锯片
+item.Black Steel Saw Blade.name=黑钢锯片
+item.Blue Steel Saw Blade.name=蓝钢锯片
+item.Bronze Saw Blade.name=青铜锯片
+item.Copper Saw Blade.name=铜锯片
+item.Red Steel Saw Blade.name=红钢锯片
+item.Steel Saw Blade.name=钢锯片
+item.Wrought Iron Saw Blade.name=锻铁锯片
+
+#=== Scythe Blade ===
+item.Bismuth Bronze Scythe Blade.name=铋青铜镰刀头
+item.Black Bronze Scythe Blade.name=黑青铜镰刀头
+item.Black Steel Scythe Blade.name=黑钢镰刀头
+item.Blue Steel Scythe Blade.name=蓝钢镰刀头
+item.Bronze Scythe Blade.name=青铜镰刀头
+item.Copper Scythe Blade.name=铜镰刀头
+item.Red Steel Scythe Blade.name=红钢镰刀头
+item.Steel Scythe Blade.name=钢镰刀头
+item.Wrought Iron Scythe Blade.name=锻铁镰刀头
+
+#=== Shovel Head ===
+item.Bismuth Bronze Shovel Head.name=铋青铜铲头
+item.Black Bronze Shovel Head.name=黑青铜铲头
+item.Black Steel Shovel Head.name=黑钢铲头
+item.Blue Steel Shovel Head.name=蓝钢铲头
+item.Bronze Shovel Head.name=青铜铲头
+item.Copper Shovel Head.name=铜铲头
+item.Red Steel Shovel Head.name=红钢铲头
+item.Steel Shovel Head.name=钢铲头
+item.Wrought Iron Shovel Head.name=锻铁铲头
+
+#=== Sword Blade ===
+item.Bismuth Bronze Sword Blade.name=铋青铜剑刃
+item.Black Bronze Sword Blade.name=黑青铜剑刃
+item.Black Steel Sword Blade.name=黑钢剑刃
+item.Blue Steel Sword Blade.name=蓝钢剑刃
+item.Bronze Sword Blade.name=青铜剑刃
+item.Copper Sword Blade.name=铜剑刃
+item.Red Steel Sword Blade.name=红钢剑刃
+item.Steel Sword Blade.name=钢剑刃
+item.Wrought Iron Sword Blade.name=锻铁剑刃
+
+#== Metal Tools ==
+#=== Axe ===
+item.Bismuth Bronze Axe.name=铋青铜斧
+item.Black Bronze Axe.name=黑青铜斧
+item.Black Steel Axe.name=黑钢斧
+item.Blue Steel Axe.name=蓝钢斧
+item.Bronze Axe.name=青铜斧
+item.Copper Axe.name=铜斧
+item.Red Steel Axe.name=红钢斧
+item.Steel Axe.name=钢斧
+item.Wrought Iron Axe.name=锻铁斧
+
+#=== Chisel ===
+item.Bismuth Bronze Chisel.name=铋青铜凿子
+item.Black Bronze Chisel.name=黑青铜凿子
+item.Black Steel Chisel.name=黑钢凿子
+item.Blue Steel Chisel.name=蓝钢凿子
+item.Bronze Chisel.name=青铜凿子
+item.Copper Chisel.name=铜凿子
+item.Red Steel Chisel.name=红钢凿子
+item.Steel Chisel.name=钢凿子
+item.Wrought Iron Chisel.name=锻铁凿子
+
+#=== Hammer ===
+item.Bismuth Bronze Hammer.name=铋青铜锤
+item.Black Bronze Hammer.name=黑青铜锤
+item.Black Steel Hammer.name=黑钢锤
+item.Blue Steel Hammer.name=蓝钢锤
+item.Bronze Hammer.name=青铜锤
+item.Copper Hammer.name=铜锤
+item.Red Steel Hammer.name=红钢锤
+item.Steel Hammer.name=钢锤
+item.Wrought Iron Hammer.name=锻铁锤
+
+#=== Hoe ===
+item.Bismuth Bronze Hoe.name=铋青铜锄
+item.Black Bronze Hoe.name=黑青铜锄
+item.Black Steel Hoe.name=黑钢锄
+item.Blue Steel Hoe.name=蓝钢锄
+item.Bronze Hoe.name=青铜锄
+item.Copper Hoe.name=铜锄
+item.Red Steel Hoe.name=红钢锄
+item.Steel Hoe.name=钢锄
+item.Wrought Iron Hoe.name=锻铁锄
+
+#=== Javelin ===
+item.Bismuth Bronze Javelin.name=铋青铜标枪
+item.Black Bronze Javelin.name=黑青铜标枪
+item.Black Steel Javelin.name=黑钢标枪
+item.Blue Steel Javelin.name=蓝钢标枪
+item.Bronze Javelin.name=青铜标枪
+item.Copper Javelin.name=铜标枪
+item.Red Steel Javelin.name=红钢标枪
+item.Steel Javelin.name=钢标枪
+item.Wrought Iron Javelin.name=锻铁标枪
+
+#=== Knife ===
+item.Bismuth Bronze Knife.name=铋青铜刀
+item.Black Bronze Knife.name=黑青铜刀
+item.Black Steel Knife.name=黑钢刀
+item.Blue Steel Knife.name=蓝钢刀
+item.Bronze Knife.name=青铜刀
+item.Copper Knife.name=铜刀
+item.Red Steel Knife.name=红钢刀
+item.Steel Knife.name=钢刀
+item.Wrought Iron Knife.name=锻铁刀
+
+#=== Mace ===
+item.Bismuth Bronze Mace.name=铋青铜槌
+item.Black Bronze Mace.name=黑青铜槌
+item.Black Steel Mace.name=黑钢槌
+item.Blue Steel Mace.name=蓝钢槌
+item.Bronze Mace.name=青铜槌
+item.Copper Mace.name=铜槌
+item.Red Steel Mace.name=红钢槌
+item.Steel Mace.name=钢槌
+item.Wrought Iron Mace.name=锻铁槌
+
+#=== Pickaxe ===
+item.Bismuth Bronze Pick.name=铋青铜镐
+item.Black Bronze Pick.name=黑青铜镐
+item.Black Steel Pick.name=黑钢镐
+item.Blue Steel Pick.name=蓝钢镐
+item.Bronze Pick.name=青铜镐
+item.Copper Pick.name=铜镐
+item.Red Steel Pick.name=红钢镐
+item.Steel Pick.name=钢镐
+item.Wrought Iron Pick.name=锻铁镐
+
+#=== Prospector's Pick ===
+item.Bismuth Bronze ProPick.name=铋青铜勘矿镐
+item.Black Bronze ProPick.name=黑青铜勘矿镐
+item.Black Steel ProPick.name=黑钢勘矿镐
+item.Blue Steel ProPick.name=蓝钢勘矿镐
+item.Bronze ProPick.name=青铜勘矿镐
+item.Copper ProPick.name=铜勘矿镐
+item.Red Steel ProPick.name=红钢勘矿镐
+item.Steel ProPick.name=钢勘矿镐
+item.Wrought Iron ProPick.name=锻铁勘矿镐
+
+#=== Trowel ===
+item.Bismuth Bronze Trowel.name=铋青铜抹子
+item.Black Bronze Trowel.name=黑青铜抹子
+item.Black Steel Trowel.name=黑钢抹子
+item.Blue Steel Trowel.name=蓝钢抹子
+item.Bronze Trowel.name=青铜抹子
+item.Copper Trowel.name=铜抹子
+item.Red Steel Trowel.name=红钢抹子
+item.Steel Trowel.name=钢抹子
+item.Wrought Iron Trowel.name=锻铁抹子
+
+#=== Saw ===
+item.Bismuth Bronze Saw.name=铋青铜锯
+item.Black Bronze Saw.name=黑青铜锯
+item.Black Steel Saw.name=黑钢锯
+item.Blue Steel Saw.name=蓝钢锯
+item.Bronze Saw.name=青铜锯
+item.Copper Saw.name=铜锯
+item.Red Steel Saw.name=红钢锯
+item.Steel Saw.name=钢锯
+item.Wrought Iron Saw.name=锻铁锯
+
+#=== Scythe ===
+item.Bismuth Bronze Scythe.name=铋青铜镰刀
+item.Black Bronze Scythe.name=黑青铜镰刀
+item.Black Steel Scythe.name=黑钢镰刀
+item.Blue Steel Scythe.name=蓝钢镰刀
+item.Bronze Scythe.name=青铜镰刀
+item.Copper Scythe.name=铜镰刀
+item.Red Steel Scythe.name=红钢镰刀
+item.Steel Scythe.name=钢镰刀
+item.Wrought Iron Scythe.name=锻铁镰刀
+
+#=== Shovel ===
+item.Bismuth Bronze Shovel.name=铋青铜铲
+item.Black Bronze Shovel.name=黑青铜铲
+item.Black Steel Shovel.name=黑钢铲
+item.Blue Steel Shovel.name=蓝钢铲
+item.Bronze Shovel.name=青铜铲
+item.Copper Shovel.name=铜铲
+item.Red Steel Shovel.name=红钢铲
+item.Steel Shovel.name=钢铲
+item.Wrought Iron Shovel.name=锻铁铲
+
+#=== Sword ===
+item.Bismuth Bronze Sword.name=铋青铜剑
+item.Black Bronze Sword.name=黑青铜剑
+item.Black Steel Sword.name=黑钢剑
+item.Blue Steel Sword.name=蓝钢剑
+item.Bronze Sword.name=青铜剑
+item.Copper Sword.name=铜剑
+item.Red Steel Sword.name=红钢剑
+item.Steel Sword.name=钢剑
+item.Wrought Iron Sword.name=锻铁剑
+
+#=== Tuyere ===
+item.Bismuth Bronze Tuyere.name=铋青铜鼓风嘴
+item.Black Bronze Tuyere.name=黑青铜鼓风嘴
+item.Black Steel Tuyere.name=黑钢鼓风嘴
+item.Blue Steel Tuyere.name=蓝钢鼓风嘴
+item.Bronze Tuyere.name=青铜鼓风嘴
+item.Copper Tuyere.name=铜质鼓风嘴
+item.Red Steel Tuyere.name=红钢鼓风嘴
+item.Steel Tuyere.name=钢质鼓风嘴
+item.Wrought Iron Tuyere.name=锻铁鼓风嘴
+
+#== Armor ==
+#=== Helmet ===
+item.Bismuth Bronze Unfinished Helmet.name=未完成铋青铜头盔
+item.Black Bronze Unfinished Helmet.name=未完成黑青铜头盔
+item.Black Steel Unfinished Helmet.name=未完成黑钢头盔
+item.Blue Steel Unfinished Helmet.name=未完成蓝钢头盔
+item.Bronze Unfinished Helmet.name=未完成青铜头盔
+item.Copper Unfinished Helmet.name=未完成铜头盔
+item.Red Steel Unfinished Helmet.name=未完成红钢头盔
+item.Steel Unfinished Helmet.name=未完成钢头盔
+item.Wrought Iron Unfinished Helmet.name=未完成锻铁头盔
+item.Bismuth Bronze Helmet.name=铋青铜头盔
+item.Black Bronze Helmet.name=黑青铜头盔
+item.Black Steel Helmet.name=黑钢头盔
+item.Blue Steel Helmet.name=蓝钢头盔
+item.Bronze Helmet.name=青铜头盔
+item.Copper Helmet.name=铜头盔
+item.Red Steel Helmet.name=红钢头盔
+item.Steel Helmet.name=钢头盔
+item.Wrought Iron Helmet.name=锻铁头盔
+item.helmetCloth.name=皮革帽子
+item.Cotton.name=棉桃
+item.CottonYarn.name=棉纱
+item.CottonCloth.name=棉布
+item.Bag Piece.leather.name=皮包片
+item.Bag Piece.hide.name=生皮包片
+item.Tequila.name=烈龙舌兰酒
+item.Agave.name=龙舌兰
+item.Seeds Agave.name=龙舌兰种子
+item.Sisal Fibre.name=剑麻纤维
+item.Sack Piece.burlap.name=麻袋片
+
+#=== Chestplate ===
+item.Bismuth Bronze Unfinished Chestplate.name=未完成铋青铜胸甲
+item.Black Bronze Unfinished Chestplate.name=未完成黑青铜胸甲
+item.Black Steel Unfinished Chestplate.name=未完成黑钢胸甲
+item.Blue Steel Unfinished Chestplate.name=未完成蓝钢胸甲
+item.Bronze Unfinished Chestplate.name=未完成青铜胸甲
+item.Copper Unfinished Chestplate.name=未完成铜胸甲
+item.Red Steel Unfinished Chestplate.name=未完成红钢胸甲
+item.Steel Unfinished Chestplate.name=未完成钢胸甲
+item.Wrought Iron Unfinished Chestplate.name=未完成锻铁胸甲
+item.Bismuth Bronze Chestplate.name=铋青铜胸甲
+item.Black Bronze Chestplate.name=黑青铜胸甲
+item.Black Steel Chestplate.name=黑钢胸甲
+item.Blue Steel Chestplate.name=蓝钢胸甲
+item.Bronze Chestplate.name=青铜胸甲
+item.Copper Chestplate.name=铜胸甲
+item.Red Steel Chestplate.name=红钢胸甲
+item.Steel Chestplate.name=钢胸甲
+item.Wrought Iron Chestplate.name=锻铁胸甲
+item.chestplateCloth.name=皮革衬衫
+
+#=== Greaves ===
+item.Bismuth Bronze Unfinished Greaves.name=未完成铋青铜护胫
+item.Black Bronze Unfinished Greaves.name=未完成黑青铜护胫
+item.Black Steel Unfinished Greaves.name=未完成黑钢护胫
+item.Blue Steel Unfinished Greaves.name=未完成蓝钢护胫
+item.Bronze Unfinished Greaves.name=未完成青铜护胫
+item.Copper Unfinished Greaves.name=未完成铜护胫
+item.Red Steel Unfinished Greaves.name=未完成红钢护胫
+item.Steel Unfinished Greaves.name=未完成钢护胫
+item.Wrought Iron Unfinished Greaves.name=未完成锻铁护胫
+item.Bismuth Bronze Greaves.name=铋青铜护胫
+item.Black Bronze Greaves.name=黑青铜护胫
+item.Black Steel Greaves.name=黑钢护胫
+item.Blue Steel Greaves.name=蓝钢护胫
+item.Bronze Greaves.name=青铜护胫
+item.Copper Greaves.name=铜护胫
+item.Red Steel Greaves.name=红钢护胫
+item.Steel Greaves.name=钢护胫
+item.Wrought Iron Greaves.name=锻铁护胫
+item.leggingsCloth.name=皮裤
+
+#=== Boots ===
+item.Bismuth Bronze Unfinished Boots.name=未完成铋青铜靴子
+item.Black Bronze Unfinished Boots.name=未完成黑青铜靴子
+item.Black Steel Unfinished Boots.name=未完成黑钢靴子
+item.Blue Steel Unfinished Boots.name=未完成蓝钢靴子
+item.Bronze Unfinished Boots.name=未完成青铜靴子
+item.Copper Unfinished Boots.name=未完成铜靴子
+item.Red Steel Unfinished Boots.name=未完成红钢靴子
+item.Steel Unfinished Boots.name=未完成钢靴子
+item.Wrought Iron Unfinished Boots.name=未完成锻铁靴子
+item.Bismuth Bronze Boots.name=铋青铜靴子
+item.Black Bronze Boots.name=黑青铜靴子
+item.Black Steel Boots.name=黑钢靴子
+item.Blue Steel Boots.name=蓝钢靴子
+item.Bronze Boots.name=青铜靴子
+item.Copper Boots.name=铜靴子
+item.Red Steel Boots.name=红钢靴子
+item.Steel Boots.name=钢靴子
+item.Wrought Iron Boots.name=锻铁靴子
+item.bootsCloth.name=皮靴子
+
+#==========
+#= Metals =
+#==========
+item.Iron Bloom.name=精炼铁方坯
+item.Raw Iron Bloom.name=生铁方坯
+tile.Bloom.name=铁方坯
+
+#== Metal Chunks ==
+item.metalChunk.HCRedSteel.chunk.name=小块高碳红钢
+item.metalChunk.Brass.chunk.name=小块黄铜
+item.metalChunk.SterlingSilver.chunk.name=小块纯银
+item.metalChunk.WeakSteel.chunk.name=小块脆钢
+item.metalChunk.BlackBronze.chunk.name=小块黑青铜
+item.metalChunk.WeakRedSteel.chunk.name=小块脆红钢
+item.metalChunk.HCBlueSteel.chunk.name=小块高碳蓝钢
+item.metalChunk.Unknown.chunk.name=小块未知金属
+item.metalChunk.Platinum.chunk.name=小块铂
+item.metalChunk.Bismuth.chunk.name=小块铋
+item.metalChunk.WroughtIron.chunk.name=小块锻铁
+item.metalChunk.Lead.chunk.name=小块铅
+item.metalChunk.BismuthBronze.chunk.name=小块铋青铜
+item.metalChunk.Copper.chunk.name=小块铜
+item.metalChunk.Bronze.chunk.name=小块青铜
+item.metalChunk.Gold.chunk.name=小块金
+item.metalChunk.RedSteel.chunk.name=小块红钢
+item.metalChunk.RoseGold.chunk.name=小块玫瑰金
+item.metalChunk.BlueSteel.chunk.name=小块蓝钢
+item.metalChunk.Steel.chunk.name=小块钢
+item.metalChunk.Zinc.chunk.name=小块锌
+item.metalChunk.PigIron.chunk.name=小块生铁
+item.metalChunk.WeakBlueSteel.chunk.name=小块脆蓝钢
+item.metalChunk.Silver.chunk.name=小块银
+item.metalChunk.HCBlackSteel.chunk.name=小块高碳黑钢
+item.metalChunk.Tin.chunk.name=小块锡
+item.metalChunk.Nickel.chunk.name=小块镍
+item.metalChunk.Pewter.chunk.name=小块白镴
+item.metalChunk.BlackSteel.chunk.name=小块黑钢
+
+item.metalChunk.HCRedSteel.scrap.name=高碳红钢废料
+item.metalChunk.Brass.scrap.name=黄铜废料
+item.metalChunk.SterlingSilver.scrap.name=纯银废料
+item.metalChunk.WeakSteel.scrap.name=脆钢废料
+item.metalChunk.BlackBronze.scrap.name=黑青铜废料
+item.metalChunk.WeakRedSteel.scrap.name=脆红钢废料
+item.metalChunk.HCBlueSteel.scrap.name=高碳蓝钢废料
+item.metalChunk.Unknown.scrap.name=未知金属废料
+item.metalChunk.Platinum.scrap.name=铂废料
+item.metalChunk.Bismuth.scrap.name=铋废料
+item.metalChunk.WroughtIron.scrap.name=锻铁废料
+item.metalChunk.Lead.scrap.name=铅废料
+item.metalChunk.BismuthBronze.scrap.name=铋青铜废料
+item.metalChunk.Copper.scrap.name=铜废料
+item.metalChunk.Bronze.scrap.name=青铜废料
+item.metalChunk.Gold.scrap.name=金废料
+item.metalChunk.RedSteel.scrap.name=红钢废料
+item.metalChunk.RoseGold.scrap.name=玫瑰金废料
+item.metalChunk.Pewter.scrap.name=白镴废料
+item.metalChunk.BlueSteel.scrap.name=蓝钢废料
+item.metalChunk.Steel.scrap.name=钢废料
+item.metalChunk.Zinc.scrap.name=锌废料
+item.metalChunk.PigIron.scrap.name=生铁废料
+item.metalChunk.WeakBlueSteel.scrap.name=脆蓝钢废料
+item.metalChunk.Silver.scrap.name=银废料
+item.metalChunk.HCBlackSteel.scrap.name=高碳黑钢废料
+item.metalChunk.Tin.scrap.name=锡废料
+item.metalChunk.Nickel.scrap.name=镍废料
+item.metalChunk.BlackSteel.scrap.name=黑钢废料
+
+#== Unshaped ==
+item.Bismuth Bronze Unshaped.name=未成形:铋青铜
+item.Bismuth Unshaped.name=未成形:铋
+item.Black Bronze Unshaped.name=未成形:黑青铜
+item.Black Steel Unshaped.name=未成形:黑钢
+item.Blue Steel Unshaped.name=未成形:蓝钢
+item.Brass Unshaped.name=未成形:黄铜
+item.Bronze Unshaped.name=未成形:青铜
+item.Copper Unshaped.name=未成形:铜
+item.Gold Unshaped.name=未成形:金
+item.HC Black Steel Unshaped.name=未成形:高碳黑钢
+item.HC Blue Steel Unshaped.name=未成形:高碳蓝钢
+item.HC Red Steel Unshaped.name=未成形:高碳红钢
+item.HC Steel Unshaped.name=未成形:高碳钢
+item.Lead Unshaped.name=未成形:铅
+item.Nickel Unshaped.name=未成形:镍
+item.Pig Iron Unshaped.name=未成形:生铁
+item.Platinum Unshaped.name=未成形:铂
+item.Red Steel Unshaped.name=未成形:红钢
+item.Rose Gold Unshaped.name=未成形:玫瑰金
+item.Pewter Unshaped.name=未成型:白镴
+item.Silver Unshaped.name=未成形:银
+item.Steel Unshaped.name=未成形:钢
+item.Sterling Silver Unshaped.name=未成形:纯银
+item.Tin Unshaped.name=未成形:锡
+item.Unknown Unshaped.name=未成形:未知
+item.Weak Blue Steel Unshaped.name=未成形:脆蓝钢
+item.Weak Red Steel Unshaped.name=未成形:脆红钢
+item.Weak Steel Unshaped.name=未成形:脆钢
+item.Wrought Iron Unshaped.name=未成形:锻铁
+item.Zinc Unshaped.name=未成形:锌
+
+#== Ingot ==
+item.Bismuth Bronze Ingot.name=铋青铜锭
+item.Bismuth Ingot.name=铋锭
+item.Black Bronze Ingot.name=黑青铜锭
+item.Black Steel Ingot.name=黑钢锭
+item.Blue Steel Ingot.name=蓝钢锭
+item.Brass Ingot.name=黄铜锭
+item.Bronze Ingot.name=青铜锭
+item.Copper Ingot.name=铜锭
+item.Gold Ingot.name=金锭
+item.HC Black Steel Ingot.name=高碳黑钢锭
+item.HC Blue Steel Ingot.name=高碳蓝钢锭
+item.HC Red Steel Ingot.name=高碳红钢锭
+item.HC Steel Ingot.name=高碳钢锭
+item.Lead Ingot.name=铅锭
+item.Nickel Ingot.name=镍锭
+item.Pig Iron Ingot.name=生铁锭
+item.Platinum Ingot.name=铂锭
+item.Red Steel Ingot.name=红钢锭
+item.Rose Gold Ingot.name=玫瑰金锭
+item.Pewter Ingot.name=白镴锭
+item.Silver Ingot.name=银锭
+item.Steel Ingot.name=钢锭
+item.Sterling Silver Ingot.name=纯银锭
+item.Tin Ingot.name=锡锭
+item.Unknown Ingot.name=未知锭
+item.Weak Blue Steel Ingot.name=脆蓝钢锭
+item.Weak Red Steel Ingot.name=脆红钢锭
+item.Weak Steel Ingot.name=脆钢锭
+item.Wrought Iron Ingot.name=锻铁锭
+item.Zinc Ingot.name=锌锭
+
+item.leadBullet.name=铅弹丸
+
+#== Double Ingot ==
+item.Bismuth Bronze Double Ingot.name=铋青铜双层锭
+item.Bismuth Double Ingot.name=铋双层锭
+item.Black Bronze Double Ingot.name=黑青铜双层锭
+item.Black Steel Double Ingot.name=黑钢双层锭
+item.Blue Steel Double Ingot.name=蓝钢双层锭
+item.Brass Double Ingot.name=黄铜双层锭
+item.Bronze Double Ingot.name=青铜双层锭
+item.Copper Double Ingot.name=铜双层锭
+item.Gold Double Ingot.name=金双层锭
+item.Lead Double Ingot.name=铅双层锭
+item.Nickel Double Ingot.name=镍双层锭
+item.Pig Iron Double Ingot.name=生铁双层锭
+item.Platinum Double Ingot.name=铂双层锭
+item.Red Steel Double Ingot.name=红钢双层锭
+item.Rose Gold Double Ingot.name=玫瑰金双层锭
+item.Pewter Double Ingot.name=白镴双层锭
+item.Silver Double Ingot.name=银双层锭
+item.Steel Double Ingot.name=钢双层锭
+item.Sterling Silver Double Ingot.name=纯银双层锭
+item.Tin Double Ingot.name=锡双层锭
+item.Wrought Iron Double Ingot.name=锻铁双层锭
+item.Zinc Double Ingot.name=锌双层锭
+
+#== Sheet ==
+item.Bismuth Bronze Sheet.name=铋青铜薄板
+item.Bismuth Sheet.name=铋薄板
+item.Black Bronze Sheet.name=黑青铜薄板
+item.Black Steel Sheet.name=黑钢薄板
+item.Blue Steel Sheet.name=蓝钢薄板
+item.Brass Sheet.name=黄铜薄板
+item.Bronze Sheet.name=青铜薄板
+item.Copper Sheet.name=铜薄板
+item.Gold Sheet.name=金薄板
+item.Lead Sheet.name=铅薄板
+item.Nickel Sheet.name=镍薄板
+item.Pewter Sheet.name=白镴薄板
+item.Pig Iron Sheet.name=生铁薄板
+item.Platinum Sheet.name=铂薄板
+item.Red Steel Sheet.name=红钢薄板
+item.Rose Gold Sheet.name=玫瑰金薄板
+item.Pewter Gold Sheet.name=Pewter Gold Sheet
+item.Silver Sheet.name=银薄板
+item.Steel Sheet.name=钢薄板
+item.Sterling Silver Sheet.name=纯银薄板
+item.Tin Sheet.name=锡薄板
+item.Wrought Iron Sheet.name=锻铁薄板
+item.Zinc Sheet.name=锌薄板
+
+#== DoubleSheet ==
+item.Bismuth Bronze Double Sheet.name=铋青铜双层薄板
+item.Bismuth Double Sheet.name=铋双层薄板
+item.Black Bronze Double Sheet.name=黑青铜双层薄板
+item.Black Steel Double Sheet.name=黑钢双层薄板
+item.Blue Steel Double Sheet.name=蓝钢双层薄板
+item.Brass Double Sheet.name=黄铜双层薄板
+item.Bronze Double Sheet.name=青铜双层薄板
+item.Copper Double Sheet.name=铜双层薄板
+item.Gold Double Sheet.name=金双层薄板
+item.Lead Double Sheet.name=铅双层薄板
+item.Nickel Double Sheet.name=镍双层薄板
+item.Pig Iron Double Sheet.name=生铁双层薄板
+item.Platinum Double Sheet.name=铂双层薄板
+item.Red Steel Double Sheet.name=红钢双层薄板
+item.Rose Gold Double Sheet.name=玫瑰金双层薄板
+item.Pewter Double Sheet.name=白镴双层薄板
+item.Silver Double Sheet.name=银双层薄板
+item.Steel Double Sheet.name=钢双层薄板
+item.Sterling Silver Double Sheet.name=纯银双层薄板
+item.Tin Double Sheet.name=锡双层薄板
+item.Wrought Iron Double Sheet.name=锻铁双层薄板
+item.Zinc Double Sheet.name=锌双层薄板
+
+#== Misc ==
+item.Blueprint=蓝图
+
+#===========
+#= Devices =
+#===========
+tile.Bellows.name=风箱
+tile.Forge.name=锻造炉
+tile.BlastFurnace.name=高炉
+tile.SpawnMeter.name=保护计
+tile.Quern.name=磨石座
+tile.EarlyBloomery.name=锻铁炉
+tile.Molten.name=熔化炉
+tile.Crucible.name=坩埚
+tile.NestBox.name=窝箱
+item.SluiceItem.name=洗矿槽
+tile.Sluice.name=洗矿槽
+tile.LeatherRack.name=鞣革架
+tile.FoodPrep.name=厨台
+tile.MetalSheet.name=金属板
+tile.ingotpile.name=金属锭
+tile.SmokeRack.name=烟熏架
+tile.FlowerPot.name=花盆
+
+#== Anvils ==
+tile.Anvil.Stone.name=石砧
+tile.Anvil.Bismuth.name=铋砧
+tile.Anvil2.Bismuth Bronze.name=铋青铜砧
+tile.Anvil2.Black Bronze.name=黑青铜砧
+tile.Anvil.Black Steel.name=黑钢砧
+tile.Anvil.Blue Steel.name=蓝钢砧
+tile.Anvil.Bronze.name=青铜砧
+tile.Anvil.Copper.name=铜砧
+tile.Anvil.Red Steel.name=红钢砧
+tile.Anvil2.Rose Gold.name=玫瑰金砧
+tile.Anvil.Steel.name=钢砧
+tile.Anvil.Tin.name=锡砧
+tile.Anvil.Wrought Iron.name=锻铁砧
+tile.Anvil.Zinc.name=锌砧
+
+#==================
+#= Terrain Blocks =
+#==================
+tile.Grass.name=草地
+tile.DryGrass.name=干草地
+tile.PeatGrass.name=泥炭草地
+tile.ClayGrass.name=粘土草地
+tile.dirt.name=泥土
+tile.sand.name=沙子
+tile.Peat.name=泥炭
+tile.tilledSoil.name=农田
+tile.LooseRock.name=碎砾
+tile.Ice.name=冰
+
+#=================
+#= Miscellaneous =
+#=================
+#== Misc Items ==
+item.arrow.name=箭
+item.book.name=书
+item.stick.name=木棍
+item.coal.coal.name=煤炭
+item.coal.charcoal.name=木炭
+item.Fertilizer.name=化肥
+item.Reeds.name=芦苇
+
+item.Wooden Bucket Empty.name=木桶(空)
+item.Wooden Bucket Water.name=木桶(淡水)
+item.Wooden Bucket Salt Water.name=木桶(盐水)
+item.Wooden Bucket Milk.name=木桶(牛奶)
+item.Lime Water.name=石灰水
+item.Wooden Bucket Plaster.name=熟石膏(液态)
+item.Wooden Bucket Gypsum.name=熟石膏(固态)
+
+item.Red Steel Bucket Empty.name=红钢桶(空)
+item.Red Steel Bucket Water.name=红钢桶(淡水)
+item.Red Steel Bucket Salt Water.name=红钢桶(盐水)
+item.Red Steel Bucket Tannin.name=红钢桶(鞣酸)
+item.Blue Steel Bucket Empty.name=蓝钢桶(空)
+item.Blue Steel Bucket Lava.name=蓝钢桶(岩浆)
+
+item.GoldPan.name=淘金盘
+item.Gold Pan.Sand.name=淘金盘(沙子)
+item.Gold Pan.Gravel.name=淘金盘(沙砾)
+item.Gold Pan.Clay.name=淘金盘(粘土)
+item.Gold Pan.Dirt.name=淘金盘(泥土)
+item.Ink.name=墨点
+item.Firestarter.name=起火器
+
+item.Quern.name=磨石
+item.Blueprint.name=蓝图
+item.Nametag.name=命名牌
+item.WoolYarn.name=羊毛纱
+item.Wool.name=羊毛
+item.WoolCloth.name=羊毛布
+item.SilkCloth.name=丝绸
+item.BurlapCloth.name=麻布
+item.Mortar.name=砂浆
+item.Wooden Bucket Vinegar.name=木桶(醋)
+item.Leather Bag.Leather Bag.name=皮包
+item.Leather Bag.name=皮包
+item.Hide Bag.Hide Bag.name=生皮包
+item.Hide Bag.name=生皮包
+
+item.Hide.small.name=小块兽皮
+item.Hide.medium.name=中块兽皮
+item.Hide.large.name=大块兽皮
+item.Soaked Hide.small.name=小块浸泡皮革
+item.Soaked Hide.medium.name=中块浸泡皮革
+item.Soaked Hide.large.name=大块浸泡皮革
+item.Scraped Hide.small.name=小块刮制皮革
+item.Scraped Hide.medium.name=中块刮制皮革
+item.Scraped Hide.large.name=大块刮制皮革
+item.Prep Hide.small.name=小块预制皮革
+item.Prep Hide.medium.name=中块预制皮革
+item.Prep Hide.large.name=大块预制皮革
+item.Sheep Skin.small.name=小块羊皮
+item.Sheep Skin.medium.name=中块羊皮
+item.Sheep Skin.large.name=大块羊皮
+item.TFC Leather.name=皮革
+item.Flat Leather.name=揉平皮革
+item.leather.name=皮革
+
+item.minecartChest.name=箱子矿车
+item.fishingRod.name=鱼竿
+item.fishingRod.noHook.name=鱼竿(无钩)
+item.fishingRod.noLine.name=鱼竿(无线)
+
+item.Quiver.name=箭袋
+item.Rope.name=绳子
+item.Mud Brick.name=泥砖
+item.Wet Mud Brick.name=湿泥砖
+
+#======== Misc. Blocks========
+tile.Straw Hide Bed.name=茅草兽皮床
+tile.StrawHideBed.name=茅草兽皮床
+tile.customBed.sleep=这张床睡起来并不舒服, 但你还是睡着了
+tile.customBed.rain=正在下雨
+tile.BasicPipe.name=管道
+tile.ValvePipe.name=阀门
+tile.Smoke.name=烟
+tile.Torch.name=火把
+tile.TorchOff.name=熄灭的火把
+tile.Chest.name=箱子
+tile.Bookshelf.name=书架
+tile.Workbench.name=工作台
+tile.ButtonWood.name=木头按钮
+tile.Firepit.name=火堆
+tile.LogPile.name=原木垛
+tile.Charcoal.name=木炭
+tile.StoneDetailed.name=雕琢石块
+tile.stoneStairs.name=楼梯
+tile.stoneSlabs.name=台阶
+tile.stoneStalac.name=钟乳石
+tile.WoodConstruct.name=木材
+tile.MetalTrapDoor.name=活板门
+tile.Vessel.name=大缸
+tile.Grill.name=烤架
+
+tile.Sulfur.name=硫磺
+tile.Reeds.name=芦苇
+
+#= Misc. Plants =
+item.Sugarcane.name=甘蔗
+item.Hemp.name=亚麻
+item.Straw.name=茅草
+item.Jute.name=黄麻
+item.Jute Fibre.name=黄麻纤维
+
+tile.Fungi.mushroom_brown.name=棕蘑菇
+tile.Fungi.mushroom_red.name=红蘑菇
+tile.Cactus.name=仙人掌
+tile.Pumpkin.name=南瓜
+tile.Melon.name=西瓜
+tile.LitPumpkin.name=南瓜灯
+tile.Moss.name=苔藓
+tile.Thatch.name=茅草
+tile.ThatchRoof.name=茅草屋顶
+tile.Flora.Golden Rod.name=秋麒麟
+tile.Flora.Cat Tails.name=香蒲
+tile.Flora.Pond Weed.name=水中杂草
+tile.Teepee.name=帐篷
+tile.Bear Teepee.name=熊皮帐篷
+tile.Wolf Teepee.name=狼皮帐篷
+tile.Stick Teepee.name=编制帐篷
+tile.Fur Teepee.name=毛皮帐篷
+tile.Wooden Spear.name=木矛
+
+tile.WoodAxleBearing.name=木制轴承
+tile.WoodAxle.name=木轴
+tile.WaterWheel.name=水车
+tile.WoodCrankshaft.name=木制曲轴
+tile.WoodAxleCouple.name=木轴联轴器
+
+tile.customBed.tooCold=太冷了, 睡不着！
+tile.customBed.tooHot=太热了, 睡不着！
+tile.customBed.snow=下雪了！
+
+tile.teepee.tooCold=太冷了, 睡不着!
+tile.teepee.tooColdWicker=太冷了, 睡不着! 5摄氏度以上才可以休息。
+tile.teepee.tooColdHide=太冷了, 睡不着! -10摄氏度以上才可以休息。
+tile.teepee.tooHot=太热了, 睡不着!
+tile.teepee.snow=下雪了!
+
+item.Seeds Sugarcane.name=甘蔗种子
+item.Seeds Hemp.name=亚麻种子
+item.Seeds Jute.name=黄麻种子
+
+tile.TallGrass.tallgrass.name=高草
+tile.TallGrass.fern.name=大型蕨
+tile.TallGrass.shortgrass.name=矮草
+tile.LilyPad.name=睡莲
+tile.Vine.name=藤蔓
+tile.SeaGrassStill.name=海草
+tile.SeaGrassIce.name=霜冻海草
+
+tile.Flowers.flower_nasturtium.name=旱金莲
+tile.Flowers.flower_dandelion.name=蒲公英
+tile.Flowers.flower_meads_milkweed.name=乳草
+tile.Flowers.flower_tropical_milkweed.name=热带乳草
+tile.Flowers.flower_butterfly_milkweed.name=蝶乳草
+tile.Flowers.flower_calendula.name=金盏花
+tile.Flowers2.flower_rose.name=罂粟
+tile.Flowers2.flower_blue_orchid.name=兰花
+tile.Flowers2.flower_allium.name=绒球葱
+tile.Flowers2.flower_houstonia.name=茜草花
+tile.Flowers2.flower_tulip_red.name=红色郁金香
+tile.Flowers2.flower_tulip_orange.name=橙色郁金香
+tile.Flowers2.flower_tulip_white.name=白色郁金香
+tile.Flowers2.flower_tulip_pink.name=粉色郁金香
+tile.Flowers2.flower_oxeye_daisy.name=雏菊
+
+tile.SaltWater.name=流动的盐水
+tile.SaltWaterStationary.name=盐水
+tile.FreshWater.name=流动的淡水
+tile.FreshWaterStationary.name=淡水
+tile.HotWater.name=流动的热水
+tile.HotWaterStationary.name=热水
+tile.Lava.name=流动的岩浆
+tile.LavaStationary.name=岩浆
+
+#=======
+#= GUI =
+#=======
+gui.speed:=速度： 
+gui.Americas=美洲
+gui.Asia=亚洲
+gui.Africa=非洲
+gui.Europe=欧洲
+gui.region=地区：
+gui.nearestShore=最近的海岸在
+gui.sextantCalculating=计算中...
+gui.shoreTooDistant=附近无海岸。
+gui.notOcean=你必须待在深海。
+gui.needClockCompass=你需要一个黄铜表和黄铜罗盘来使用六分仪。
+gui.lookSun=你必须看着太阳。
+gui.lookEastWest=你必须面朝东或西。
+gui.sextantDay=白天才能使用。
+gui.sextantBlocked=什么东西挡住了你的视线。
+gui.N=北
+gui.NE=东北
+gui.E=东
+gui.SE=东南
+gui.S=南
+gui.SW=西南
+gui.W=西
+gui.NW=西北
+gui.time=时间:
+gui.AM=AM
+gui.PM=PM
+gui.heatedUntil=工作时间
+
+gui.Short=触及距离：短
+gui.Medium=触及距离：中
+gui.Far=触及距离：长
+
+attackspeed.0=最快
+attackspeed.1=极快
+attackspeed.2=快
+attackspeed.3=较快
+attackspeed.4=一般
+attackspeed.5=较慢
+attackspeed.6=慢
+attackspeed.7=极慢
+attackspeed.8=最慢
+
+attackspeed.-1= (-)
+attackspeed.-2= (--)
+attackspeed.+1= (+)
+attackspeed.+2= (++)
+
+#== Anvil GUI ==
+gui.Anvil.Plans=设计图
+gui.Anvil.Weld=焊接
+
+gui.Anvil.LightHit=轻击
+gui.Anvil.MediumHit=击打
+gui.Anvil.HeavyHit=重击
+gui.Anvil.Draw=牵引
+
+gui.Anvil.Punch=冲压
+gui.Anvil.Bend=弯曲
+gui.Anvil.Upset=镦锻
+gui.Anvil.Shrink=收缩
+
+gui.Anvil.Rules=规则
+gui.Anvil.Rule1=任意
+gui.Anvil.Rule2=击打, 任意
+gui.Anvil.Rule3=击打, 末尾
+gui.Anvil.Rule4=击打, 倒数第二
+gui.Anvil.Rule5=击打, 倒数第三
+gui.Anvil.Rule6=击打, 最后两个
+gui.Anvil.Rule7=击打, 最后三个
+gui.Anvil.Rule8=击打, 非最末
+gui.Anvil.Rule9=冲压, 任意
+gui.Anvil.Rule10=冲压, 末尾
+gui.Anvil.Rule11=冲压, 倒数第二
+gui.Anvil.Rule12=冲压, 倒数第三
+gui.Anvil.Rule13=冲压, 最后两个
+gui.Anvil.Rule14=冲压, 最后三个
+gui.Anvil.Rule15=冲压, 非最末
+gui.Anvil.Rule16=收缩, 任意
+gui.Anvil.Rule17=收缩, 末尾
+gui.Anvil.Rule18=收缩, 倒数第二
+gui.Anvil.Rule19=收缩, 倒数第三
+gui.Anvil.Rule20=收缩, 最后两个
+gui.Anvil.Rule21=收缩, 最后三个
+gui.Anvil.Rule22=收缩, 非最末
+gui.Anvil.Rule23=牵引, 任意
+gui.Anvil.Rule24=牵引, 末尾
+gui.Anvil.Rule25=牵引, 倒数第二
+gui.Anvil.Rule26=牵引, 倒数第三
+gui.Anvil.Rule27=牵引, 最后两个
+gui.Anvil.Rule28=牵引, 最后三个
+gui.Anvil.Rule29=牵引, 非最末
+gui.Anvil.Rule30=镦锻, 任意
+gui.Anvil.Rule31=镦锻, 末尾
+gui.Anvil.Rule32=镦锻, 倒数第二
+gui.Anvil.Rule33=镦锻, 倒数第三
+gui.Anvil.Rule34=镦锻, 最后两个
+gui.Anvil.Rule35=镦锻, 最后三个
+gui.Anvil.Rule36=镦锻, 非最末
+gui.Anvil.Rule37=弯曲, 任意
+gui.Anvil.Rule38=弯曲, 末尾
+gui.Anvil.Rule39=弯曲, 倒数第二
+gui.Anvil.Rule40=弯曲, 倒数第三
+gui.Anvil.Rule41=弯曲, 最后两个
+gui.Anvil.Rule42=弯曲, 最后三个
+gui.Anvil.Rule43=弯曲, 非最末
+
+#==Armor Stuff===
+gui.torso=躯干
+gui.head=头
+gui.arms=胳膊
+gui.legs=腿
+gui.feet=脚
+gui.total=共计
+gui.Coverage=身体部位覆盖率
+gui.ArmorRating=防护率
+gui.threshold=受伤阈值
+
+#== Tools/Weapons/Armor GUI ==
+gui.Armor.ForgedBy=锻造者
+gui.Armor.Crush=压砸
+gui.Armor.Pierce=穿刺
+gui.Armor.Slash=砍劈
+
+gui.Bow.Javelins=标枪
+gui.Bow.Arrows=箭
+gui.Bow.ForgedBy=锻造者
+
+gui.DamageType.Error=伤害类型错误
+gui.DamageType.Crushing=压砸
+gui.DamageType.Piercing=穿刺
+gui.DamageType.Slashing=砍劈
+
+#== Barrel GUI ==
+gui.Barrel.Empty=空
+gui.Barrel.Seal=密封
+gui.Barrel.Unseal=解除密封
+gui.Barrel.ToggleOff=出
+gui.Barrel.ToggleOn=进
+gui.Barrel.SealedOn=已密封
+gui.Barrel.SealedOff=未密封
+gui.Barrel.Solid=存储固体
+gui.Barrel.Liquid=存储流体
+gui.barrel.pickling=腌制中
+gui.barrel.brining=盐渍中
+gui.barrel.preserving=保存中
+
+#== Bloomery GUI ==
+gui.Bloomery.Charcoal=木炭
+gui.Bloomery.Ore=矿石
+
+#== Calendar GUI ==
+gui.Calendar.Calendar=日历
+gui.Calendar.DateBioxx=日期:Bioxx的生日!
+gui.Calendar.DateDunk=日期:Dunk的生日!
+gui.Calendar.DateKitty=日期:Kitty的生日!
+gui.Calendar.eggDay=复活节
+item.easterEgg.lore=闻起来臭了...
+gui.Calendar.dootDoot=万圣节
+gui.Calendar.treeDay=圣诞节
+
+gui.Calendar.Hour=时
+gui.Calendar.WitchHour=巫异时刻
+
+gui.Calendar.Day=天
+gui.Calendar.Sunday=星期日
+gui.Calendar.Monday=星期一
+gui.Calendar.Tuesday=星期二
+gui.Calendar.Wednesday=星期三
+gui.Calendar.Thursday=星期四
+gui.Calendar.Friday=星期五
+gui.Calendar.Saturday=星期六
+
+gui.Calendar.Season=季节
+gui.Calendar.EarlySpring=初春
+gui.Calendar.Spring=春
+gui.Calendar.LateSpring=晚春
+gui.Calendar.EarlySummer=初夏
+gui.Calendar.Summer=夏
+gui.Calendar.LateSummer=晚夏
+gui.Calendar.EarlyAutumn=初秋
+gui.Calendar.Autumn=秋
+gui.Calendar.LateAutumn=晚秋
+gui.Calendar.EarlyWinter=初冬
+gui.Calendar.Winter=冬
+gui.Calendar.LateWinter=晚冬
+
+gui.Calendar.Date=日期
+gui.Calendar.January=一月
+gui.Calendar.February=二月
+gui.Calendar.March=三月
+gui.Calendar.April=四月
+gui.Calendar.May=五月
+gui.Calendar.June=六月
+gui.Calendar.July=七月
+gui.Calendar.August=八月
+gui.Calendar.September=九月
+gui.Calendar.October=十月
+gui.Calendar.November=十一月
+gui.Calendar.December=十二月
+
+gui.Calendar.1Hour=1时
+gui.Calendar.1Day=1日
+gui.Calendar.1Month=1月
+gui.Calendar.1Year=1年
+
+#== Food GUI ==
+gui.FoodPrep.CreateMeal=烹调
+gui.FoodPrep.Effect=效果
+gui.FoodPrep.Energy=能量
+gui.FoodPrep.Filling=果腹
+gui.FoodPrep.Power=力量
+gui.FoodPrep.Sandwich=三明治
+gui.FoodPrep.Salad=沙拉
+
+#== Metals ==
+gui.metal.Bismuth=铋
+gui.metal.BismuthBronze=铋青铜
+gui.metal.BlackBronze=黑青铜
+gui.metal.BlackSteel=黑钢
+gui.metal.BlueSteel=蓝钢
+gui.metal.Brass=黄铜
+gui.metal.Bronze=青铜
+gui.metal.Copper=铜
+gui.metal.Glass=玻璃
+gui.metal.Gold=金
+gui.metal.HCBlackSteel=高碳黑钢
+gui.metal.HCBlueSteel=高碳蓝钢
+gui.metal.HCRedSteel=高碳红钢
+gui.metal.Lead=铅
+gui.metal.Nickel=镍
+gui.metal.PigIron=生铁
+gui.metal.Platinum=铂
+gui.metal.RedSteel=红钢
+gui.metal.RoseGold=玫瑰金
+gui.metal.Pewter=白镴
+gui.metal.Silver=银
+gui.metal.Steel=钢
+gui.metal.SterlingSilver=纯银
+gui.metal.Tin=锡
+gui.metal.Unknown=未知
+gui.metal.WeakBlueSteel=脆蓝钢
+gui.metal.WeakRedSteel=脆红钢
+gui.metal.WeakSteel=脆钢
+gui.metal.WroughtIron=锻铁
+gui.metal.Zinc=锌
+
+#== Plans GUI ==
+gui.plans.axe=斧头
+gui.plans.trowel=抹子
+gui.plans.needle=针
+gui.plans.rind=外壳
+gui.plans.disc=盘
+gui.plans.sextant=六分仪
+gui.plans.bootsplate=靴子
+gui.plans.bucket=桶
+gui.plans.chestplate=胸甲
+gui.plans.chisel=凿子
+gui.plans.hammer=锤
+gui.plans.helmplate=头盔
+gui.plans.hoe=锄
+gui.plans.ingot=锭
+gui.plans.ironIngot=锻铁锭
+gui.plans.javelin=标枪
+gui.plans.knife=刀
+gui.plans.legsplate=护腿
+gui.plans.mace=槌
+gui.plans.pickaxe=镐头
+gui.plans.propick=勘矿镐
+gui.plans.refinebloom=提炼
+gui.plans.saw=锯
+gui.plans.scythe=镰刀
+gui.plans.sheet=薄板
+gui.plans.shovel=铲
+gui.plans.splitbloom=分开
+gui.plans.sword=剑
+gui.plans.tuyere=风口
+gui.plans.tube=管子
+gui.plans.horn=号角
+gui.plans.grill=烤架
+gui.plans.shears=剪刀
+gui.plans.trapdoor=活板门
+
+#== Clothing Stuff ==
+gui.warmth=耐热性
+gui.coolth=耐寒性
+gui.wool_penalty=穿两件羊毛制品
+gui.wool_penalty2=使你的耐热性
+gui.wool_penalty3=降低1点
+gui.horse_max_speed_bonus=骑马最大速度加成
+gui.default_walkable=默认速度加成
+gui.walkable_bonus.sand=沙上速度加成
+gui.walkable_bonus_socks=靴子速度加成
+gui.snow_walkable=不受下雪惩罚
+
+#== Misc GUI ==
+gui.Blueprint=蓝图
+gui.Rotate=改变转向
+gui.Blueprint.Inst0=对着一个可雕刻的方块§b右击§7使用。
+gui.Blueprint.Inst1=或是§b右击§7以改变蓝图转向。
+gui.Blueprint.missingTool=使用蓝图需要将凿子和锤子放在快捷栏中。
+gui.Nametag=命名牌
+gui.fertilized=已受精
+gui.Inventory=物品栏
+gui.Inventory.Inventory=物品栏
+gui.Inventory.Skills=技能
+gui.Inventory.Health=生命值
+gui.ClearSlot=清理输出格
+gui.LogPile=原木垛
+gui.Output=出产
+gui.done=完成
+gui.cancel=取消
+gui.empty=空
+gui.Sluice.Soil=土壤
+gui.Sluice.Overworked=过度筛取
+gui.Workbench.Crafting=合成
+gui.overburdened=*超重*
+gui.beehive=蜂箱
+gui.waterwheel.load=水车负载
+
+gui.badnbt=NBT信息损毁
+
+#== Tooltips ==
+gui.Advanced=高级
+gui.Shift=Shift
+gui.Hold=按住
+gui.SmithingBonus=锻造加成
+gui.ItemWorked=该物品正被加工中
+
+gui.slot=格子
+gui.slot.back=背
+
+gui.ShowHelp=§8帮助: (按住§fShift§8)
+gui.Help=§8帮助:
+gui.Clay.Inst0=至少手持5个§b右击§7来塑形
+gui.Straw.Inst0=至少手持5个§b右击§7来编织
+gui.Drink.Inst0=§b右击§7饮用
+gui.Knife.Inst0=§b右击§7方块顶部
+gui.Knife.Inst1=来创建野餐台。
+gui.Knife.Inst2=改变§b工具模式§7以切换伤害
+gui.Knife.Inst3=类型。
+gui.Leather.Inst0=§b右击§7用刀切开。
+gui.LooseRock.Inst0=至少手持两个并§b右击§7来互相砸碎对方
+gui.MeltedMetal.Inst0=§b右击§7以倒入工具模具中或者混合起来
+gui.PotteryBase.Inst0=潜行时§b右击§7以放置物体
+gui.PotteryVesselSmall.Inst0=或者§b右击§7以打开物品栏
+gui.RawHide.Inst0=????
+gui.Chisel.Inst0=需要将锤子放在快捷栏中。
+gui.Barrel.MoreItems=§8按住§fShift§8查看更多信息
+
+gui.Needle.Inst0=添加线以缝合。
+gui.Needle.yarn= (线)
+
+gui.Nutrient.A=营养成分A
+gui.Nutrient.B=营养成分B
+gui.Nutrient.C=营养成分C
+
+gui.stage1=第一阶段
+gui.stage2=第二阶段
+
+gui.Size.Tiny=微小
+gui.Size.VerySmall=很小
+gui.Size.Small=小型
+gui.Size.Medium=中等
+gui.Size.Large=大型
+gui.Size.VeryLarge=很大
+gui.Size.Huge=巨大
+
+gui.Weight.Light=轻盈
+gui.Weight.Medium=适中
+gui.Weight.Heavy=沉重
+
+gui.Reach.Short=短程
+gui.Reach.Medium=中程
+gui.Reach.Far=远程
+
+gui.hoursRemaining=剩余小时
+gui.daysRemaining=剩余天数
+gui.infinite=永远
+
+#== Food ==
+gui.food.fruit=水 果
+gui.food.vegetable=蔬 菜
+gui.food.grain=粮 食
+gui.food.protein=蛋白质
+gui.food.dairy=乳制品
+gui.food.amount=份量
+gui.food.decay=变质
+gui.food.salted=盐腌
+
+gui.FoodHeat.Cold=寒冷
+gui.FoodHeat.Warm=温暖
+
+gui.showtaste=§8按住§fL-CTRL§8查看味道
+gui.taste=§8味道: 
+gui.taste.sweet=甜
+gui.taste.sour=酸
+gui.taste.salty=咸
+gui.taste.bitter=苦
+gui.taste.savory=鲜
+
+gui.taste.novice.sweet1=甜
+gui.taste.novice.sweet0=不甜
+gui.taste.novice.sour1=酸
+gui.taste.novice.sour0=不酸
+gui.taste.novice.salty1=咸
+gui.taste.novice.salty0=不咸
+gui.taste.novice.bitter1=苦
+gui.taste.novice.bitter0=不苦
+gui.taste.novice.savory1=鲜
+gui.taste.novice.savory0=不鲜
+
+gui.heatProtection=热保护+1点
+gui.coldProtection=冷保护+1点
+gui.exertion=发热: +
+gui.resting=(休息)
+gui.wounds=伤口：
+gui.pierceWound0=轻伤
+gui.pierceWound1=刺伤
+gui.pierceWound2=严重刺伤
+gui.pierceWound3=内出血
+gui.slashWound0=小伤口
+gui.slashWound1=伤口
+gui.slashWound2=大伤口
+gui.slashWound3=严重伤口
+gui.crushWound0:0=轻微骨折
+gui.crushWound0:1=轻微骨折(已治疗)
+gui.crushWound0:2=轻微骨折(已治疗)
+gui.crushWound1:0=骨折
+gui.crushWound1:1=骨折(未治疗)
+gui.crushWound1:2=骨折(已治疗)
+gui.crushWound2:0=严重骨折
+gui.crushWound2:1=严重骨折(未治疗)
+gui.crushWound2:2=严重骨折(未治疗)
+gui.crushWound2:3=严重骨折(已治疗)
+gui.crushWoundLong0:0=轻微骨折
+gui.crushWoundLong0:1=轻微骨折(已治疗)
+gui.crushWoundLong0:2=轻微骨折(已治疗)
+gui.crushWoundLong1:0=骨折
+gui.crushWoundLong1:1=骨折(未治疗)
+gui.crushWoundLong1:2=骨折(已治疗)
+gui.crushWoundLong2:0=严重骨折
+gui.crushWoundLong2:1=严重骨折(未治疗)
+gui.crushWoundLong2:2=严重骨折(未治疗)
+gui.crushWoundLong2:3=严重骨折(已治疗)
+
+gui.taste.adept.sweet0=不甜
+gui.taste.adept.sweet1=稍甜
+gui.taste.adept.sweet2=甜
+gui.taste.adept.sweet3=很甜
+gui.taste.adept.sweet4=非常甜
+gui.taste.adept.sweet5=极甜
+gui.taste.adept.sour0=不酸
+gui.taste.adept.sour1=稍酸
+gui.taste.adept.sour2=酸
+gui.taste.adept.sour3=很酸
+gui.taste.adept.sour4=非常酸
+gui.taste.adept.sour5=极酸
+gui.taste.adept.salty0=不咸
+gui.taste.adept.salty1=稍咸
+gui.taste.adept.salty2=咸
+gui.taste.adept.salty3=很咸
+gui.taste.adept.salty4=非常咸
+gui.taste.adept.salty5=超咸
+gui.taste.adept.bitter0=不苦
+gui.taste.adept.bitter1=稍苦
+gui.taste.adept.bitter2=苦
+gui.taste.adept.bitter3=很苦
+gui.taste.adept.bitter4=非常苦
+gui.taste.adept.bitter5=极苦
+gui.taste.adept.savory0=不鲜
+gui.taste.adept.savory1=稍鲜
+gui.taste.adept.savory2=鲜
+gui.taste.adept.savory3=很鲜
+gui.taste.adept.savory4=非常鲜
+gui.taste.adept.savory5=极鲜
+
+gui.taste.0=不
+gui.taste.1=不太
+gui.taste.2=有点
+gui.taste.3=适中
+gui.taste.4=正好
+gui.taste.5=偏
+gui.taste.6=很
+gui.taste.7=极
+gui.taste.8=极其
+
+word.pickled=腌制
+word.brined=盐渍
+word.cooked=烤熟
+word.salted=抹盐
+word.smoked=熏制
+word.smoking=熏制中
+word.dried=风干
+word.drying=风干中
+word.yeasty=发酵的
+
+food.cooked.rare=二分熟
+food.cooked.medrare=四分熟
+food.cooked.med=六分熟
+food.cooked.medwell=八分熟
+food.cooked.well=全熟
+food.cooked.0=漂烤
+food.cooked.1=半酥
+food.cooked.2=酥脆
+food.cooked.3=半焦
+food.cooked.4=烤焦
+
+gui.Torch.CatchingFire=生火
+gui.Torch.Lit=点着
+
+gui.ItemHeat.Liquid=液态
+gui.ItemHeat.Solidified=凝固
+gui.ItemHeat.Caution=警告
+gui.ItemHeat.Warming=暖
+gui.ItemHeat.Hot=烫
+gui.ItemHeat.VeryHot=灼热
+gui.ItemHeat.FaintRed=淡红
+gui.ItemHeat.DarkRed=暗红
+gui.ItemHeat.BrightRed=亮红
+gui.ItemHeat.Orange=橙色
+gui.ItemHeat.Yellow=黄
+gui.ItemHeat.YellowWhite=黄白
+gui.ItemHeat.White=白
+gui.ItemHeat.BrilliantWhite=炽白
+
+gui.ingot.workable=可加工
+gui.ingot.weldable=可焊接
+gui.ingot.danger=**危险**
+
+gui.milk.fresh=新鲜
+gui.milk.old=老
+gui.milk.sour=酸
+
+gui.units=单位
+
+#== Clothing & Body Temperature Update ==
+item.seashell.scallop.name=贝壳
+item.seashell.conch.name=贝壳
+tile.Basket.name=草编储物筐
+item.Strap.leather.name=皮革带
+item.Boot Soles.leather.name=皮革靴底
+item.Boot Soles.bear.name=熊皮靴底
+item.Boot Soles.fur.name=毛皮靴底
+item.Boot Soles.wolf.name=狼皮靴底
+item.Boot Tops.leather.name=皮革靴上部
+item.Boot Tops.wolf.name=狼皮靴上部
+item.Boot Tops.fur.name=毛皮靴上部
+item.Boot Tops.bear.name=熊皮靴上部
+item.Bear Fur Boots.name=熊皮靴子
+item.Fur Boots.name=毛皮靴子
+item.Wolf Fur Boots.name=狼皮靴子
+item.Saddle Piece.leather.name=马鞍皮革
+item.Quiver Piece.leather.name=箭袋侧
+item.saddleTFC.name=马鞍
+item.Hat Piece.leather.name=皮革帽片
+item.Shirt Sleeves.leather.name=皮革衬衫袖子
+item.Shirt Body.leather.name=皮革衬衫主体
+item.Pants Piece.leather.name=皮革裤片
+item.Hat Piece.wool.name=羊毛帽片
+item.Shirt Sleeves.wool.name=羊毛衬衫袖子
+item.Shirt Sleeves.wolf.name=狼皮衬衫袖子
+item.Shirt Sleeves.bear.name=熊皮衬衫袖子
+item.Pants Piece.bear.name=熊皮裤片
+item.Pants Piece.wolf.name=狼皮裤片
+item.Pants Piece.fur.name=毛皮裤片
+item.Bear Fur Pants.name=熊皮裤子
+item.Wolf Fur Pants.name=狼皮裤子
+item.Fur Pants.name=毛皮裤子
+item.Shirt Body.wool.name=羊毛衬衫主体
+item.Pants Piece.wool.name=羊毛裤片
+item.Sock Cloth.wool.name=羊毛袜布
+item.Coat Front.wool.name=羊毛大衣正面
+item.Coat Back.wool.name=羊毛大衣背面
+item.Wool Socks.name=羊毛袜子
+item.Wool Pants.name=羊毛裤子
+item.Wool Shirt.name=羊毛衬衫
+item.Wool Coat.name=羊毛大衣
+item.Wool Cloak.name=羊毛斗篷
+item.Wool Robe.name=羊毛长袍
+item.Wool Hat.name=羊毛帽子
+item.Hat Piece.linen.name=亚麻帽片
+item.Shirt Sleeves.linen.name=亚麻衬衫袖子
+item.Shirt Body.linen.name=亚麻衬衫主体
+item.Pants Piece.linen.name=亚麻裤片
+item.Sock Cloth.linen.name=亚麻袜布
+item.Coat Front.linen.name=亚麻大衣正面
+item.Coat Back.linen.name=亚麻大衣背面
+item.Linen Socks.name=亚麻袜子
+item.Linen Pants.name=亚麻裤子
+item.Linen Shirt.name=亚麻衬衫
+item.Linen Coat.name=亚麻大衣
+item.Linen Cloak.name=亚麻斗篷
+item.Linen Robe.name=亚麻长袍
+item.Linen Hat.name=亚麻帽子
+item.Hat Piece.silk.name=丝绸帽片
+item.Shirt Sleeves.silk.name=丝绸衬衫袖子
+item.Shirt Body.silk.name=丝绸衬衫主体
+item.Pants Piece.silk.name=丝绸裤片
+item.Sock Cloth.silk.name=丝绸袜布
+item.Coat Front.silk.name=丝绸大衣正面
+item.Coat Back.silk.name=丝绸大衣背面
+item.Silk Socks.name=丝绸袜子
+item.Silk Pants.name=丝绸裤子
+item.Silk Shirt.name=丝绸衬衫
+item.Silk Coat.name=丝绸大衣
+item.Silk Cloak.name=丝绸斗篷
+item.Silk Robe.name=丝绸长袍
+item.Silk Hat.name=丝绸帽子
+item.Hat Piece.wolf.name=狼皮帽片
+item.Hat Piece.fur.name=毛皮帽片
+item.Coat Front.wolf.name=狼皮大衣正面
+item.Coat Front.fur.name=毛皮大衣正面
+item.Coat Back.wolf.name=狼皮大衣背面
+item.Coat Back.fur.name=毛皮大衣背面
+item.Wolf Fur Coat.name=狼皮大衣
+item.Wolf Fur Cloak.name=狼皮斗篷
+item.Fur Coat.name=毛皮大衣
+item.Fur Cloak.name=毛皮斗篷
+item.Wolf Fur Hat.name=狼皮帽子
+item.Hat Piece.bear.name=熊皮帽片
+item.Shirt Sleeves.fur.name=毛皮衬衫袖子
+item.Coat Front.bear.name=熊皮大衣正面
+item.Coat Back.bear.name=熊皮大衣背面
+item.Bear Fur Coat.name=熊皮大衣
+item.Bear Fur Cloak.name=熊皮斗篷
+item.Bear Fur Hat.name=熊皮帽子
+item.Bear Fur Generic Hat.name=熊皮帽
+item.Wolf Fur Generic Hat.name=狼皮帽
+item.Fur Hat.name=毛皮帽子
+item.Grass Shirt.name=茅草衬衫
+item.Grass Coat.name=茅草斗篷
+item.Grass Skirt.name=茅草裙
+item.Straw Socks.name=茅草脚套
+item.Straw Hat.name=茅草帽
+item.Straw Hat2.name=茅草帽
+item.Grass Sandals.name=茅草凉鞋
+item.Leather Sandals.name=皮革凉鞋
+item.LinenCloth.name=亚麻布
+item.Wolf Fur.small.name=小块狼皮
+item.Bear Fur.small.name=小块熊皮
+item.Wolf Fur.medium.name=中块狼皮
+item.Wolf Fur.large.name=大块狼皮
+item.Bear Fur.medium.name=中块熊皮
+item.Bear Fur.large.name=大块熊皮
+item.Wolf Fur Scrap.small.name=小块狼皮碎片
+item.Bear Fur Scrap.small.name=小块熊皮碎片
+item.Wolf Fur Scrap.medium.name=中块狼皮碎片
+item.Wolf Fur Scrap.large.name=大块狼皮碎片
+item.Bear Fur Scrap.medium.name=中块熊皮碎片
+item.Bear Fur Scrap.large.name=大块熊皮碎片
+item.Repair Patch.bear.name=熊皮碎片
+item.Repair Patch.wolf.name=狼皮碎片
+item.Repair Patch.fur.name=毛皮碎片
+
+item.Cotton Sleeveless Shirt.name=棉无袖衬衫
+item.Wool Sleeveless Shirt.name=羊毛无袖衬衫
+item.Silk Sleeveless Shirt.name=丝绸无袖衬衫
+item.Linen Sleeveless Shirt.name=亚麻无袖衬衫
+
+item.Cotton Shorts.name=棉短裤
+item.Wool Shorts.name=羊毛短裤
+item.Silk Shorts.name=丝绸短裤
+item.Linen Shorts.name=亚麻短裤
+item.Leather Shorts.name=皮革短裤
+
+item.Cotton TShirt.name=棉T恤
+item.Wool TShirt.name=羊毛T恤
+item.Silk TShirt.name=丝绸T恤
+item.Linen TShirt.name=亚麻T恤
+
+item.Cotton Skirt.name=棉短裙
+item.Wool Skirt.name=羊毛短裙
+item.Silk Skirt.name=丝绸短裙
+item.Linen Skirt.name=亚麻短裙
+
+item.Shorts Piece.cotton.name=棉短裤片
+item.Shorts Piece.wool.name=羊毛短裤片
+item.Shorts Piece.silk.name=丝绸短裤片
+item.Shorts Piece.linen.name=亚麻短裤片
+item.Shorts Piece.leather.name=皮革短裤片
+
+item.Short Shirt Sleeves.cotton.name=棉短袖
+item.Short Shirt Sleeves.wool.name=羊毛短袖
+item.Short Shirt Sleeves.silk.name=丝绸短袖
+item.Short Shirt Sleeves.linen.name=亚麻短袖
+item.Short Shirt Sleeves.leather.name=皮革短袖
+
+item.Skirt Piece.cotton.name=棉裙片
+item.Skirt Piece.wool.name=羊毛裙片
+item.Skirt Piece.silk.name=丝绸裙片
+item.Skirt Piece.linen.name=亚麻裙片
+
+item.Fur Scrap.small.name=小块毛皮碎片
+item.Fur.small.name=小块毛皮
+item.Fur.medium.name=中块毛皮
+item.Fur.large.name=大块毛皮
+item.Fur Scrap.medium.name=中块毛皮碎片
+item.Fur Scrap.large.name=大块毛皮碎片
+
+item.Hat Piece.cotton.name=棉帽片
+item.Shirt Sleeves.cotton.name=棉衬衫袖子
+item.Shirt Body.cotton.name=棉衬衫主体
+item.Pants Piece.cotton.name=棉裤片
+item.Sock Cloth.cotton.name=棉袜布
+item.Coat Front.cotton.name=棉大衣正面
+item.Coat Back.cotton.name=棉大衣背面
+item.Cotton Socks.name=棉袜子
+item.Cotton Pants.name=棉裤子
+item.Cotton Shirt.name=棉衬衫
+item.Cotton Coat.name=棉大衣
+item.Cotton Cloak.name=棉斗篷
+item.Cotton Robe.name=棉长袍
+item.Cotton Hat.name=棉帽子
+
+
+tile.dirtroad.name=土路
+tile.stoneroad.name=石路
+
+fluid.wax=蜡液
+fluid.pitch=沥青
+fluid.berrywine=浆果酒
+fluid.wine=葡萄酒
+fluid.mead=蜂蜜酒
+fluid.honeywater=蜂蜜水
+fluid.honeybrandy=蜂蜜白兰地
+fluid.fruitwine=樱桃酒
+fluid.fruitbrandy=樱桃白兰地
+fluid.grapejuice=葡萄汁
+fluid.canejuice=甘蔗汁
+fluid.agavejuice=龙舌兰汁
+fluid.honey=蜂蜜
+
+fluid.ammoniumchloride=氯化铵溶液
+fluid.cherryjuice=樱桃汁
+fluid.peachjuice=桃汁
+fluid.applejuice=苹果汁
+fluid.plumjuice=李子汁
+fluid.orangejuice=橙汁
+fluid.lemonjuice=柠檬汁
+fluid.datejuice=椰枣汁
+fluid.coconutjuice=椰汁
+fluid.papayajuice=木瓜汁
+fluid.figjuice=无花果汁
+fluid.berryjuice=浆果汁
+fluid.plumwine=李子酒
+fluid.peachwine=桃酒
+fluid.orangewine=橙酒
+fluid.lemonwine=柠檬酒
+fluid.datewine=椰枣酒
+fluid.papayawine=木瓜酒
+fluid.figwine=无花果酒
+fluid.plumbrandy=李子白兰地
+fluid.peachbrandy=桃白兰地
+fluid.datebrandy=椰枣白兰地
+fluid.papayabrandy=木瓜白兰地
+fluid.figbrandy=无花果白兰地
+fluid.orangebrandy=橙白兰地
+fluid.lemonbrandy=柠檬白兰地
+
+fluid.potatowater=马铃薯水
+fluid.wheatwater=小麦水
+fluid.ricewater=稻米水
+fluid.cornwater=玉米水
+fluid.ryewater=黑麦水
+fluid.barleywater=大麦水
+
+item.Water Bottle.name=水瓶
+item.Repair Patch.wool.name=羊毛碎片
+item.Repair Patch.silk.name=丝绸碎片
+item.Repair Patch.leather.name=皮革碎片
+item.Repair Patch.linen.name=亚麻碎片
+item.Repair Patch.cotton.name=棉花碎片
+
+item.Cane Juice.name=甘蔗汁
+item.Agave Juice.name=龙舌兰汁
+
+item.Ammonium Chloride.name=氯化铵
+item.Cherry Juice.name=樱桃汁
+item.Peach Juice.name=桃汁
+item.Apple Juice.name=苹果汁
+item.Plum Juice.name=李子汁
+item.Orange Juice.name=橙汁
+item.Lemon Juice.name=柠檬汁
+item.Date Juice.name=椰枣汁
+item.CoconutJuice.name=椰汁
+item.Fig Juice.name=无花果汁
+item.Papaya Juice.name=木瓜汁
+item.Berry Juice.name=浆果汁
+item.PlumWine.name=李子酒
+item.PeachWine.name=桃酒
+item.OrangeWine.name=橙酒
+item.LemonWine.name=柠檬酒
+item.DateWine.name=椰枣酒
+item.PapayaWine.name=木瓜酒
+item.FigWine.name=无花果酒
+item.PlumBrandy.name=李子白兰地
+item.PeachBrandy.name=桃白兰地
+item.DateBrandy.name=椰枣白兰地
+item.PapayaBrandy.name=木瓜白兰地
+item.FigBrandy.name=无花果白兰地
+item.OrangeBrandy.name=橙白兰地
+item.LemonBrandy.name=柠檬白兰地
+
+item.Potato Water.name=马铃薯水
+item.Wheat Water.name=小麦水
+item.Rice Water.name=大米水
+item.Corn Water.name=玉米水
+item.Rye Water.name=黑麦水
+item.Barley Water.name=大麦水
+
+item.Bandage.name=绷带
+item.Sterile Bandage.name=无菌绷带
+item.Primitive Bandage.name=原始绷带
+item.Resin.name=树脂
+item.Splint.name=夹板
+item.Cast.name=石膏夹板
+
+tile.leafLitter.name=树叶
+item.dyePowder.light_blue.name=淡蓝色颜料
+
+tile.Branch.Oak.name=橡树枝干
+tile.Branch.Aspen.name=白杨枝干
+tile.Branch.Birch.name=桦树枝干
+tile.Branch.Chestnut.name=栗树枝干
+tile.Branch.Douglas Fir.name=花旗松树枝干
+tile.Branch.Hickory.name=山核桃树枝干
+tile.Branch.Maple.name=枫树枝干
+tile.Branch.Ash.name=白蜡树枝干
+tile.Branch.Pine.name=松树枝干
+tile.Branch.Sequoia.name=红杉树枝干
+tile.Branch.Spruce.name=云杉树枝干
+tile.Branch.Sycamore.name=悬铃树枝干
+tile.Branch.White Cedar.name=北美香柏树枝干
+tile.Branch.White Elm.name=榆树枝干
+tile.Branch.Willow.name=柳树枝干
+tile.Branch.Kapok.name=木棉树枝干
+tile.Branch2.Acacia.name=金合欢枝干
+tile.Branch2.Palm.name=棕榈枝干
+tile.Branch2.Ebony.name=黑檀枝干
+tile.Branch2.Fever.name=金鸡纳枝干
+tile.Branch2.Baobab.name=猴面包树枝干
+tile.Branch2.Limba.name=榄仁树枝干
+tile.Branch2.Mahogany.name=桃花心木枝干
+tile.Branch2.Teak.name=柚木枝干
+tile.Branch2.Bamboo.name=竹子
+tile.Branch2.Gingko.name=银杏枝干
+tile.Branch2.Fruitwood.name=果木枝干
+tile.Branch2.Mangrove.name=红树枝干
+tile.MangroveRoot.name=红树根
+tile.MangroveRootWaterlogged.name=红树根
+
+tile.TableCoral.name=苔表鹿角珊瑚
+tile.StaghornCoral.name=粗糙鹿角珊瑚
+tile.BrainCoral.name=片脑纹珊瑚
+tile.FanCoral.name=扇形珊瑚
+tile.TubeCoral.name=管珊瑚
+
+tile.fern.name=蕨类植物
+tile.undergrowth.name=灌木丛
+tile.lowUndergrowth.name=灌木丛
+
+tile.leafLitter2.name=落叶
+
+item.horn.horn.name=牛角
+item.horn.ram horn.name=羊角
+item.blowing horn.blowing horn.name=吹牛角
+item.blowing horn.blowing ram horn.name=吹羊角
+item.bugle.name=号角
+item.conch horn.name=海螺
+item.Brass Tube.name=黄铜管
+item.BrassGear.name=黄铜齿轮
+item.Brass Disc.name=黄铜盘
+item.Brass Clock.12.name=黄铜表(12h制)
+item.Brass Clock.24.name=黄铜表(24h制)
+item.Brass Dial.name=黄铜表盘
+item.Sextant.Unfinished.name=黄铜六分仪(未完成)
+item.Sextant.Finished.name=黄铜六分仪
+item.Brass Compass.name=黄铜罗盘
+item.Magnetic Needle.name=磁化铁针
+item.Hollow Bone.name=空心骨
+item.Bone Flute.name=骨笛
+tile.BigDrum.name=大鼓
+tile.LittleDrum.name=小鼓
+item.Lyre.lyre.name=里拉琴
+item.Lyre.unstrung lyre.name=没有弦的里拉琴
+
+item.HornTip.name=角尖
+item.pitchBag.name=皮革水袋(未完成)
+item.Waterskin.name=皮革水袋
+item.WaterskinEmpty.name=皮革水袋(空)
+item.Coracle.name=木艇
+item.CoracleUnfinished.name=木艇框架
+item.Wicker.name=编织木条
+item.Paddle.name=桨
+item.starfish.live=海星(生)
+item.scallop.live=扇贝(生)
+
+fluid.reddye=红色染料
+fluid.bluedye=蓝色染料
+fluid.yellowdye=黄色染料
+fluid.whitedye=白色染料
+fluid.blackdye=黑色染料
+item.SilkString.name=丝线
+item.LinenString.name=亚麻线
+item.Sinew.name=筋
+item.pole.name=木杆
+item.WoodGear.name=木齿轮
+item.IronRind.name=铁制外壳
+item.Millstone.name=磨石
+gearTooth1.name=(
+gearTooth2.name= 齿)
+item.Wooden Spear.name=木矛
+item.Wooden Spear Bundle.name=木矛包
+item.Wooden Staff.name=木杖
+item.unstrung bow.name=没有弦的弓
+item.composite_bow.name=复合弓
+item.unstrung comp bow.name=没有弦的复合弓
+item.unstrung comp bow2.name=未完成的复合弓
+item.horn strips.name=角条
+item.Bow Firestarter.name=弓钻
+item.Bone Needle.name=骨针
+item.Iron Needle.name=铁针
+item.Bone Needle Thread.name=穿线骨针
+item.Iron Needle Thread.name=穿线铁针
+item.Flax.name=亚麻
+item.Flax Fibre.name=亚麻纤维
+item.Bone.name=骨头
+item.Bone Fragment.name=骨碎片
+item.Powder.Ash.name=灰烬
+item.Seeds Flax.name=亚麻种子
+item.Seeds Madder.name=茜草种子
+item.Seeds Weld.name=黄木犀种子
+item.Seeds Woad.name=菘蓝种子
+item.Seeds Cotton.name=棉花种子
+item.Weld Root.name=黄木犀根
+item.Madder Root.name=茜草根
+item.Woad Leaves.name=菘蓝叶
+item.Straw Basket.name=草编储物筐
+gui.damp=潮湿的
+gui.soaked=浸湿的
+
+gui.buzzed=微醉
+gui.drunk=醉
+gui.drunk2=大醉
+gui.wasted=极醉
+gui.drunk.oops=哎哟！
+gui.drunk.deny=也许该等你清醒一点......
+
+gui.seeds.failedLadder=你需要一个梯子作为支架以种植作物
+
+#== WAILA ==
+gui.useless=无用
+gui.plaster=涂抹石膏
+gui.growth=生长中
+gui.nutrients=营养
+gui.mature=成熟
+gui.metal.Iron=铁
+gui.tier=级别
+gui.fuel=燃料
+gui.Green Apple=青苹果树
+gui.Red Apple=红苹果树
+gui.Banana=香蕉树
+gui.Cherry=樱桃树
+gui.Lemon=柠檬树
+gui.Olive=橄榄树
+gui.Orange=橙子树
+gui.Peach=桃树
+gui.Plum=李子树
+gui.Papaya=木瓜树
+gui.Fig=无花果树
+gui.Coconut=椰子树
+gui.Date=椰枣树
+gui.pile=堆叠
+gui.weaving=纺织
+gui.eggs=鸡蛋
+gui.fertEggs=已受精的鸡蛋
+gui.logs=原木
+gui.gems=宝石
+gui.familiarized=是否喂食
+gui.familiarity=亲密度
+gui.baby=幼崽
+gui.enoughSpace=清除障碍物以使树苗得以长成树木
+option.tfc.oreQuality=显示矿石含量
+option.tfc.gender=显示动物性别
+option.tfc.familiarToday=显示动物是否被喂饱
+option.tfc.familiarity=显示动物亲密度
+option.tfc.baby=显示动物是否为幼崽
+
+#== Chat Messages ==
+gui.goldpan.useFlowing=必须在流动水中使用。
+gui.goldpan.overused=这片区域资源似乎已经采尽, 你可能不会再发现更多了。
+gui.seeds.failedTemp=这里太冷了, 无法进行种植, 作物活不长。
+gui.seeds.failedSun=这里日照不足, 无法进行种植, 作物活不长。
+gui.forge.badChimney=这里通风不够好, 无法使用这个。
+
+gui.ProPick.Found=发现了
+gui.ProPick.FoundTraces=发现了微量的
+gui.ProPick.FoundSmall=发现了少量的
+gui.ProPick.FoundMedium=发现了中等量的
+gui.ProPick.FoundLarge=发现了大量的
+gui.ProPick.FoundVeryLarge=发现了巨量的
+gui.ProPick.FoundNothing=没发现什么特别的
+
+#== Creative Tabs ==
+itemGroup.TFCArmor=群峦|装备
+itemGroup.TFCMaterials=群峦|材料
+itemGroup.TFCMisc=群峦|杂项
+itemGroup.TFCPottery=群峦|陶瓷
+itemGroup.TFCTools=群峦|工具
+itemGroup.TFCWeapons=群峦|武器
+itemGroup.TFCDevices=群峦|设备
+itemGroup.TFCFoods=群峦|食物
+itemGroup.TFCBuilding=群峦|建筑
+itemGroup.TFCDecoration=群峦|装饰
+
+#== Skill GUI ==
+skill.armorsmith=盔甲锻造
+skill.gensmith=普通锻造
+skill.toolsmith=工具锻造
+skill.weaponsmith=武器锻造
+skill.agriculture=稼穑技巧
+skill.cooking=美食料理
+skill.prospecting=矿产勘探
+skill.butchering=牲禽屠宰
+gui.skill.novice=菜鸟
+gui.skill.adept=学徒
+gui.skill.expert=专家
+gui.skill.master=大师
+gui.skillpage=技能
+
+#==================
+#= Error Messages =
+#==================
+error.error=错误:
+error.NBT=缺少NBT数据。
+error.OreCFG=TFCOre.cfg中的下列方块条目无效:
+error.Contact=请向群峦传说支持提供方报告。
+
+#=====================================================
+#========Add New Stuff Here To Be Sorted Later========
+#=====================================================
+tile.Hopper.name=漏斗
+fluid.oliveoil=橄榄油
+tile.OilLamp.Gold.name=黄金油灯
+tile.OilLamp.Platinum.name=白金油灯
+tile.OilLamp.RoseGold.name=玫瑰金油灯
+tile.OilLamp.Pewter.name=白镴油灯
+tile.OilLamp.Silver.name=白银油灯
+tile.OilLamp.SterlingSilver.name=纯银油灯
+tile.OilLamp.BlueSteel.name=蓝钢油灯
+gui.plans.hopper=漏斗
+gui.plans.oillamp=油灯
+
+tile.CoracleConstruction0.name=木艇(未完成)
+tile.CoracleConstruction1.name=木艇(未完成)
+tile.CoracleConstruction2.name=木艇(未完成)
+tile.CoracleConstruction.name=木艇
+tile.Coral.name=珊瑚
+entity.butterflyFishTFC.name=细纹蝴蝶鱼
+entity.parrotFishTFC.name=斑点鲸鹦嘴鱼
+entity.angelFishTFC.name=额斑刺蝶鱼(女王神仙)
+entity.wrasseTFC.name=蓝纹狐鱼
+entity.coracle.name=木艇
+Granite.name=花岗岩
+Diorite.name=闪长岩
+Gabbro.name=辉长岩
+Shale.name=页岩
+Claystone.name=粘土岩
+Rock Salt.name=盐岩
+Limestone.name=石灰岩
+Sandstone.name=砂岩
+Dolomite.name=白云岩
+Chert.name=角岩
+Chalk.name=白垩岩
+Rhyolite.name=流纹岩
+Basalt.name=玄武岩
+Andesite.name=安山岩
+Dacite.name=英安岩
+Quartzite.name=硅岩
+Slate.name=板岩
+Phyllite.name=千枚岩
+Schist.name=片岩
+Gneiss.name=片麻岩
+Marble.name=大理石
+Unknown.name=未知
+(Silica).name=含硅
+
+Bismuth.name=铋
+Bismuth Bronze.name=铋青铜
+Black Bronze.name=黑青铜
+Black Steel.name=黑钢
+Blue Steel.name=蓝钢
+Brass.name=黄铜
+Bronze.name=青铜
+Copper.name=铜
+Gold.name=金
+Wrought Iron.name=锻铁
+Lead.name=铅
+Nickel.name=镍
+Pewter.name=白镴
+Pig Iron.name=生铁
+Platinum.name=铂
+Red Steel.name=红钢
+Rose Gold.name=玫瑰金
+Silver.name=银
+Steel.name=钢
+Sterling Silver.name=纯银
+Tin.name=锡
+Zinc.name=锌
+Weak Steel.name=脆钢
+HC Black Steel.name=高碳黑钢
+Weak Red Steel.name=脆红钢
+HC Red Steel.name=高碳红钢
+Weak Blue Steel.name=脆蓝钢
+HC Blue Steel.name=高碳蓝钢
+Silica.name=硅
+Lime.name=石灰
+Glass.name=玻璃
+Soda.name=苏打
+Garbage.name=垃圾
