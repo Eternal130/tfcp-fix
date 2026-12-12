@@ -2873,7 +2873,7 @@ item.Copper Greaves.name=铜护胫
 item.Red Steel Greaves.name=红钢护胫
 item.Steel Greaves.name=钢护胫
 item.Wrought Iron Greaves.name=锻铁护胫
-item.leggingsCloth.name=皮裤
+item.leggingsCloth.name=皮革裤子
 
 #=== Boots ===
 item.Bismuth Bronze Unfinished Boots.name=未完成铋青铜靴子
@@ -2894,7 +2894,7 @@ item.Copper Boots.name=铜靴子
 item.Red Steel Boots.name=红钢靴子
 item.Steel Boots.name=钢靴子
 item.Wrought Iron Boots.name=锻铁靴子
-item.bootsCloth.name=皮靴子
+item.bootsCloth.name=皮革靴子
 
 #==========
 #= Metals =
