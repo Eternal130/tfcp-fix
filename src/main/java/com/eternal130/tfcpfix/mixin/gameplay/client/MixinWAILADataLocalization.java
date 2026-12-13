@@ -9,9 +9,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
- * WAILA's soil body adds the raw stone name. Translate it when WAILA is
- * installed; the mixin plugin skips this class entirely when the WAILA API is
- * absent, so the optional dependency cannot break startup.
+ * WAILA's soil body adds the raw stone name. TFC+ only loads this class when
+ * WAILA registers it through IMC, so the mixin stays dormant when WAILA is
+ * absent. Do not probe the WAILA API from the mixin config plugin: that runs
+ * before FML adds mod jars to the class loader, and the failed lookup poisons
+ * LaunchClassLoader's invalid-class cache for later mods.
  */
 @Mixin(targets = "com.dunk.tfc.WAILA.WAILAData", remap = false)
 public class MixinWAILADataLocalization {
