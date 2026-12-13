@@ -9,10 +9,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
- * The rotated renderer's crossed-squares and rotated face paths toggle face
- * culling. Angelica builds those meshes on worker threads without a GL
- * context, so the worker sees culling as disabled, never changes it and never
- * reads the real GL state. The client thread forwards every call unchanged.
+ * The rotated renderer's crossed-squares, palm-frond and rotated face paths
+ * toggle face culling. Angelica builds those meshes on worker threads without
+ * a GL context, so the worker sees culling as disabled, never changes it and
+ * never reads the real GL state. The client thread forwards every call
+ * unchanged.
  */
 @Mixin(value = RenderBlocksWithRotation.class, remap = false)
 public class MixinRenderBlocksWithRotationGL {
@@ -37,6 +38,37 @@ public class MixinRenderBlocksWithRotationGL {
                     remap = false),
             remap = false)
     private static void tfcpfix$enableInterpolated(int capability) {
+        if (RenderThreads.isClientThread()) {
+            GL11.glEnable(capability);
+        }
+    }
+
+    @Redirect(method = "renderPalmFrond",
+            at = @At(value = "INVOKE",
+                    target = "Lorg/lwjgl/opengl/GL11;glIsEnabled(I)Z",
+                    remap = false),
+            remap = false)
+    private static boolean tfcpfix$isEnabledPalmFrond(int capability) {
+        return RenderThreads.isClientThread() && GL11.glIsEnabled(capability);
+    }
+
+    @Redirect(method = "renderPalmFrond",
+            at = @At(value = "INVOKE",
+                    target = "Lorg/lwjgl/opengl/GL11;glDisable(I)V",
+                    remap = false),
+            remap = false)
+    private static void tfcpfix$disablePalmFrond(int capability) {
+        if (RenderThreads.isClientThread()) {
+            GL11.glDisable(capability);
+        }
+    }
+
+    @Redirect(method = "renderPalmFrond",
+            at = @At(value = "INVOKE",
+                    target = "Lorg/lwjgl/opengl/GL11;glEnable(I)V",
+                    remap = false),
+            remap = false)
+    private static void tfcpfix$enablePalmFrond(int capability) {
         if (RenderThreads.isClientThread()) {
             GL11.glEnable(capability);
         }

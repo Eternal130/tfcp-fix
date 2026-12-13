@@ -104,6 +104,7 @@ public class MixinWiringTest {
                 Arrays.asList("RenderUndergrowth", "renderWorldBlock", "glScaled"));
         REQUIRED.put("performance.client.MixinRenderBlocksWithRotationGL",
                 Arrays.asList("RenderBlocksWithRotation", "drawInterpolatedCrossedSquares",
+                        "renderPalmFrond",
                         "func_147768_a", "func_147806_b", "func_147761_c",
                         "func_147734_d", "func_147798_e", "func_147764_f",
                         "glIsEnabled", "glDisable", "glEnable"));
