@@ -156,6 +156,21 @@ public final class ToggleRegistry {
                 "Log piles show the correct wood type, cull hidden faces and do not write block metadata while rendering.",
                 mixin("performance.client.MixinBlockStackedLogHoriz"),
                 mixin("performance.client.MixinClientProxyLogPile")));
+        features.add(Feature.of("performance.roadRenderCulling", "performance",
+                "Road layers draw only the faces that neighbouring roads, the layer above or the ground do not cover.",
+                mixin("performance.client.MixinBlockRoadCull"),
+                mixin("performance.client.MixinRenderRoadCull")));
+        features.add(Feature.of("performance.roadTileEntity", "performance",
+                "Road tile entities do not tick and omit default material fields when saved. "
+                        + "Keep it enabled after a world has saved compact road data.",
+                mixin("performance.MixinTERoadTick")));
+        features.add(Feature.of("performance.roadSync", "performance",
+                "Road edits use a short per-block update window, and watching players receive one compact packet per road chunk.",
+                mixin("performance.MixinTERoadSync"),
+                mixin("performance.MixinBlockRoadPlacement"),
+                mixin("performance.MixinBlockRoadSync"),
+                mixin("performance.MixinItemCustomShovelRoadSync"),
+                mixin("performance.MixinItemTrowelRoadSync")));
         features.add(Feature.of("performance.tesrLighting", "performance",
                 "Quern and bellows TESRs use the world lightmap and proper face shading instead of leaked GL state.",
                 mixin("performance.client.MixinTESRQuern"),

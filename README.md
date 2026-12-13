@@ -18,7 +18,8 @@ Only TerraFirmaCraft+ 0.89.1 is supported.
 2. Install TerraFirmaCraft+ 0.89.1 and UniMixins 0.3.1.
 3. Place the `tfcpfix-*.jar` file in the `mods` directory.
 4. Install the addon on both the client and the dedicated server. Both sides
-   must run the same version of the addon.
+   must run the same version of the addon and the same feature switches; the
+   network-backed fixes assume both sides have the same packet set.
 
 The addon does not replace TerraFirmaCraft+. Forge will refuse to start if
 TerraFirmaCraft+ is missing or disabled.

@@ -161,6 +161,44 @@ public class MixinWiringTest {
                         "RotationState.isAvailable()", "ThreadSafeLogPileRenderer",
                         "LogPileRenderer", "TFCBlocks.logPileRenderId",
                         "registerBlockHandler(TFCBlocks.logPileRenderId"));
+        REQUIRED.put("performance.MixinTERoadTick",
+                Arrays.asList("@Mixin(value = TERoad.class, remap = false)",
+                        "extends NetworkTileEntity",
+                        "canUpdate", "readFromNBT", "writeToNBT",
+                        "hasKey(\"dirtID\")", "hasKey(\"gravelID\")", "hasKey(\"stoneID\")",
+                        "removeTag(\"halfHeight\")"));
+        REQUIRED.put("performance.MixinTERoadSync",
+                Arrays.asList("@Mixin(value = TERoad.class, remap = false)",
+                        "extends NetworkTileEntity", "implements RoadSyncAccess",
+                        "RoadSyncWindow", "getDescriptionPacket",
+                        "super.getDescriptionPacket()", "markDirty()",
+                        "markBlockForUpdate", "tfcpfix$lastSyncTick"));
+        REQUIRED.put("performance.MixinBlockRoadPlacement",
+                Arrays.asList("@Mixin(value = BlockRoad.class, remap = false)",
+                        "extends BlockTerraContainer", "onBlockPlacedBy",
+                        "road.setDirt(0)", "TFCBlocks.stoneRoad", "road.setGravel(0)",
+                        "road.setMortar(true)", "road.setStone(0)", "tfcpfix$sync"));
+        REQUIRED.put("performance.MixinBlockRoadSync",
+                Arrays.asList("BlockRoad", "onBlockActivated", "@Redirect",
+                        "Lnet/minecraft/world/World;markBlockForUpdate(III)V",
+                        "RoadSyncAccess", "require = 2"));
+        REQUIRED.put("performance.MixinItemCustomShovelRoadSync",
+                Arrays.asList("ItemCustomShovel", "onItemUse", "@Redirect",
+                        "Lnet/minecraft/world/World;markBlockForUpdate(III)V",
+                        "RoadSyncAccess", "require = 2"));
+        REQUIRED.put("performance.MixinItemTrowelRoadSync",
+                Arrays.asList("ItemTrowel", "onItemUse", "@Redirect",
+                        "Lcom/dunk/tfc/TileEntities/TERoad;broadcastPacketInRange()V",
+                        "RoadSyncAccess", "require = 1"));
+        REQUIRED.put("performance.client.MixinBlockRoadCull",
+                Arrays.asList("@Mixin(value = BlockRoad.class, remap = false)",
+                        "shouldSideBeRendered", "RoadFaceCulling.isCulled"));
+        REQUIRED.put("performance.client.MixinRenderRoadCull",
+                Arrays.asList("@Mixin(value = RenderRoad.class, remap = false)",
+                        "@Overwrite(remap = false)", "renderWorldBlock",
+                        "RoadGeometry.top", "RoadFaceCulling.layerMask",
+                        "RoadFaceCulling.swap", "renderLayer", "neighborTop",
+                        "mask == 63", "finally"));
         REQUIRED.put("performance.client.MixinTESRQuern",
                 Arrays.asList("TESRQuern", "renderTileEntityAt", "TesrShade", "TesrLighting",
                         "beginFace", "beginHandleFace", "getLightBrightnessForSkyBlocks", "getWorldObj",
@@ -837,6 +875,94 @@ public class MixinWiringTest {
                 coracle.contains("GL11.glEnable(GL11.GL_LIGHTING)"));
         Assert.assertTrue("the coracle restore does not guard the GL write",
                 coracle.contains("RenderThreads.isClientThread()"));
+    }
+
+    @Test
+    public void roadPerformanceFeaturesOwnOnlyTheirMixins() {
+        assertFeatureMixins("performance.roadRenderCulling",
+                "performance.client.MixinBlockRoadCull",
+                "performance.client.MixinRenderRoadCull");
+        assertFeatureMixins("performance.roadTileEntity",
+                "performance.MixinTERoadTick");
+        assertFeatureMixins("performance.roadSync",
+                "performance.MixinTERoadSync",
+                "performance.MixinBlockRoadPlacement",
+                "performance.MixinBlockRoadSync",
+                "performance.MixinItemCustomShovelRoadSync",
+                "performance.MixinItemTrowelRoadSync");
+    }
+
+    @Test
+    public void roadCullingStaysScopedToTheLayerDraw() throws Exception {
+        String block = readMixin("performance/client/MixinBlockRoadCull");
+        Assert.assertTrue("the road block does not read the layer mask",
+                block.contains("RoadFaceCulling.isCulled(side)"));
+        Assert.assertFalse("the road block must not render every face unconditionally",
+                block.contains("return true;"));
+
+        String render = readMixin("performance/client/MixinRenderRoadCull");
+        Assert.assertTrue("the road renderer does not set the layer mask",
+                render.contains("RoadFaceCulling.swap(mask)"));
+        Assert.assertTrue("the road renderer does not restore the previous mask",
+                render.contains("RoadFaceCulling.swap(old)"));
+        Assert.assertTrue("the road renderer does not skip fully hidden layers",
+                render.contains("mask == 63"));
+        Assert.assertTrue("the road renderer does not cull against road tops",
+                render.contains("RoadGeometry.top(") && render.contains("neighborTop("));
+    }
+
+    @Test
+    public void roadSyncPacketAndHandlerAreWired() throws Exception {
+        String main = new String(Files.readAllBytes(
+                Paths.get("src/main/java/com/eternal130/tfcpfix/TFCPFix.java")),
+                StandardCharsets.UTF_8);
+        Assert.assertTrue("the batch packet is not registered",
+                main.contains("registerPacket(RoadChunkPacket.class)"));
+        Assert.assertTrue("the chunk watch handler is not registered",
+                main.contains("new RoadSyncHandler()"));
+        Assert.assertTrue("the handler registration is not gated by the feature",
+                main.contains("isFeatureEnabled(\"performance.roadSync\")"));
+
+        String packet = new String(Files.readAllBytes(
+                Paths.get("src/main/java/com/eternal130/tfcpfix/network/RoadChunkPacket.java")),
+                StandardCharsets.UTF_8);
+        Assert.assertTrue("road positions are not packed into two bytes",
+                packet.contains("buffer.writeShort((localX << 12) | (localZ << 8) | (road.yCoord & 255))"));
+        Assert.assertTrue("road materials are not written as signed bytes",
+                packet.contains("buffer.writeByte(road.getDirtId())")
+                        && packet.contains("buffer.writeByte(road.getGravelId())")
+                        && packet.contains("buffer.writeByte(road.getStoneId())"));
+        Assert.assertTrue("road height and mortar are not written exactly",
+                packet.contains("buffer.writeFloat(road.getHeight())")
+                        && packet.contains("buffer.writeBoolean(road.getMortar())"));
+        Assert.assertTrue("an oversized chunk is not truncated safely",
+                packet.contains("Math.min(roads.size(), MAX_ROADS)"));
+        Assert.assertTrue("an oversized packet is not rejected",
+                packet.contains("length > MAX_ENTRY_BYTES"));
+        Assert.assertTrue("the client does not mark the chunk for a render update",
+                packet.contains("markBlockRangeForRenderUpdate("));
+
+        String handler = new String(Files.readAllBytes(
+                Paths.get("src/main/java/com/eternal130/tfcpfix/network/RoadSyncHandler.java")),
+                StandardCharsets.UTF_8);
+        Assert.assertTrue("the handler does not listen for chunk watch events",
+                handler.contains("ChunkWatchEvent.Watch"));
+        Assert.assertTrue("the handler does not collect the chunk's roads",
+                handler.contains("chunkTileEntityMap"));
+        Assert.assertTrue("the handler does not send one packet to the watching player",
+                handler.contains("PACKET_PIPELINE.sendTo(") && handler.contains("event.player"));
+    }
+
+    @Test
+    public void roadCullingMixinsAreClientOnly() throws Exception {
+        String json = new String(Files.readAllBytes(
+                Paths.get("src/main/resources/mixins.tfcpfix.json")), StandardCharsets.UTF_8);
+        Assert.assertTrue("the road block cull is not in the client list",
+                json.contains("\"performance.client.MixinBlockRoadCull\""));
+        Assert.assertTrue("the road renderer cull is not in the client list",
+                json.contains("\"performance.client.MixinRenderRoadCull\""));
+        Assert.assertFalse("the road renderer cull must not load on a dedicated server",
+                json.contains("\"performance.MixinRenderRoadCull\""));
     }
 
     @Test
