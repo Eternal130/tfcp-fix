@@ -2404,6 +2404,95 @@ public class MixinWiringTest {
     }
 
     @Test
+    public void wdmlaWaterPlantTitleOwnsItsClientMixin() throws Exception {
+        Feature feature = ToggleRegistry.byKey("gameplay.wdmlaWaterPlantTitle");
+        Assert.assertNotNull("the WDMla water plant feature is not registered", feature);
+        Assert.assertEquals("gameplay.wdmlaWaterPlantTitle owns the wrong Mixins",
+                new LinkedHashSet<String>(Arrays.asList(
+                        "com.eternal130.tfcpfix.mixins.late.MixinWDMlaWaterPlantTitle")),
+                new LinkedHashSet<String>(feature.mixins()));
+        Assert.assertEquals("gameplay", feature.category());
+        Assert.assertEquals("WDMla names cattails and pond weed from the water above them "
+                + "instead of showing the shared seagrass name.", feature.description());
+
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        Assert.assertFalse("the WDMla Mixin must not be listed in the early config",
+                json.contains("MixinWDMlaWaterPlantTitle"));
+
+        String late = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.late.json")),
+                StandardCharsets.UTF_8);
+        Assert.assertTrue("the late config must use its own late mixin package",
+                late.contains("\"package\": \"com.eternal130.tfcpfix.mixins.late\""));
+        Assert.assertTrue("the late config must use the GTNH Mixin version",
+                late.contains("\"minVersion\": \"0.8.3-GTNH\""));
+
+        String loader = new String(Files.readAllBytes(Paths.get(
+                "src/main/java/com/eternal130/tfcpfix/late/TFCPFixLateMixins.java")),
+                StandardCharsets.UTF_8);
+        Assert.assertTrue("the late loader must not live in the early mixin package",
+                loader.contains("package com.eternal130.tfcpfix.late;"));
+        Assert.assertTrue("the late loader must be found by GTNHMixins",
+                loader.contains("@LateMixin"));
+        Assert.assertTrue("the late loader must implement ILateMixinLoader",
+                loader.contains("implements ILateMixinLoader"));
+        Assert.assertTrue("the late loader must register the late config",
+                loader.contains("return \"mixins.tfcpfix.late.json\";"));
+        Assert.assertTrue("the late loader must only load when WDMla is present",
+                loader.contains("loadedMods.contains(\"wdmla\")"));
+        Assert.assertTrue("the late loader must honor the feature switch",
+                loader.contains("FixConfig.isFeatureEnabled(\"gameplay.wdmlaWaterPlantTitle\")"));
+        Assert.assertTrue("the late loader must name the WDMla title Mixin",
+                loader.contains("\"MixinWDMlaWaterPlantTitle\""));
+
+        String mixin = new String(Files.readAllBytes(Paths.get(
+                "src/main/java/com/eternal130/tfcpfix/mixins/late/MixinWDMlaWaterPlantTitle.java")),
+                StandardCharsets.UTF_8);
+        Assert.assertTrue("the late Mixin must live in the late package",
+                mixin.contains("package com.eternal130.tfcpfix.mixins.late;"));
+        Assert.assertTrue("the Mixin must target WDMla's default block info provider",
+                mixin.contains("@Mixin(targets = "
+                        + "\"com.gtnewhorizons.wdmla.plugin.core.DefaultBlockInfoProvider\""));
+        Assert.assertTrue("the redirect must target the block tooltip method",
+                mixin.contains("appendTooltip(Lcom/gtnewhorizons/wdmla/api/ui/ITooltip;"
+                        + "Lcom/gtnewhorizons/wdmla/api/accessor/BlockAccessor;)V"));
+        Assert.assertTrue("the redirect must target the native title name call",
+                mixin.contains("Lmcp/mobius/waila/overlay/DisplayUtil;"
+                        + "itemDisplayNameShortFormatted(Lnet/minecraft/item/ItemStack;)Ljava/lang/String;"));
+        Assert.assertTrue("the redirect must delegate to the client helper",
+                mixin.contains("WDMlaWaterPlantTitle.displayName(stack)"));
+        Assert.assertEquals("the redirect must require its single call site",
+                1, count(mixin, "require = 1"));
+        Assert.assertTrue("the redirect must not remap the WDMla names",
+                mixin.contains("remap = false"));
+
+        String client = readClient("WDMlaWaterPlantTitle");
+        Assert.assertTrue("the helper must inspect the client's targeted block",
+                client.contains("Minecraft.getMinecraft()")
+                        && client.contains("objectMouseOver")
+                        && client.contains("MovingObjectType.BLOCK"));
+        Assert.assertTrue("the helper must only override the water plant block",
+                client.contains("BlockWaterPlant")
+                        && client.contains("TFCBlocks.waterPlant"));
+        Assert.assertTrue("the helper must use TFC's fresh-water and air-above rules",
+                client.contains("TFC_Core.isFreshWater")
+                        && client.contains("isAirBlock")
+                        && client.contains("WaterPlantTitle.languageKey"));
+        Assert.assertTrue("the helper must use TFC's translated white title",
+                client.contains("EnumChatFormatting.WHITE")
+                        && client.contains("TFC_Core.translate"));
+        Assert.assertTrue("the helper must preserve WDMla's original name for other blocks",
+                client.contains("mcp.mobius.waila.overlay.DisplayUtil")
+                        && client.contains("itemDisplayNameShortFormatted"));
+        Assert.assertTrue("the helper must use WDMla's exact ray-trace target",
+                client.contains("com.gtnewhorizons.wdmla.overlay.RayTracing"));
+        Assert.assertFalse("the WDMla Mixin must not link WDMla types at class load",
+                mixin.contains("import com.gtnewhorizons.wdmla"));
+        Assert.assertFalse("the WDMla helper must not link WDMla types at class load",
+                client.contains("import com.gtnewhorizons.wdmla"));
+    }
+
+    @Test
     public void healthGuiOwnsItsClientMixin() {
         assertFeatureMixins("gameplay.healthGui",
                 "gameplay.client.MixinGuiHealth");

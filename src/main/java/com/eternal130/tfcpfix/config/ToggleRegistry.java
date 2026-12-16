@@ -305,6 +305,10 @@ public final class ToggleRegistry {
                 mixin("gameplay.client.MixinItemTooltipLocalization"),
                 mixin("gameplay.client.MixinItemCrucibleTooltipLocalization"),
                 mixin("gameplay.client.MixinWAILADataLocalization")));
+        features.add(Feature.of("gameplay.wdmlaWaterPlantTitle", "gameplay",
+                "WDMla names cattails and pond weed from the water above them "
+                        + "instead of showing the shared seagrass name.",
+                "com.eternal130.tfcpfix.mixins.late.MixinWDMlaWaterPlantTitle"));
         features.add(Feature.of("gameplay.creativeHotbar", "gameplay",
                 "In the creative inventory player tab, the hidden crafting slots no longer "
                         + "overlap the first five hotbar slots, so every hotbar slot keeps its "

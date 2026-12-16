@@ -56,6 +56,7 @@ The feature key is shown in parentheses after each item. All gameplay features a
 - (`gameplay.craftingFixes`) Eggs cannot be cut with a knife, quern shift-clicking no longer duplicates output, malting rejects underweight inputs, and pewter sheets make trapdoors.
 - (`gameplay.blocksAndItems`) Mud bricks check for water in rain, vertical log piles burn, honey buckets no longer stack, and a firepit vessel drops at its drawn height.
 - (`gameplay.tooltips`) Filled pottery jugs show the drink tooltip, beds use the correct too-hot message, stone/soil/alloy item tooltips use the translated names, and the optional WAILA soil body uses the same translated stone names. This controls the jug, bed and tooltip-localization code; the straw help comes from always-loaded language keys and remains when the feature is disabled.
+- (`gameplay.wdmlaWaterPlantTitle`) With WDMla installed, cattails and pond weed show their own names from the water above them instead of the shared seagrass name.
 - (`gameplay.healthGui`) The health screen shows the actual fracture severity and treatment, and piercing wounds show their own elapsed time.
 - (`gameplay.clothingDepth`) Clothing is drawn slightly behind armor so the two no longer z-fight.
 - (`gameplay.inventoryAvatarLighting`) The inventory avatar is fully lit at night and its lightmap/cull state is restored afterwards.
