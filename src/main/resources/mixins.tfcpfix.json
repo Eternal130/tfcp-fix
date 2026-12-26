@@ -33,6 +33,7 @@
     "crash.MixinTFC_Core",
     "crash.MixinTELogPile",
     "performance.MixinDataCache",
+    "performance.MixinTFC_ClimateGrassTable",
     "performance.MixinTFC_ClimateAccess",
     "performance.MixinTFC_ClimateMaps",
     "performance.MixinTFC_CoreMaps",

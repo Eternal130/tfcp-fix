@@ -105,6 +105,10 @@ public final class ToggleRegistry {
                 mixin("performance.client.MixinClientProxyClimate"),
                 mixin("performance.client.MixinTFC_ClimateColors"),
                 mixin("performance.client.MixinTFC_ClimateForget")));
+        features.add(new Feature("performance.climateTable", "performance",
+                "Computes the grass colour variation bytes on demand instead of allocating and filling the large static table at startup.",
+                new String[] {"performance.climate"},
+                new String[] {mixin("performance.MixinTFC_ClimateGrassTable")}));
         features.add(Feature.of("performance.renderRotationState", "performance",
                 "Keeps the rotated-renderer state independent per render thread.",
                 mixin("performance.client.MixinRenderBlocksWithRotationState"),

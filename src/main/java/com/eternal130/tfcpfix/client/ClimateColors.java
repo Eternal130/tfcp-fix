@@ -11,7 +11,7 @@ import com.dunk.tfc.api.TFCFluids;
 import com.dunk.tfc.api.Util.Helper;
 import com.eternal130.tfcpfix.climate.ClimateMemo;
 import com.eternal130.tfcpfix.core.ClimateMath;
-import com.eternal130.tfcpfix.mixin.performance.MixinTFC_ClimateAccess;
+import com.eternal130.tfcpfix.core.GrassVariation;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
@@ -108,16 +108,14 @@ public final class ClimateColors {
 
         float grassMod = tallGrass ? 1 : 2f;
         int seedOffset = (int) Math.abs(world.getSeed() % 32);
-        byte[][][][] variation = MixinTFC_ClimateAccess.tfcpfix$getPrecalcGrassVariation();
-        int redAdj = (int) (variation[Math.abs(x % 256)][Math.abs(y % 256)][Math.abs(z % 256)]
-                [seedOffset % 32] / grassMod);
+        int variation = GrassVariation.three(x, y, z, seedOffset);
+        int redAdj = (int) ((byte) variation / grassMod);
         if (redAdj < 0) {
             colorDarkening += 0.005f * redAdj;
         }
         redAdj *= ((float) red / 180f);
         red += redAdj;
-        int greenAdj = (int) (variation[Math.abs(x % 256)][Math.abs(y % 256)][Math.abs(z % 256)]
-                [(1 + seedOffset) % 32] / grassMod);
+        int greenAdj = (int) ((byte) (variation >> 8) / grassMod);
         greenAdj *= ((float) green / 180f);
         if (greenAdj > 0) {
             colorDarkening -= 0.005f * greenAdj;
@@ -126,8 +124,7 @@ public final class ClimateColors {
             greenAdj = (int) Math.min(greenAdj, redAdj + var3 * 10);
         }
         green += greenAdj;
-        int blueAdj = (int) (variation[Math.abs(x % 256)][Math.abs(y % 256)][Math.abs(z % 256)]
-                [(2 + seedOffset) % 32] / grassMod);
+        int blueAdj = (int) ((byte) (variation >> 16) / grassMod);
         blueAdj *= ((float) blue / 180f);
         blue += blueAdj;
 

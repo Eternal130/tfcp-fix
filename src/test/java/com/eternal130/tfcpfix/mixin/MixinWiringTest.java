@@ -2923,6 +2923,34 @@ public class MixinWiringTest {
                 chinese.contains("gui.Drink.Inst0=\u00a7b\u53f3\u51fb\u00a77\u996e\u7528"));
     }
 
+    @Test
+    public void climateTableMixinAndFeature() throws Exception {
+        Feature feature = ToggleRegistry.byKey("performance.climateTable");
+        Assert.assertNotNull("performance.climateTable is not registered", feature);
+        Assert.assertEquals("performance", feature.category());
+        Assert.assertEquals(Arrays.asList("performance.climate"), feature.requires());
+        assertFeatureMixins("performance.climateTable",
+                "performance.MixinTFC_ClimateGrassTable");
+        String mixin = readMixin("performance/MixinTFC_ClimateGrassTable");
+        Assert.assertTrue(mixin.contains("@Mixin(value = TFC_Climate.class, remap = false)"));
+        Assert.assertTrue(mixin.contains("@ModifyConstant"));
+        Assert.assertTrue(mixin.contains("method = \"<clinit>\""));
+        Assert.assertTrue(mixin.contains("intValue = 256"));
+        Assert.assertTrue(mixin.contains("intValue = 32"));
+        Assert.assertTrue(mixin.contains("@Overwrite(remap = false)"));
+        Assert.assertTrue(mixin.contains("initCache"));
+        Assert.assertTrue(mixin.contains("ClimateLookupTables.fill"));
+        Assert.assertFalse("the mixin must not touch the removed grass table",
+                mixin.contains("PRECALC_GRASS_VARIATION"));
+        String colors = new String(Files.readAllBytes(Paths.get(
+                "src/main/java/com/eternal130/tfcpfix/client/ClimateColors.java")),
+                StandardCharsets.UTF_8);
+        Assert.assertTrue("grassColor must use GrassVariation.three",
+                colors.contains("GrassVariation.three("));
+        Assert.assertFalse("grassColor must not read the old table",
+                colors.contains("tfcpfix$getPrecalcGrassVariation"));
+    }
+
     private static void assertFeatureMixins(String key, String... relativeNames) {
         Feature feature = ToggleRegistry.byKey(key);
         Assert.assertNotNull(key + " is not registered", feature);
