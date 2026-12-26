@@ -1,6 +1,5 @@
 package com.eternal130.tfcpfix.mixin.performance;
 
-import java.util.Arrays;
 import java.util.Random;
 
 import com.dunk.tfc.Core.TFC_Climate;
@@ -19,6 +18,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 
 /**
  * Replaces the low-half per-block rock conversion with one plan per column and
@@ -29,6 +29,24 @@ import org.spongepowered.asm.mixin.Shadow;
  */
 @Mixin(value = TFCChunkProviderGenerate.class, remap = false)
 public class MixinTFCChunkProviderGenerateFastLow {
+    @Unique
+    private static final RockColumnFill.Lookup TFC_LOOKUP = new RockColumnFill.Lookup() {
+        @Override
+        public float bioTemperature(Object world, int worldX, int worldZ) {
+            return TFC_Climate.getBioTemperature((World) world, worldX, worldZ);
+        }
+
+        @Override
+        public Object sandBlock(int sandId) {
+            return TFC_Core.getTypeForSand(sandId);
+        }
+
+        @Override
+        public byte sandMeta(int sandId) {
+            return (byte) TFC_Core.getSoilMeta(sandId);
+        }
+    };
+
     @Shadow
     private World worldObj;
 
@@ -67,60 +85,15 @@ public class MixinTFCChunkProviderGenerateFastLow {
                 TFCBiome biome = (TFCBiome) this.getBiome(xCoord, zCoord);
                 int offset = this.seaLevelOffsetMap[arrayIndex];
                 int base = arrayIndex * 256;
-                byte[] layers = RockColumnFill.plan(rand, offset, TFCOptions.rockLayer2Height,
-                        TFCOptions.rockLayer3Height, rock2 != null);
-
-                int height = 0;
-                while (height < 128) {
-                    int code = layers[height];
-                    int end = height + 1;
-                    while (end < 128 && layers[end] == code) {
-                        ++end;
-                    }
-                    Block block;
-                    byte meta;
-                    if (code == RockColumnFill.BEDROCK) {
-                        block = Blocks.bedrock;
-                        meta = 0;
-                    } else if (code == RockColumnFill.ROCK_2) {
-                        block = rock2.block;
-                        meta = (byte) rock2.data2;
-                    } else if (code == RockColumnFill.ROCK_3) {
-                        block = rock3.block;
-                        meta = (byte) rock3.data2;
-                    } else {
-                        block = rock1.block;
-                        meta = (byte) rock1.data2;
-                    }
-                    Arrays.fill(idsBig, base + height, base + end, block);
-                    Arrays.fill(metaBig, base + height, base + end, meta);
-                    height = end;
-                }
-
-                if ((TFC_Core.isBeachBiome(biome.biomeID)
-                        || TFC_Core.isOceanicBiome(biome.biomeID))
-                        && idsBig[base + 128] == TFCBlocks.saltWaterStationary
-                        && layers[127] != RockColumnFill.BEDROCK) {
-                    float bioTemp = TFC_Climate.getBioTemperature(worldObj, par1 * 16 + xCoord,
-                            par2 * 16 + zCoord);
-                    int sandId;
-                    if (bioTemp <= 25.0F && bioTemp > 5.0F) {
-                        sandId = 15;
-                    } else if (bioTemp > 25.0F) {
-                        sandId = 10;
-                    } else {
-                        sandId = rock1.data1;
-                    }
-                    Block sand = TFC_Core.getTypeForSand(sandId);
-                    byte sandMeta = (byte) TFC_Core.getSoilMeta(sandId);
-                    idsBig[base + 127] = sand;
-                    metaBig[base + 127] = sandMeta;
-                    idsBig[base + 126] = sand;
-                    metaBig[base + 126] = 0;
-                    if (layers[126] == RockColumnFill.BEDROCK) {
-                        idsBig[base + 126] = Blocks.bedrock;
-                    }
-                }
+                boolean beachOrOcean = TFC_Core.isBeachBiome(biome.biomeID)
+                        || TFC_Core.isOceanicBiome(biome.biomeID);
+                RockColumnFill.fillColumn(idsBig, metaBig, base, rand, offset,
+                        TFCOptions.rockLayer2Height, TFCOptions.rockLayer3Height, Blocks.bedrock,
+                        rock1.block, rock2 == null ? null : rock2.block, rock3.block,
+                        (byte) rock1.data2, rock2 == null ? (byte) 0 : (byte) rock2.data2,
+                        (byte) rock3.data2, beachOrOcean, idsBig[base + 128],
+                        TFCBlocks.saltWaterStationary, rock1.data1, worldObj, par1 * 16 + xCoord,
+                        par2 * 16 + zCoord, TFC_LOOKUP);
             }
         }
     }

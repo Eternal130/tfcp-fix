@@ -3037,15 +3037,20 @@ public class MixinWiringTest {
         Assert.assertTrue(source.contains("@Mixin(value = TFCChunkProviderGenerate.class, remap = false)"));
         Assert.assertTrue(source.contains("@Overwrite(remap = false)"));
         Assert.assertTrue(source.contains("replaceBlocksForBiomeLow"));
-        Assert.assertTrue(source.contains("RockColumnFill.plan"));
-        Assert.assertTrue(source.contains("Arrays.fill"));
+        Assert.assertTrue(source.contains("RockColumnFill.fillColumn"));
         Assert.assertTrue(source.contains("base + 128"));
         Assert.assertTrue(source.contains("saltWaterStationary"));
         Assert.assertTrue(source.contains("isBeachBiome"));
         Assert.assertTrue(source.contains("isOceanicBiome"));
         Assert.assertTrue(source.contains("getBioTemperature"));
-        Assert.assertTrue(source.contains("metaBig[base + 126] = 0"));
-        Assert.assertTrue(readCore("RockColumnFill").contains("nextInt(3)"));
+        Assert.assertTrue(source.contains("getTypeForSand"));
+        Assert.assertTrue(source.contains("getSoilMeta"));
+        String core = readCore("RockColumnFill");
+        Assert.assertTrue(core.contains("nextInt(3)"));
+        Assert.assertTrue(core.contains("Arrays.fill"));
+        Assert.assertTrue(core.contains("metaBig[base + 126] = 0"));
+        Assert.assertTrue(core.contains("layers[126] == BEDROCK"));
+        Assert.assertTrue(core.contains("bioTemperature"));
         Assert.assertTrue(Files.exists(Paths.get(
                 "src/test/java/com/eternal130/tfcpfix/core/RockColumnFillTest.java")));
     }
@@ -3117,8 +3122,11 @@ public class MixinWiringTest {
         Assert.assertTrue(source.contains("@Inject"));
         Assert.assertTrue(source.contains("@At(\"HEAD\")"));
         Assert.assertTrue(source.contains("cancellable = true"));
-        Assert.assertTrue(source.contains("SolidSectionRules.isAllowedSolidCube"));
-        Assert.assertTrue(source.contains("BlockOre"));
+        Assert.assertTrue(source.contains("SolidSectionRules.isEligible"));
+        Assert.assertTrue(source.contains("SolidSectionRules.isPlayerInside"));
+        Assert.assertTrue(source.contains("SolidSectionRules.isSolidSection"));
+        Assert.assertTrue(source.contains("SolidSectionRules.areNeighborsSolid"));
+        Assert.assertTrue(source.contains("SectionCubeAccess"));
         Assert.assertTrue(source.contains("getChunkFromChunkCoords"));
         Assert.assertTrue(source.contains("getBlockStorageArray"));
         Assert.assertTrue(source.contains("tileEntityRenderers"));
@@ -3128,6 +3136,16 @@ public class MixinWiringTest {
         Assert.assertTrue(source.contains("chunksUpdated"));
         Assert.assertTrue(source.contains("Chunk.isLit"));
         Assert.assertTrue(source.contains("require = 1"));
+        String access = readClient("SectionCubeAccess");
+        Assert.assertTrue(access.contains("SolidSectionRules.isAllowedSolidCube"));
+        Assert.assertTrue(access.contains("BlockOre"));
+        Assert.assertTrue(access.contains("getBlock("));
+        Assert.assertTrue(access.contains("getBlockMetadata("));
+        String rules = readClient("SolidSectionRules");
+        Assert.assertTrue(rules.contains("isEligible"));
+        Assert.assertTrue(rules.contains("isPlayerInside"));
+        Assert.assertTrue(rules.contains("isSolidSection"));
+        Assert.assertTrue(rules.contains("areNeighborsSolid"));
         String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
                 StandardCharsets.UTF_8);
         int commonStart = json.indexOf("\"mixins\"");
