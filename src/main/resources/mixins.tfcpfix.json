@@ -123,6 +123,7 @@
     "performance.client.MixinClientProxyClimate",
     "performance.client.MixinTFC_ClimateColors",
     "performance.client.MixinTFC_ClimateForget",
+    "performance.client.MixinRenderBlocksSolidCull",
     "performance.client.MixinRenderBlocksWithRotationState",
     "performance.client.MixinRenderBranchRotation",
     "performance.client.MixinRenderLeafLitterRotation",

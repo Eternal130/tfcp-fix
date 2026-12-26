@@ -3062,6 +3062,41 @@ public class MixinWiringTest {
         Assert.assertTrue(source.contains("float[256]"));
     }
 
+    @Test
+    public void solidMeshingCullsHiddenStandardBlocks() throws Exception {
+        Feature feature = ToggleRegistry.byKey("performance.solidMeshing");
+        Assert.assertNotNull("performance.solidMeshing is not registered", feature);
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.client.MixinRenderBlocksSolidCull"));
+        String mixin = readMixin("performance/client/MixinRenderBlocksSolidCull");
+        Assert.assertTrue(mixin.contains("@Mixin(RenderBlocks.class)"));
+        Assert.assertTrue(mixin.contains("renderStandardBlock"));
+        Assert.assertTrue(mixin.contains("@Inject"));
+        Assert.assertTrue(mixin.contains("@At(\"HEAD\")"));
+        Assert.assertTrue(mixin.contains("cancellable = true"));
+        Assert.assertTrue(mixin.contains("SolidMeshing.isHiddenSolidCube"));
+        Assert.assertTrue(mixin.contains("CallbackInfoReturnable<Boolean>"));
+        Assert.assertTrue(mixin.contains("require = 1"));
+        String helper = readClient("SolidMeshing");
+        Assert.assertTrue(helper.contains("renderAllFaces"));
+        Assert.assertTrue(helper.contains("getLightValue() == 0"));
+        Assert.assertTrue(helper.contains("isOpaqueCube()"));
+        Assert.assertTrue(helper.contains("renderAsNormalBlock()"));
+        Assert.assertEquals(6, count(helper, "shouldSideBeRendered"));
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertFalse("solid meshing mixin must not load on the server",
+                commonEnd > commonStart && json.substring(commonStart, commonEnd)
+                        .contains("performance.client.MixinRenderBlocksSolidCull"));
+        Assert.assertTrue("solid meshing mixin missing from the client list",
+                clientEnd > clientStart && json.substring(clientStart, clientEnd)
+                        .contains("performance.client.MixinRenderBlocksSolidCull"));
+    }
+
     private static void assertFeatureMixins(String key, String... relativeNames) {
         Feature feature = ToggleRegistry.byKey(key);
         Assert.assertNotNull(key + " is not registered", feature);
