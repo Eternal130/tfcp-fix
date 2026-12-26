@@ -41,6 +41,7 @@
     "performance.MixinGenLayerMountainRange",
     "performance.MixinWorldGenLooseRocks",
     "performance.MixinTFCChunkProviderGenerateFastLow",
+    "performance.MixinTFCChunkProviderGenerateFastHigh",
     "performance.MixinTFC_ClimateMaps",
     "performance.MixinTFC_CoreMaps",
     "performance.MixinWeatherManager",

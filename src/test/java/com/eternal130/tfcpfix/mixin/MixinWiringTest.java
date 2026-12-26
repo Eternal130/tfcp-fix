@@ -3041,6 +3041,27 @@ public class MixinWiringTest {
                 "src/test/java/com/eternal130/tfcpfix/core/RockColumnFillTest.java")));
     }
 
+    @Test
+    public void highHalfReusesRainAndHeightTemperature() throws Exception {
+        Feature feature = ToggleRegistry.byKey("performance.worldGen");
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.MixinTFCChunkProviderGenerateFastHigh"));
+        String source = readMixin("performance/MixinTFCChunkProviderGenerateFastHigh");
+        Assert.assertTrue(source.contains("@Mixin(value = TFCChunkProviderGenerate.class, remap = false)"));
+        Assert.assertTrue(source.contains("replaceBlocksForBiomeHigh"));
+        Assert.assertTrue(source.contains("@Inject"));
+        Assert.assertTrue(source.contains("@At(\"HEAD\")"));
+        Assert.assertTrue(source.contains("@Redirect"));
+        Assert.assertTrue(source.contains("ordinal = 0"));
+        Assert.assertTrue(source.contains("ordinal = 1"));
+        Assert.assertTrue(source.contains("getRainfall"));
+        Assert.assertTrue(source.contains("adjustHeightToTemp"));
+        Assert.assertTrue(source.contains("HeightTemperature.adjust"));
+        Assert.assertTrue(source.contains("getBioTemperature"));
+        Assert.assertTrue(source.contains("Y_FACTOR_CACHE"));
+        Assert.assertTrue(source.contains("float[256]"));
+    }
+
     private static void assertFeatureMixins(String key, String... relativeNames) {
         Feature feature = ToggleRegistry.byKey(key);
         Assert.assertNotNull(key + " is not registered", feature);
