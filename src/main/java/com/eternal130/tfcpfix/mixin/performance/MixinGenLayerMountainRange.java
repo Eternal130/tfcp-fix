@@ -9,7 +9,6 @@ import net.minecraft.world.World;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
 /**
@@ -19,9 +18,6 @@ import org.spongepowered.asm.mixin.Unique;
  */
 @Mixin(value = GenLayerMountainRangeTFC.class, remap = false)
 public class MixinGenLayerMountainRange {
-    @Shadow
-    protected GenLayerTFC parent;
-
     /**
      * @author TFCP Fix
      * @reason Avoids repeated calcWidth calls in the 29x29 neighborhood scans.
@@ -43,6 +39,7 @@ public class MixinGenLayerMountainRange {
         int parentXSize = xSize + 2 * areaRadius;
         int parentZSize = zSize + 2 * areaRadius;
         int[] parentCache = new int[parentXSize * parentZSize];
+        GenLayerTFC parent = ((MixinGenLayerTFCAccess) (Object) this).tfcpfix$parent();
         int[] parentCache2 = parent.getInts(parentXCoord, parentZCoord, parentXSize, parentZSize);
 
         for (int z = 0; z < parentZSize; ++z) {

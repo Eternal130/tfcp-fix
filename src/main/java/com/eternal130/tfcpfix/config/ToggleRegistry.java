@@ -204,6 +204,7 @@ public final class ToggleRegistry {
                 mixin("performance.MixinTFC_ClimateWorldGen"),
                 mixin("performance.MixinGenLayerMountainsInit"),
                 mixin("performance.MixinGenLayerMountainRange"),
+                mixin("performance.MixinGenLayerTFCAccess"),
                 mixin("performance.MixinWorldGenLooseRocks"),
                 mixin("performance.MixinTFCChunkProviderGenerateFastLow"),
                 mixin("performance.MixinTFCChunkProviderGenerateFastHigh")));

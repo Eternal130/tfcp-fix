@@ -2991,11 +2991,20 @@ public class MixinWiringTest {
         Assert.assertTrue(init.contains("3"));
         Assert.assertFalse("mountains init must not call the unused parent layer",
                 init.contains("parent.getInts"));
+        Assert.assertTrue("mountain range must use the GenLayerTFC parent accessor",
+                feature.mixins().contains(
+                        "com.eternal130.tfcpfix.mixin.performance.MixinGenLayerTFCAccess"));
         String range = readMixin("performance/MixinGenLayerMountainRange");
         Assert.assertTrue(range.contains("GenLayerMountainRangeTFC"));
         Assert.assertTrue(range.contains("TFC_Climate.getRegionLayer"));
         Assert.assertTrue(range.contains("calcWidth"));
         Assert.assertTrue(range.contains("parentCache2"));
+        Assert.assertTrue(range.contains("MixinGenLayerTFCAccess"));
+        Assert.assertFalse("the inherited parent field cannot be shadowed on the subclass",
+                range.contains("@Shadow"));
+        String access = readMixin("performance/MixinGenLayerTFCAccess");
+        Assert.assertTrue(access.contains("@Mixin(value = GenLayerTFC.class, remap = false)"));
+        Assert.assertTrue(access.contains("@Accessor(\"parent\")"));
     }
 
     @Test
