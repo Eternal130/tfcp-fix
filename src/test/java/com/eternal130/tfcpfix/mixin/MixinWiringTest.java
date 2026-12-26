@@ -2998,6 +2998,27 @@ public class MixinWiringTest {
         Assert.assertTrue(range.contains("parentCache2"));
     }
 
+    @Test
+    public void looseRocksCoreSampleScansLoadedChunks() throws Exception {
+        Feature feature = ToggleRegistry.byKey("performance.worldGen");
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.MixinWorldGenLooseRocks"));
+        String source = readMixin("performance/MixinWorldGenLooseRocks");
+        Assert.assertTrue(source.contains("@Mixin(value = WorldGenLooseRocks.class, remap = false)"));
+        Assert.assertTrue(source.contains("@Overwrite(remap = false)"));
+        Assert.assertTrue(source.contains("getCoreSample"));
+        Assert.assertTrue(source.contains("chunkExists"));
+        Assert.assertTrue(source.contains("getChunkFromChunkCoords"));
+        Assert.assertTrue(source.contains("chunk.getBlock"));
+        Assert.assertTrue(source.contains("chunk.getBlockMetadata"));
+        Assert.assertTrue(source.contains("y >= 0 && y < 256"));
+        Assert.assertTrue(source.contains("damageOffset"));
+        Assert.assertTrue(source.contains("m != 14 && m != 15"));
+        Assert.assertTrue(source.contains("world.rand.nextInt(coreSampleStacks.size())"));
+        Assert.assertFalse("the core sample scan must not call blockExists per cell",
+                source.contains("world.blockExists("));
+    }
+
     private static void assertFeatureMixins(String key, String... relativeNames) {
         Feature feature = ToggleRegistry.byKey(key);
         Assert.assertNotNull(key + " is not registered", feature);
