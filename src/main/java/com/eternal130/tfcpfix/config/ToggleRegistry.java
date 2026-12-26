@@ -201,7 +201,9 @@ public final class ToggleRegistry {
                 "Speeds up mountain biome layers, region and rainfall cache lookups, loose-rock scans, "
                         + "rock-layer fill and high-half climate lookups without changing generated blocks.",
                 mixin("performance.MixinWorldCacheManagerAccess"),
-                mixin("performance.MixinTFC_ClimateWorldGen")));
+                mixin("performance.MixinTFC_ClimateWorldGen"),
+                mixin("performance.MixinGenLayerMountainsInit"),
+                mixin("performance.MixinGenLayerMountainRange")));
         features.add(Feature.of("gameplay.sewingRepairs", "gameplay",
                 "Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.",
                 mixin("gameplay.MixinRecipesSewingRepairs"),

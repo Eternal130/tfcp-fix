@@ -2976,6 +2976,28 @@ public class MixinWiringTest {
         Assert.assertTrue(caches.contains("getDataCacheBlock"));
     }
 
+    @Test
+    public void mountainGenLayersAvoidDeadWork() throws Exception {
+        Feature feature = ToggleRegistry.byKey("performance.worldGen");
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.MixinGenLayerMountainsInit"));
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.MixinGenLayerMountainRange"));
+        String init = readMixin("performance/MixinGenLayerMountainsInit");
+        Assert.assertTrue(init.contains("@Mixin(value = GenLayerMountainsInitTFC.class, remap = false)"));
+        Assert.assertTrue(init.contains("@Overwrite(remap = false)"));
+        Assert.assertTrue(init.contains("getInts"));
+        Assert.assertTrue(init.contains("Arrays.fill"));
+        Assert.assertTrue(init.contains("3"));
+        Assert.assertFalse("mountains init must not call the unused parent layer",
+                init.contains("parent.getInts"));
+        String range = readMixin("performance/MixinGenLayerMountainRange");
+        Assert.assertTrue(range.contains("GenLayerMountainRangeTFC"));
+        Assert.assertTrue(range.contains("TFC_Climate.getRegionLayer"));
+        Assert.assertTrue(range.contains("calcWidth"));
+        Assert.assertTrue(range.contains("parentCache2"));
+    }
+
     private static void assertFeatureMixins(String key, String... relativeNames) {
         Feature feature = ToggleRegistry.byKey(key);
         Assert.assertNotNull(key + " is not registered", feature);

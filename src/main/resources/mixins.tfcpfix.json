@@ -37,6 +37,8 @@
     "performance.MixinTFC_ClimateAccess",
     "performance.MixinWorldCacheManagerAccess",
     "performance.MixinTFC_ClimateWorldGen",
+    "performance.MixinGenLayerMountainsInit",
+    "performance.MixinGenLayerMountainRange",
     "performance.MixinTFC_ClimateMaps",
     "performance.MixinTFC_CoreMaps",
     "performance.MixinWeatherManager",
