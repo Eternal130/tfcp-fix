@@ -197,6 +197,11 @@ public final class ToggleRegistry {
         features.add(Feature.of("performance.coracleLighting", "performance",
                 "The coracle TESR restores lighting after drawing.",
                 mixin("performance.client.MixinTESRCoracleLighting")));
+        features.add(Feature.of("performance.worldGen", "performance",
+                "Speeds up mountain biome layers, region and rainfall cache lookups, loose-rock scans, "
+                        + "rock-layer fill and high-half climate lookups without changing generated blocks.",
+                mixin("performance.MixinWorldCacheManagerAccess"),
+                mixin("performance.MixinTFC_ClimateWorldGen")));
         features.add(Feature.of("gameplay.sewingRepairs", "gameplay",
                 "Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.",
                 mixin("gameplay.MixinRecipesSewingRepairs"),

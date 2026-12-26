@@ -2951,6 +2951,31 @@ public class MixinWiringTest {
                 colors.contains("tfcpfix$getPrecalcGrassVariation"));
     }
 
+    @Test
+    public void worldGenDataCacheMixinAndFeature() throws Exception {
+        Feature feature = ToggleRegistry.byKey("performance.worldGen");
+        Assert.assertNotNull("performance.worldGen is not registered", feature);
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.MixinWorldCacheManagerAccess"));
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.MixinTFC_ClimateWorldGen"));
+        String access = readMixin("performance/MixinWorldCacheManagerAccess");
+        Assert.assertTrue(access.contains("@Accessor(\"regionCache\")"));
+        Assert.assertTrue(access.contains("@Accessor(\"rainfallCache\")"));
+        String climate = readMixin("performance/MixinTFC_ClimateWorldGen");
+        Assert.assertTrue(climate.contains("@Overwrite(remap = false)"));
+        Assert.assertTrue(climate.contains("getRegionLayer"));
+        Assert.assertTrue(climate.contains("getRainfall"));
+        Assert.assertTrue(climate.contains("WorldGenCaches.regionLayer"));
+        Assert.assertTrue(climate.contains("WorldGenCaches.rainfallLayer"));
+        Assert.assertTrue(climate.contains("getAdjustRainfall"));
+        Assert.assertTrue(climate.contains("world.isRemote"));
+        String caches = readCore("WorldGenCaches");
+        Assert.assertTrue(caches.contains("ThreadLocal"));
+        Assert.assertTrue(caches.contains("getDataLayerAt"));
+        Assert.assertTrue(caches.contains("getDataCacheBlock"));
+    }
+
     private static void assertFeatureMixins(String key, String... relativeNames) {
         Feature feature = ToggleRegistry.byKey(key);
         Assert.assertNotNull(key + " is not registered", feature);
