@@ -204,7 +204,8 @@ public final class ToggleRegistry {
                 mixin("performance.MixinTFC_ClimateWorldGen"),
                 mixin("performance.MixinGenLayerMountainsInit"),
                 mixin("performance.MixinGenLayerMountainRange"),
-                mixin("performance.MixinWorldGenLooseRocks")));
+                mixin("performance.MixinWorldGenLooseRocks"),
+                mixin("performance.MixinTFCChunkProviderGenerateFastLow")));
         features.add(Feature.of("gameplay.sewingRepairs", "gameplay",
                 "Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.",
                 mixin("gameplay.MixinRecipesSewingRepairs"),

@@ -3019,6 +3019,28 @@ public class MixinWiringTest {
                 source.contains("world.blockExists("));
     }
 
+    @Test
+    public void lowHalfUsesRockColumnFill() throws Exception {
+        Feature feature = ToggleRegistry.byKey("performance.worldGen");
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.MixinTFCChunkProviderGenerateFastLow"));
+        String source = readMixin("performance/MixinTFCChunkProviderGenerateFastLow");
+        Assert.assertTrue(source.contains("@Mixin(value = TFCChunkProviderGenerate.class, remap = false)"));
+        Assert.assertTrue(source.contains("@Overwrite(remap = false)"));
+        Assert.assertTrue(source.contains("replaceBlocksForBiomeLow"));
+        Assert.assertTrue(source.contains("RockColumnFill.plan"));
+        Assert.assertTrue(source.contains("Arrays.fill"));
+        Assert.assertTrue(source.contains("base + 128"));
+        Assert.assertTrue(source.contains("saltWaterStationary"));
+        Assert.assertTrue(source.contains("isBeachBiome"));
+        Assert.assertTrue(source.contains("isOceanicBiome"));
+        Assert.assertTrue(source.contains("getBioTemperature"));
+        Assert.assertTrue(source.contains("metaBig[base + 126] = 0"));
+        Assert.assertTrue(readCore("RockColumnFill").contains("nextInt(3)"));
+        Assert.assertTrue(Files.exists(Paths.get(
+                "src/test/java/com/eternal130/tfcpfix/core/RockColumnFillTest.java")));
+    }
+
     private static void assertFeatureMixins(String key, String... relativeNames) {
         Feature feature = ToggleRegistry.byKey(key);
         Assert.assertNotNull(key + " is not registered", feature);
