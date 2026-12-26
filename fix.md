@@ -87,6 +87,9 @@ All optimizations are enabled by default and can be switched off individually in
 - (`performance.renderStateCull`) Plank and roof highlights restore face culling after drawing.
 - (`performance.clothingRescale`) Clothing rendering restores normal rescaling after drawing.
 - (`performance.coracleLighting`) The coracle TESR restores lighting after drawing.
+- (`performance.worldGen`) Mountain biome layers skip their dead loops and unused parent layer; region and rainfall data layers avoid repeated cache-manager and chunk lookups; loose-rock core samples read loaded chunks directly; low-half solid rock is bulk-filled with the original RNG and layer boundaries; high-half rainfall and height-temperature lookups reuse per-column values. Generated blocks and metadata are unchanged.
+- (`performance.solidMeshing`) Client chunk meshing skips fully hidden standard opaque cubes, and the vanilla renderer skips completely enclosed opaque 16x16x16 sections; TFC ores are included in the section check. Angelica chunk workers use the block-level path; the section-level path is for the vanilla renderer.
+- (`performance.climateTable`) Grass colour variation bytes are computed on demand instead of allocating and filling the 256x256x256x32 table at startup (about 0.9GB with array headers); colours are bit-identical. Requires `performance.climate`.
 
 When a feature is disabled, the original 0.89.1 rendering path is used. With Angelica installed, the supported render types can run on worker threads; without the relevant feature they stay on the client thread.
 

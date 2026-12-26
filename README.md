@@ -32,7 +32,9 @@ TerraFirmaCraft+ is missing or disabled.
   detailed blocks and stairs. Disable the corresponding `performance.*` feature
   to keep that render type on the client thread. The worker-thread paths for
   branches, leaf litter, undergrowth and log piles also require
-  `performance.renderRotationState`.
+  `performance.renderRotationState`. `performance.solidMeshing` applies its
+  block-level cull on Angelica chunk workers too; its whole-section skip is
+  used by the vanilla renderer only.
 - **Railcraft:** Optional. When present, Railcraft hidden heat blocks are
   accepted by beehive kilns. Without Railcraft the check is skipped.
 - **WAILA:** Optional. When present, the WAILA soil body uses the translated
@@ -71,11 +73,11 @@ applied after the file:
 
 The generated file lists every supported key, its description and the Mixin
 classes it controls. See [fix.md](fix.md) for the full feature list and save
-notes. Configuration dependencies: `gameplay.threadSafeFoliage` requires
-`performance.climate`, and `assets.scrapCanvases` requires
-`gameplay.sewingCanvas`; disabling the requirement also disables the dependent
-feature. `crash.alcoholDeath` also covers mead, milk and coconut juice because
-all drinks share the sip model.
+notes. Configuration dependencies: `performance.climateTable` and
+`gameplay.threadSafeFoliage` both require `performance.climate`, and
+`assets.scrapCanvases` requires `gameplay.sewingCanvas`; disabling the
+requirement also disables the dependent feature. `crash.alcoholDeath` also
+covers mead, milk and coconut juice because all drinks share the sip model.
 
 ### Troubleshooting a conflict
 
