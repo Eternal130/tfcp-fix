@@ -3097,6 +3097,42 @@ public class MixinWiringTest {
                         .contains("performance.client.MixinRenderBlocksSolidCull"));
     }
 
+    @Test
+    public void worldRendererSkipsEnclosedOpaqueSections() throws Exception {
+        Feature feature = ToggleRegistry.byKey("performance.solidMeshing");
+        Assert.assertTrue(feature.mixins().contains(
+                "com.eternal130.tfcpfix.mixin.performance.client.MixinWorldRendererSolidSections"));
+        String source = readMixin("performance/client/MixinWorldRendererSolidSections");
+        Assert.assertTrue(source.contains("@Mixin(WorldRenderer.class)"));
+        Assert.assertTrue(source.contains("updateRenderer"));
+        Assert.assertTrue(source.contains("@Inject"));
+        Assert.assertTrue(source.contains("@At(\"HEAD\")"));
+        Assert.assertTrue(source.contains("cancellable = true"));
+        Assert.assertTrue(source.contains("SolidSectionRules.isAllowedSolidCube"));
+        Assert.assertTrue(source.contains("BlockOre"));
+        Assert.assertTrue(source.contains("getChunkFromChunkCoords"));
+        Assert.assertTrue(source.contains("getBlockStorageArray"));
+        Assert.assertTrue(source.contains("tileEntityRenderers"));
+        Assert.assertTrue(source.contains("renderViewEntity"));
+        Assert.assertTrue(source.contains("skipRenderPass"));
+        Assert.assertTrue(source.contains("isInitialized"));
+        Assert.assertTrue(source.contains("chunksUpdated"));
+        Assert.assertTrue(source.contains("Chunk.isLit"));
+        Assert.assertTrue(source.contains("require = 1"));
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        Assert.assertFalse("solid section mixin must not load on the server",
+                commonEnd > commonStart && json.substring(commonStart, commonEnd)
+                        .contains("performance.client.MixinWorldRendererSolidSections"));
+        Assert.assertTrue("solid section mixin missing from the client list",
+                clientEnd > clientStart && json.substring(clientStart, clientEnd)
+                        .contains("performance.client.MixinWorldRendererSolidSections"));
+    }
+
     private static void assertFeatureMixins(String key, String... relativeNames) {
         Feature feature = ToggleRegistry.byKey(key);
         Assert.assertNotNull(key + " is not registered", feature);

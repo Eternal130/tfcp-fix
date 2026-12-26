@@ -209,7 +209,8 @@ public final class ToggleRegistry {
                 mixin("performance.MixinTFCChunkProviderGenerateFastHigh")));
         features.add(Feature.of("performance.solidMeshing", "performance",
                 "Skips hidden solid standard blocks and fully enclosed opaque sections during client chunk meshing.",
-                mixin("performance.client.MixinRenderBlocksSolidCull")));
+                mixin("performance.client.MixinRenderBlocksSolidCull"),
+                mixin("performance.client.MixinWorldRendererSolidSections")));
         features.add(Feature.of("gameplay.sewingRepairs", "gameplay",
                 "Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.",
                 mixin("gameplay.MixinRecipesSewingRepairs"),
