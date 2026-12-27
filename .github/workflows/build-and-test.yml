@@ -7,6 +7,15 @@ on:
   push:
     branches: [ master, main ]
 
+# The reusable workflow's linkage-check job requests these scopes. A caller
+# workflow cannot grant more than it declares, and this repo's default token
+# permissions are read-only, so declare the required set explicitly.
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+  statuses: write
+
 jobs:
   build-and-test:
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/build-and-test.yml@master
