@@ -6,10 +6,14 @@ import com.dunk.tfc.WorldGen.GenLayers.Mountains.GenLayerMountainRangeTFC;
 import com.dunk.tfc.WorldGen.TFCBiome;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
+import net.minecraft.world.gen.layer.GenLayer;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Keeps the original mountain-range classification, but stores the already
@@ -18,11 +22,19 @@ import org.spongepowered.asm.mixin.Unique;
  */
 @Mixin(value = GenLayerMountainRangeTFC.class, remap = false)
 public class MixinGenLayerMountainRange {
+    @Unique
+    private GenLayerTFC tfcpfix$parentLayer;
+
+    @Inject(method = "<init>", at = @At("RETURN"), remap = false)
+    private void tfcpfix$captureParent(long seed, GenLayer parent, CallbackInfo ci) {
+        this.tfcpfix$parentLayer = (GenLayerTFC) parent;
+    }
+
     /**
      * @author TFCP Fix
      * @reason Avoids repeated calcWidth calls in the 29x29 neighborhood scans.
      */
-    @Overwrite(remap = false)
+    @Overwrite(remap = true)
     public int[] getInts(int xCoord, int zCoord, int xSize, int zSize) {
         World world = null;
         if (MinecraftServer.getServer() != null && MinecraftServer.getServer().worldServers.length > 0) {
@@ -39,7 +51,7 @@ public class MixinGenLayerMountainRange {
         int parentXSize = xSize + 2 * areaRadius;
         int parentZSize = zSize + 2 * areaRadius;
         int[] parentCache = new int[parentXSize * parentZSize];
-        GenLayerTFC parent = ((MixinGenLayerTFCAccess) (Object) this).tfcpfix$parent();
+        GenLayerTFC parent = this.tfcpfix$parentLayer;
         int[] parentCache2 = parent.getInts(parentXCoord, parentZCoord, parentXSize, parentZSize);
 
         for (int z = 0; z < parentZSize; ++z) {

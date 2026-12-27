@@ -19,7 +19,7 @@ public class MixinGenLayerMountainsInit {
      * @author TFCP Fix
      * @reason The original loop always produces 3 and its parent result is unused.
      */
-    @Overwrite(remap = false)
+    @Overwrite(remap = true)
     public int[] getInts(int xCoord, int zCoord, int xSize, int zSize) {
         int[] out = new int[xSize * zSize];
         Arrays.fill(out, 3);

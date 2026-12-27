@@ -2985,26 +2985,27 @@ public class MixinWiringTest {
                 "com.eternal130.tfcpfix.mixin.performance.MixinGenLayerMountainRange"));
         String init = readMixin("performance/MixinGenLayerMountainsInit");
         Assert.assertTrue(init.contains("@Mixin(value = GenLayerMountainsInitTFC.class, remap = false)"));
-        Assert.assertTrue(init.contains("@Overwrite(remap = false)"));
+        Assert.assertTrue(init.contains("@Overwrite(remap = true)"));
         Assert.assertTrue(init.contains("getInts"));
         Assert.assertTrue(init.contains("Arrays.fill"));
         Assert.assertTrue(init.contains("3"));
         Assert.assertFalse("mountains init must not call the unused parent layer",
                 init.contains("parent.getInts"));
-        Assert.assertTrue("mountain range must use the GenLayerTFC parent accessor",
+        Assert.assertFalse("the mapped parent field accessor must not return",
                 feature.mixins().contains(
                         "com.eternal130.tfcpfix.mixin.performance.MixinGenLayerTFCAccess"));
         String range = readMixin("performance/MixinGenLayerMountainRange");
+        Assert.assertTrue(range.contains("@Overwrite(remap = true)"));
         Assert.assertTrue(range.contains("GenLayerMountainRangeTFC"));
         Assert.assertTrue(range.contains("TFC_Climate.getRegionLayer"));
         Assert.assertTrue(range.contains("calcWidth"));
         Assert.assertTrue(range.contains("parentCache2"));
-        Assert.assertTrue(range.contains("MixinGenLayerTFCAccess"));
+        Assert.assertTrue(range.contains("@Inject(method = \"<init>\""));
+        Assert.assertTrue(range.contains("tfcpfix$parentLayer"));
+        Assert.assertFalse("mountain range must not cast to a removed field accessor",
+                range.contains("MixinGenLayerTFCAccess"));
         Assert.assertFalse("the inherited parent field cannot be shadowed on the subclass",
                 range.contains("@Shadow"));
-        String access = readMixin("performance/MixinGenLayerTFCAccess");
-        Assert.assertTrue(access.contains("@Mixin(value = GenLayerTFC.class, remap = false)"));
-        Assert.assertTrue(access.contains("@Accessor(\"parent\")"));
     }
 
     @Test
