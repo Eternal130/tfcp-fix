@@ -17,6 +17,8 @@ public final class LogPileFaces {
     public static final int THICK_ROW_LOG = 1;
     /** A thin log of a thin row: one of four boxes of 1 x 1 x 4 side by side. */
     public static final int ROW_LOG = 2;
+    /** All six sides of a box, as vanilla's side bits. */
+    public static final int ALL = 0x3F;
 
     /** Per vanilla side (bottom, top, north, south, west, east): the axis the side faces, x = 0, y = 1, z = 2. */
     private static final int[] AXIS = {1, 1, 2, 2, 0, 0};
@@ -91,6 +93,16 @@ public final class LogPileFaces {
             }
         }
         return keep;
+    }
+
+    /**
+     * The faces of the box when the caller may ask for every face, as when a
+     * preview filters to one layer and hides the neighbouring layers. An
+     * all-faces request keeps all six sides regardless of the pile layout or
+     * opaque neighbours.
+     */
+    public static int faceMask(long occupied, int[] box, int opaqueSides, boolean allFaces) {
+        return allFaces ? ALL : faceMask(occupied, box, opaqueSides);
     }
 
     /** Whether the voxel next to every voxel of the box, one step along the axis at "at", is occupied. */

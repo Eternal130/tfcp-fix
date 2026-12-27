@@ -52,6 +52,18 @@ public class LogPileFacesTest {
     }
 
     @Test
+    public void allFacesKeepsEveryFaceEvenWhenCovered() {
+        int[] box = LogPileFaces.box(LogPileFaces.ROW_LOG, 0, 0, false, new int[6]);
+        long occupied = LogPileFaces.fill(0, box);
+        Assert.assertEquals("the all-faces mask constant is not six bits",
+                0x3f, LogPileFaces.ALL);
+        Assert.assertEquals("an all-faces request must keep every face",
+                0x3f, LogPileFaces.faceMask(occupied, box, 0x3f, true));
+        Assert.assertEquals("the normal mode must still cull covered faces",
+                0x22, LogPileFaces.faceMask(occupied, box, 0x3f));
+    }
+
+    @Test
     public void fillMarksTheBitOfEveryQuarterVoxel() {
         Assert.assertEquals(1L << 1, LogPileFaces.fill(0, new int[] {1, 0, 0, 2, 1, 1}));
         Assert.assertEquals(1L << 4, LogPileFaces.fill(0, new int[] {0, 0, 1, 1, 1, 2}));

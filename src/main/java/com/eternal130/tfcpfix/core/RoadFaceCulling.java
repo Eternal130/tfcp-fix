@@ -45,6 +45,17 @@ public final class RoadFaceCulling {
     }
 
     /**
+     * The layer mask when the caller may ask for every face, as when a
+     * preview filters to one layer and hides the neighbouring layers. An
+     * all-faces request keeps every face of every layer.
+     */
+    public static int layerMask(double bottom, double top, boolean topLayer, double below,
+            double north, double south, double west, double east, boolean allFaces) {
+        return allFaces ? 0
+                : layerMask(bottom, top, topLayer, below, north, south, west, east);
+    }
+
+    /**
      * Replaces the current face mask and returns the previous one. The
      * renderer restores the old value in a finally block.
      */

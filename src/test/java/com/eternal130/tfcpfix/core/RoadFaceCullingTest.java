@@ -57,6 +57,14 @@ public class RoadFaceCullingTest {
     }
 
     @Test
+    public void allFacesKeepsEveryFaceOfACoveredLayer() {
+        Assert.assertEquals("an all-faces request must not cull any road face",
+                0, RoadFaceCulling.layerMask(0.1, 0.6, false, 1.0, 1.0, 1.0, 1.0, 1.0, true));
+        Assert.assertEquals("the normal mode must still cull a covered layer",
+                63, RoadFaceCulling.layerMask(0.1, 0.6, false, 1.0, 1.0, 1.0, 1.0, 1.0));
+    }
+
+    @Test
     public void faceMaskIsRestoredAfterTheLayerDraw() {
         int old = RoadFaceCulling.swap(1 << 2);
         try {
