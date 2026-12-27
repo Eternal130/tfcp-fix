@@ -125,6 +125,8 @@
     "performance.client.MixinTFC_ClimateForget",
     "performance.client.MixinRenderBlocksSolidCull",
     "performance.client.MixinWorldRendererSolidSections",
+    "performance.client.MixinRenderBlocksWithRotationAllFaces",
+    "performance.client.MixinRenderBlocksFixUVAllFaces",
     "performance.client.MixinRenderBlocksWithRotationState",
     "performance.client.MixinRenderBranchRotation",
     "performance.client.MixinRenderLeafLitterRotation",

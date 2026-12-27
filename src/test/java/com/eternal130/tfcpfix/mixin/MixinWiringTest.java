@@ -89,6 +89,12 @@ public class MixinWiringTest {
         REQUIRED.put("performance.client.MixinRenderBlocksWithRotationState",
                 Arrays.asList("RenderBlocksWithRotation", "rotation", "yRotation",
                         "unitX", "neighborVectors", "xyz", "abZ", "RotationState"));
+        REQUIRED.put("performance.client.MixinRenderBlocksWithRotationAllFaces",
+                Arrays.asList("RenderBlocksWithRotation", "<init>", "old.renderAllFaces",
+                        "((RenderBlocks) (Object) this).renderAllFaces"));
+        REQUIRED.put("performance.client.MixinRenderBlocksFixUVAllFaces",
+                Arrays.asList("RenderBlocksFixUV", "<init>", "update", "old.renderAllFaces",
+                        "((RenderBlocks) (Object) this).renderAllFaces"));
         REQUIRED.put("performance.client.MixinRenderBranchRotation",
                 Arrays.asList("RenderBranch", "renderWorldBlock", "rotation", "yRotation", "RotationState"));
         REQUIRED.put("performance.client.MixinRenderLeafLitterRotation",
@@ -926,6 +932,47 @@ public class MixinWiringTest {
                 branch.contains("!renderblocks.renderAllFaces"));
         Assert.assertTrue("the branch face skip flags are not guarded by renderAllFaces",
                 count(branch, "renderblocks.renderAllFaces") >= 2);
+    }
+
+    @Test
+    public void renderAllFacesCompatPreservesWrapperState() throws Exception {
+        assertFeatureMixins("performance.renderAllFacesCompat",
+                "performance.client.MixinRenderBlocksWithRotationAllFaces",
+                "performance.client.MixinRenderBlocksFixUVAllFaces");
+        Feature feature = ToggleRegistry.byKey("performance.renderAllFacesCompat");
+        Assert.assertNotNull("performance.renderAllFacesCompat is not registered", feature);
+        Assert.assertTrue("the feature description does not mention GuideNH previews",
+                feature.description().contains("all-faces"));
+        Assert.assertTrue("the feature description does not mention TFC wrappers",
+                feature.description().contains("wrapper"));
+
+        String rotation = readMixin("performance/client/MixinRenderBlocksWithRotationAllFaces");
+        Assert.assertTrue("the rotation wrapper does not copy the caller's all-faces flag",
+                rotation.contains("((RenderBlocks) (Object) this).renderAllFaces = old.renderAllFaces;"));
+        Assert.assertTrue("the rotation wrapper does not inject after construction",
+                rotation.contains("method = \"<init>(Lnet/minecraft/client/renderer/RenderBlocks;)V\"")
+                        && rotation.contains("at = @At(\"RETURN\")"));
+
+        String fixUv = readMixin("performance/client/MixinRenderBlocksFixUVAllFaces");
+        Assert.assertTrue("the FixUV wrapper does not copy the caller's all-faces flag",
+                fixUv.contains("((RenderBlocks) (Object) this).renderAllFaces = old.renderAllFaces;"));
+        Assert.assertTrue("the FixUV wrapper does not inject after construction and update",
+                fixUv.contains("method = \"<init>(Lnet/minecraft/client/renderer/RenderBlocks;)V\"")
+                        && fixUv.contains("method = \"update(Lnet/minecraft/client/renderer/RenderBlocks;)V\""));
+
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        for (String name : Arrays.asList("performance.client.MixinRenderBlocksWithRotationAllFaces",
+                "performance.client.MixinRenderBlocksFixUVAllFaces")) {
+            Assert.assertTrue(name + " is missing from the client list",
+                    clientEnd > clientStart && json.substring(clientStart, clientEnd).contains(name));
+            Assert.assertFalse(name + " must not load on the server",
+                    commonEnd > commonStart && json.substring(commonStart, commonEnd).contains(name));
+        }
     }
 
     @Test

@@ -276,6 +276,24 @@ public class FixConfigTest {
     }
 
     @Test
+    public void renderAllFacesCompatSwitchGatesWrapperMixins() throws IOException {
+        write("performance.renderAllFacesCompat=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse("the renderAllFaces compat feature must be disabled",
+                FixConfig.isFeatureEnabled("performance.renderAllFacesCompat"));
+        Assert.assertFalse("the rotation wrapper Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.performance.client."
+                                + "MixinRenderBlocksWithRotationAllFaces"));
+        Assert.assertFalse("the FixUV wrapper Mixin must be disabled",
+                FixConfig.isMixinEnabled(
+                        "com.eternal130.tfcpfix.mixin.performance.client."
+                                + "MixinRenderBlocksFixUVAllFaces"));
+        Assert.assertTrue("solid meshing must stay enabled",
+                FixConfig.isFeatureEnabled("performance.solidMeshing"));
+    }
+
+    @Test
     public void clothingDepthSwitchGatesOnlyItsMixin() throws IOException {
         write("gameplay.clothingDepth=false\n");
         FixConfig.load(dir);

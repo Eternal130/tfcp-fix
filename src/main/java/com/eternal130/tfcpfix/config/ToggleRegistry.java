@@ -211,6 +211,10 @@ public final class ToggleRegistry {
                 "Skips hidden solid standard blocks and fully enclosed opaque sections during client chunk meshing.",
                 mixin("performance.client.MixinRenderBlocksSolidCull"),
                 mixin("performance.client.MixinWorldRendererSolidSections")));
+        features.add(Feature.of("performance.renderAllFacesCompat", "performance",
+                "Preserves all-faces requests through TFC renderer wrappers so layer-filtered previews such as GuideNH render hidden-layer faces.",
+                mixin("performance.client.MixinRenderBlocksWithRotationAllFaces"),
+                mixin("performance.client.MixinRenderBlocksFixUVAllFaces")));
         features.add(Feature.of("gameplay.sewingRepairs", "gameplay",
                 "Sewing repair recipes are registered once and include sleeveless shirts and leather clothing with the correct materials.",
                 mixin("gameplay.MixinRecipesSewingRepairs"),
