@@ -35,6 +35,10 @@ TerraFirmaCraft+ is missing or disabled.
   `performance.renderRotationState`. `performance.solidMeshing` applies its
   block-level cull on Angelica chunk workers too; its whole-section skip is
   used by the vanilla renderer only.
+- **GuideNH:** Optional. Layer-filtered scene previews and exports request
+  every face through `RenderBlocks.renderAllFaces`; TFCP Fix honors that request
+  in its TFC renderers and preserves it through TFC's render wrappers, so
+  internal blocks remain visible when a structure is shown layer by layer.
 - **Railcraft:** Optional. When present, Railcraft hidden heat blocks are
   accepted by beehive kilns. Without Railcraft the check is skipped.
 - **WAILA:** Optional. When present, the WAILA soil body uses the translated
