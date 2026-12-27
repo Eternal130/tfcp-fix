@@ -62,7 +62,7 @@ public final class StairRenderer {
             // Faces between two octants are never seen, and neither are faces
             // against an opaque neighbour when the material is opaque.
             boolean cull = material.isOpaqueCube();
-            int opaque = cull
+            int opaque = cull && !renderblocks.renderAllFaces
                     ? OpaqueNeighbours.opaqueNeighbours(renderblocks.blockAccess, x, y, z)
                     : 0;
 

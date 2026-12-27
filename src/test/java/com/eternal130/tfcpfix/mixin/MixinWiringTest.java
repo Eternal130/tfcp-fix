@@ -649,6 +649,8 @@ public class MixinWiringTest {
                         && detailed.contains("OpaqueNeighbours.opaqueNeighbours")
                         && detailed.contains("SubBlockFaces.octantFaces")
                         && detailed.contains("SubBlockFaces.voxelFaces"));
+        Assert.assertTrue("detailed blocks do not honor an all-faces request",
+                detailed.contains("!renderblocks.renderAllFaces"));
 
         String stairs = readClient("StairRenderer");
         Assert.assertTrue("stairs do not guard the tile entity",
@@ -660,6 +662,8 @@ public class MixinWiringTest {
                 stairs.contains("isOpaqueCube()")
                         && stairs.contains("SubBlockFaces.stairOctantFaces")
                         && stairs.contains("SubBlockFaces.STAIR_BOUNDS"));
+        Assert.assertTrue("stairs do not honor an all-faces request",
+                stairs.contains("!renderblocks.renderAllFaces"));
         Assert.assertTrue("stairs no longer prime with all faces",
                 stairs.contains("setRenderAllFaces(true)"));
 
@@ -725,8 +729,10 @@ public class MixinWiringTest {
                 renderer.contains("Minecraft.getMinecraft"));
         Assert.assertFalse("the renderer must not hide a world reference",
                 renderer.contains("theWorld"));
-        Assert.assertFalse("the renderer must not force every face",
-                renderer.contains("renderAllFaces"));
+        Assert.assertTrue("the renderer must honor an all-faces request",
+                renderer.contains("renderer.renderAllFaces"));
+        Assert.assertTrue("the draw pass must pass the all-faces decision to the face mask",
+                renderer.contains("LogPileFaces.faceMask(occupied, box, opaqueSides, allFaces)"));
         Assert.assertTrue("the pile metadata must be read from the given world",
                 renderer.contains("int oldMeta = world.getBlockMetadata(x, y, z);"));
         Assert.assertTrue("the opaque neighbours must come from the given world",
@@ -907,8 +913,19 @@ public class MixinWiringTest {
                 render.contains("RoadFaceCulling.swap(old)"));
         Assert.assertTrue("the road renderer does not skip fully hidden layers",
                 render.contains("mask == 63"));
+        Assert.assertTrue("the road renderer does not honor an all-faces request",
+                render.contains("renderer.renderAllFaces"));
         Assert.assertTrue("the road renderer does not cull against road tops",
                 render.contains("RoadGeometry.top(") && render.contains("neighborTop("));
+    }
+
+    @Test
+    public void branchFaceCullingHonorsAllFaces() throws Exception {
+        String branch = readMixin("performance/client/MixinRenderBranchFaces");
+        Assert.assertTrue("the branch renderer does not honor an all-faces request",
+                branch.contains("!renderblocks.renderAllFaces"));
+        Assert.assertTrue("the branch face skip flags are not guarded by renderAllFaces",
+                count(branch, "renderblocks.renderAllFaces") >= 2);
     }
 
     @Test

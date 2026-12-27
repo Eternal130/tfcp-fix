@@ -140,7 +140,7 @@ public class MixinRenderRoadCull {
         }
 
         int mask = RoadFaceCulling.layerMask(bottom, top, topLayer, below,
-                north, south, west, east);
+                north, south, west, east, renderer.renderAllFaces);
         if (mask == 63) {
             return;
         }

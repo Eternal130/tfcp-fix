@@ -188,6 +188,8 @@ public class WoodConstructBoxesTest {
         Assert.assertTrue("the hidden faces do not come from the face helper",
                 source.contains("WoodConstructFaces.visible(te.data, "
                         + "OpaqueNeighbours.opaqueNeighbours(renderer.blockAccess, i, j, k))"));
+        Assert.assertTrue("the renderer does not honor an all-faces request",
+                source.contains("breaking || renderer.renderAllFaces"));
         Assert.assertTrue("the per-plank mask expression is missing",
                 source.contains("int keep = faces == null || plank < 0 ? -1 : faces[plank];"));
         Assert.assertTrue("the override texture is not cleared",

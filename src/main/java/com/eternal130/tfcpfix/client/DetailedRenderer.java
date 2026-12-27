@@ -59,7 +59,7 @@ public final class DetailedRenderer {
             // Faces between two parts of the block are never seen, and neither
             // are faces against an opaque neighbour when the material is opaque.
             boolean cull = material.isOpaqueCube();
-            int opaque = cull
+            int opaque = cull && !renderblocks.renderAllFaces
                     ? OpaqueNeighbours.opaqueNeighbours(renderblocks.blockAccess, i, j, k)
                     : 0;
 

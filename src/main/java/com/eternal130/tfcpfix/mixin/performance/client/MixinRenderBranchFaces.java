@@ -46,7 +46,8 @@ public class MixinRenderBranchFaces {
             @Local(name = "branch") BlockBranch branch,
             @Local(name = "meta") int meta,
             @Local(name = "renderblocks") RenderBlocks renderblocks) {
-        boolean covers = handled && tfcpfix$sourceCoversEnd(world, branch, x, y, z, meta);
+        boolean covers = !renderblocks.renderAllFaces && handled
+                && tfcpfix$sourceCoversEnd(world, branch, x, y, z, meta);
         ((FaceSkipControl) renderblocks).setSkipFaces(
                 BranchFaceCulling.skipYNeg(covers, branch.getSourceY()),
                 BranchFaceCulling.skipYPos(covers, branch.getSourceY()));
@@ -79,9 +80,10 @@ public class MixinRenderBranchFaces {
             @Local(name = "handled") boolean handled,
             @Local(name = "branch") BlockBranch branch,
             @Local(name = "renderblocks") RenderBlocks renderblocks) {
+        boolean skip = !renderblocks.renderAllFaces && handled;
         ((FaceSkipControl) renderblocks).setSkipFaces(
-                BranchFaceCulling.skipYNeg(handled, branch.getSourceY()),
-                BranchFaceCulling.skipYPos(handled, branch.getSourceY()));
+                BranchFaceCulling.skipYNeg(skip, branch.getSourceY()),
+                BranchFaceCulling.skipYPos(skip, branch.getSourceY()));
     }
 
     @Inject(method = "renderWorldBlock",

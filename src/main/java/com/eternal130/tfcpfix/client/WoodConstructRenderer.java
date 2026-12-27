@@ -44,10 +44,12 @@ public final class WoodConstructRenderer implements ISimpleBlockRenderingHandler
         float div = 1f / d;
 
         boolean breaking = renderer.overrideBlockTexture != null;
-        // The breaking overlay and the merged slabs draw every face; otherwise
-        // each plank gets the faces that can be seen. The number of the plank
-        // being drawn is -1 for the merged slabs the solid check draws.
-        int[] faces = breaking ? null : WoodConstructFaces.visible(te.data, OpaqueNeighbours.opaqueNeighbours(renderer.blockAccess, i, j, k));
+        // The breaking overlay, an all-faces request and the merged slabs draw
+        // every face; otherwise each plank gets the faces that can be seen.
+        // The number of the plank being drawn is -1 for the merged slabs the
+        // solid check draws.
+        boolean allFaces = breaking || renderer.renderAllFaces;
+        int[] faces = allFaces ? null : WoodConstructFaces.visible(te.data, OpaqueNeighbours.opaqueNeighbours(renderer.blockAccess, i, j, k));
         int plank = -1;
 
         float minX = 0;

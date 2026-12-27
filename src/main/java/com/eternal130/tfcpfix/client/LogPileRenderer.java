@@ -111,18 +111,22 @@ public class LogPileRenderer implements ISimpleBlockRenderingHandler
 		}
 
 		int oldMeta = world.getBlockMetadata(x, y, z);
+		boolean allFaces = renderer.renderAllFaces;
 		// Every log box is collected by the code that draws it, before anything is drawn.
-		long occupied = draw(false, 0, null, rows, thickLogMode, oldMeta, x, y, z, 0);
+		long occupied = draw(false, 0, null, rows, thickLogMode, oldMeta, x, y, z, 0, allFaces);
 		int opaqueSides = 0;
-		for (int side = 0; side < 6; side++)
+		if (!allFaces)
 		{
-			ForgeDirection direction = ForgeDirection.getOrientation(side);
-			if (world.getBlock(x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ).isOpaqueCube())
+			for (int side = 0; side < 6; side++)
 			{
-				opaqueSides |= 1 << side;
+				ForgeDirection direction = ForgeDirection.getOrientation(side);
+				if (world.getBlock(x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ).isOpaqueCube())
+				{
+					opaqueSides |= 1 << side;
+				}
 			}
 		}
-		draw(true, occupied, new RenderBlocksLogPile(renderer), rows, thickLogMode, oldMeta, x, y, z, opaqueSides);
+		draw(true, occupied, new RenderBlocksLogPile(renderer), rows, thickLogMode, oldMeta, x, y, z, opaqueSides, allFaces);
 		return true;
 	}
 
@@ -133,7 +137,7 @@ public class LogPileRenderer implements ISimpleBlockRenderingHandler
 	 * texture state set for a log is left as it was for the next one.
 	 */
 	private long draw(boolean drawing, long occupied, RenderBlocksLogPile renderer, ItemStack[][] rows, boolean[] thickLogMode, int oldMeta, int x, int y, int z,
-		int opaqueSides)
+		int opaqueSides, boolean allFaces)
 	{
 		int[] box = new int[6];
 		boolean odd = oldMeta % 2 == 1;
@@ -160,11 +164,11 @@ public class LogPileRenderer implements ISimpleBlockRenderingHandler
 
 					if (!alongX)
 					{
-						drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.THICK_LOG, row, 0, false, box), occupied, opaqueSides, meta % 8);
+						drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.THICK_LOG, row, 0, false, box), occupied, opaqueSides, allFaces, meta % 8);
 					}
 					else
 					{
-						drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.THICK_LOG, row, 0, true, box), occupied, opaqueSides, 8 + (meta % 8));
+						drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.THICK_LOG, row, 0, true, box), occupied, opaqueSides, allFaces, 8 + (meta % 8));
 					}
 
 				}
@@ -272,7 +276,7 @@ public class LogPileRenderer implements ISimpleBlockRenderingHandler
 								((RenderBlocksWithRotation) renderer).textureEndZW = 1f;
 							}
 							
-								drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.THICK_ROW_LOG, row, j, false, box), occupied, opaqueSides, meta % 8);
+								drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.THICK_ROW_LOG, row, j, false, box), occupied, opaqueSides, allFaces, meta % 8);
 
 						}
 						else
@@ -350,7 +354,7 @@ public class LogPileRenderer implements ISimpleBlockRenderingHandler
 								((RenderBlocksWithRotation) renderer).textureEndXW = 1f;
 							}
 
-								drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.THICK_ROW_LOG, row, j, true, box), occupied, opaqueSides, 8 + (meta % 8));
+								drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.THICK_ROW_LOG, row, j, true, box), occupied, opaqueSides, allFaces, 8 + (meta % 8));
 
 						}
 						((RenderBlocksWithRotation) renderer).resetTextureScales();
@@ -459,7 +463,7 @@ public class LogPileRenderer implements ISimpleBlockRenderingHandler
 								((RenderBlocksWithRotation) renderer).textureEndZW = 1f;
 							}
 
-							drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.ROW_LOG, row, j, false, box), occupied, opaqueSides, meta % 8);
+							drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.ROW_LOG, row, j, false, box), occupied, opaqueSides, allFaces, meta % 8);
 
 							((RenderBlocksWithRotation) renderer).clearOverrideBlockTexture_X();
 							((RenderBlocksWithRotation) renderer).clearOverrideBlockTexture_z();
@@ -545,7 +549,7 @@ public class LogPileRenderer implements ISimpleBlockRenderingHandler
 								((RenderBlocksWithRotation) renderer).textureEndXW = 1f;
 							}
 
-							drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.ROW_LOG, row, j, true, box), occupied, opaqueSides, 8 + (meta % 8));
+							drawBox(renderer, b, x, y, z, LogPileFaces.box(LogPileFaces.ROW_LOG, row, j, true, box), occupied, opaqueSides, allFaces, 8 + (meta % 8));
 
 							((RenderBlocksWithRotation) renderer).clearOverrideBlockTexture_z();
 							((RenderBlocksWithRotation) renderer).clearOverrideBlockTexture_Z();
@@ -564,9 +568,9 @@ public class LogPileRenderer implements ISimpleBlockRenderingHandler
 	 * iconMeta, the metadata the stacked wood block needs for this log's wood
 	 * and direction.
 	 */
-	private void drawBox(RenderBlocksLogPile renderer, Block block, int x, int y, int z, int[] box, long occupied, int opaqueSides, int iconMeta)
+	private void drawBox(RenderBlocksLogPile renderer, Block block, int x, int y, int z, int[] box, long occupied, int opaqueSides, boolean allFaces, int iconMeta)
 	{
-		int faces = LogPileFaces.faceMask(occupied, box, opaqueSides);
+		int faces = LogPileFaces.faceMask(occupied, box, opaqueSides, allFaces);
 		if (faces != 0)
 		{
 			renderer.setRenderBounds(box[0] * 0.25, box[1] * 0.25, box[2] * 0.25, box[3] * 0.25, box[4] * 0.25, box[5] * 0.25);
