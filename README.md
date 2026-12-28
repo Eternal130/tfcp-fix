@@ -34,7 +34,11 @@ TerraFirmaCraft+ is missing or disabled.
   branches, leaf litter, undergrowth and log piles also require
   `performance.renderRotationState`. `performance.solidMeshing` applies its
   block-level cull on Angelica chunk workers too; its whole-section skip is
-  used by the vanilla renderer only.
+  used by the vanilla renderer only. When Angelica/Iris shaders are enabled,
+  `gameplay.sluiceWater` and `gameplay.mangroveRootWater` give the sluice
+  water film and waterlogged mangrove-root water the same water material as
+  TFC water; without shaders they keep their translucent or original
+  rendering.
 - **GuideNH:** Optional. Layer-filtered scene previews and exports request
   every face through `RenderBlocks.renderAllFaces`; TFCP Fix honors that request
   in its TFC renderers and preserves it through TFC's render wrappers, so

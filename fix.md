@@ -61,6 +61,8 @@ The feature key is shown in parentheses after each item. All gameplay features a
 - (`gameplay.clothingDepth`) Clothing is drawn slightly behind armor so the two no longer z-fight.
 - (`gameplay.inventoryAvatarLighting`) The inventory avatar is fully lit at night and its lightmap/cull state is restored afterwards.
 - (`gameplay.playerRenderMatrix`) Clothing shoes and armor boots undo their model raise separately so third-person ground items stay visible.
+- (`gameplay.sluiceWater`) Flowing sluices draw a continuous translucent sloping water film with the underlying wood texture and animated flow ripples visible; with Angelica/Iris shaders the film uses the same water material as TFC water. The wood is no longer tinted green.
+- (`gameplay.mangroveRootWater`) Water rendered by waterlogged mangrove roots uses the same water shader material as surrounding TFC salt water when Angelica/Iris shaders are active, without changing the root structure or non-shader rendering.
 
 ## Performance
 
