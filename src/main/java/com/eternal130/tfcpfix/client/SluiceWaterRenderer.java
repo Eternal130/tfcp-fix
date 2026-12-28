@@ -4,6 +4,7 @@ import com.dunk.tfc.Blocks.Devices.BlockSluice;
 import com.dunk.tfc.api.TFCBlocks;
 import com.dunk.tfc.api.TFCFluids;
 import com.eternal130.tfcpfix.core.SluiceWaterGeometry;
+import com.eternal130.tfcpfix.core.WaterColorFallback;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -38,7 +39,7 @@ public final class SluiceWaterRenderer {
         if (SluiceWaterGeometry.drawsWater(pass)
                 && SluiceWaterGeometry.isFlowing(meta)
                 && renderer.overrideBlockTexture == null) {
-            renderWater(block, x, y, z, renderer, meta);
+            renderWater(block, x, y, z, renderer, meta, pass);
         }
         return true;
     }
@@ -148,7 +149,8 @@ public final class SluiceWaterRenderer {
         renderer.setRenderBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
     }
 
-    private static void renderWater(Block block, int x, int y, int z, RenderBlocks renderer, int meta) {
+    private static void renderWater(Block block, int x, int y, int z, RenderBlocks renderer, int meta,
+            int pass) {
         IIcon icon = TFCFluids.FRESHWATER.getFlowingIcon();
         if (icon == null) {
             return;
@@ -156,7 +158,8 @@ public final class SluiceWaterRenderer {
         float[] quad = new float[12];
         SluiceWaterGeometry.topCorners(meta, quad);
 
-        int colour = TFCBlocks.freshWaterStationary.colorMultiplier(renderer.blockAccess, x, y, z);
+        int colour = WaterColorFallback.resolve(
+                TFCBlocks.freshWaterStationary.colorMultiplier(renderer.blockAccess, x, y, z));
         float red = (colour >> 16 & 255) / 255.0F;
         float green = (colour >> 8 & 255) / 255.0F;
         float blue = (colour & 255) / 255.0F;
@@ -165,7 +168,7 @@ public final class SluiceWaterRenderer {
         boolean shaderOverride = WaterMaterialCompat.begin(TFCBlocks.freshWaterStationary, 0);
         boolean changedBlend = false;
         try {
-            if (!GL11.glIsEnabled(GL11.GL_BLEND)) {
+            if (SluiceWaterGeometry.needsBlendFallback(pass, GL11.glIsEnabled(GL11.GL_BLEND))) {
                 GL11.glEnable(GL11.GL_BLEND);
                 OpenGlHelper.glBlendFunc(770, 771, 1, 0);
                 changedBlend = true;

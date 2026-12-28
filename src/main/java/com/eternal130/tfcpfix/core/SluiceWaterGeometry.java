@@ -64,6 +64,15 @@ public final class SluiceWaterGeometry {
         return worldRenderPass != 0;
     }
 
+    /**
+     * Only direct renders outside the world pass pipeline may need to turn on
+     * blending themselves. During chunk meshing the render pass display list
+     * records GL state, so the real pass 0/1 pipeline must stay untouched.
+     */
+    public static boolean needsBlendFallback(int worldRenderPass, boolean blendEnabled) {
+        return !blendEnabled && worldRenderPass != 0 && worldRenderPass != 1;
+    }
+
     private static void set(float[] out, int offset, float x, float y, float z) {
         out[offset] = x;
         out[offset + 1] = y;

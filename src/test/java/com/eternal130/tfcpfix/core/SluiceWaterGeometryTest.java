@@ -78,6 +78,16 @@ public class SluiceWaterGeometryTest {
         Assert.assertTrue(SluiceWaterGeometry.drawsWater(2));
     }
 
+    @Test
+    public void blendFallbackOnlyAppliesOutsideWorldPasses() {
+        Assert.assertFalse(SluiceWaterGeometry.needsBlendFallback(0, false));
+        Assert.assertFalse(SluiceWaterGeometry.needsBlendFallback(1, false));
+        Assert.assertTrue(SluiceWaterGeometry.needsBlendFallback(-1, false));
+        Assert.assertFalse(SluiceWaterGeometry.needsBlendFallback(-1, true));
+        Assert.assertTrue(SluiceWaterGeometry.needsBlendFallback(2, false));
+        Assert.assertFalse(SluiceWaterGeometry.needsBlendFallback(2, true));
+    }
+
     private static void assertQuad(int meta, boolean foot, float[] expected) {
         float[] actual = new float[12];
         SluiceWaterGeometry.topCorners(meta, actual);
