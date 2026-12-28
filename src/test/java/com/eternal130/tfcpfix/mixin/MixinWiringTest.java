@@ -560,6 +560,11 @@ public class MixinWiringTest {
                         "!e.entityPlayer.isSneaking()",
                         "GL11.glTranslatef(0, -0.5F / 16F, 0);",
                         "require = 1"));
+        REQUIRED.put("gameplay.client.MixinBlockSluiceWater", Arrays.asList(
+                "BlockSluice", "getRenderBlockPass", "canRenderInPass",
+                "woodSupportH", "getIcon", "colorMultiplier", "16777215"));
+        REQUIRED.put("gameplay.client.MixinTFC_CoreRenderSluice", Arrays.asList(
+                "TFC_CoreRender", "renderSluice", "SluiceWaterRenderer.render"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -3223,6 +3228,47 @@ public class MixinWiringTest {
         Assert.assertTrue("solid section mixin missing from the client list",
                 clientEnd > clientStart && json.substring(clientStart, clientEnd)
                         .contains("performance.client.MixinWorldRendererSolidSections"));
+    }
+
+    @Test
+    public void sluiceWaterFeatureIsWired() throws Exception {
+        assertFeatureMixins("gameplay.sluiceWater",
+                "gameplay.client.MixinBlockSluiceWater",
+                "gameplay.client.MixinTFC_CoreRenderSluice");
+        Feature feature = ToggleRegistry.byKey("gameplay.sluiceWater");
+        Assert.assertEquals("gameplay", feature.category());
+        Assert.assertTrue(feature.description().toLowerCase().contains("sluice"));
+        Assert.assertTrue(feature.description().toLowerCase().contains("water"));
+
+        String block = readMixin("gameplay/client/MixinBlockSluiceWater");
+        Assert.assertTrue(block.contains("getRenderBlockPass"));
+        Assert.assertTrue(block.contains("canRenderInPass"));
+        Assert.assertTrue(block.contains("woodSupportH"));
+        Assert.assertTrue(block.contains("colorMultiplier"));
+        Assert.assertTrue(block.contains("16777215"));
+        Assert.assertTrue(block.contains("getIcon"));
+        Assert.assertTrue(block.contains("remap = true"));
+        Assert.assertTrue(block.contains("@Inject"));
+
+        String render = readMixin("gameplay/client/MixinTFC_CoreRenderSluice");
+        Assert.assertTrue(render.contains("renderSluice"));
+        Assert.assertTrue(render.contains("SluiceWaterRenderer.render"));
+
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        for (String name : Arrays.asList("gameplay.client.MixinBlockSluiceWater",
+                "gameplay.client.MixinTFC_CoreRenderSluice")) {
+            Assert.assertFalse(name + " must not load on the server",
+                    commonEnd > commonStart
+                            && json.substring(commonStart, commonEnd).contains(name));
+            Assert.assertTrue(name + " is missing from the client list",
+                    clientEnd > clientStart
+                            && json.substring(clientStart, clientEnd).contains(name));
+        }
     }
 
     private static void assertFeatureMixins(String key, String... relativeNames) {

@@ -352,6 +352,11 @@ public final class ToggleRegistry {
                 "Clothing shoes and armor boots undo their model raise separately so "
                         + "third-person ground items stay visible.",
                 mixin("gameplay.client.MixinPlayerRenderHandlerMatrix")));
+        features.add(Feature.of("gameplay.sluiceWater", "gameplay",
+                "Flowing sluices draw a continuous translucent water film with visible wood grain "
+                        + "and ripples, and use the shader water material under Angelica/Iris shaders.",
+                mixin("gameplay.client.MixinBlockSluiceWater"),
+                mixin("gameplay.client.MixinTFC_CoreRenderSluice")));
         features.add(Feature.of("assets.iconFilenames", "assets",
                 "Coconut shell and solidified glass use the icon files already present in "
                         + "TFC+ 0.89.1 without shipping textures.",

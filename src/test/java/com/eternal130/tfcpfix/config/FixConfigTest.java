@@ -126,6 +126,28 @@ public class FixConfigTest {
     }
 
     @Test
+    public void waterRenderingFeaturesGateClientMixins() throws IOException {
+        FixConfig.load(dir);
+        Assert.assertTrue(FixConfig.isFeatureEnabled("gameplay.sluiceWater"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinBlockSluiceWater"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinTFC_CoreRenderSluice"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinBlockMangroveRootWaterloggedPass"));
+
+        write("gameplay.sluiceWater=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinBlockSluiceWater"));
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinTFC_CoreRenderSluice"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinBlockMangroveRootWaterloggedPass"));
+        Assert.assertFalse(FixConfig.isFeatureEnabled("gameplay.sluiceWater"));
+    }
+
+    @Test
     public void nonFalseValueStaysEnabled() throws IOException {
         write("crash.roofStone=no\n");
         FixConfig.load(dir);
