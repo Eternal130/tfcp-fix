@@ -357,6 +357,11 @@ public final class ToggleRegistry {
                         + "and ripples, and use the shader water material under Angelica/Iris shaders.",
                 mixin("gameplay.client.MixinBlockSluiceWater"),
                 mixin("gameplay.client.MixinTFC_CoreRenderSluice")));
+        features.add(Feature.of("gameplay.mangroveRootWater", "gameplay",
+                "Water rendered by waterlogged mangrove roots uses the shader water material like "
+                        + "surrounding salt water when Angelica/Iris shaders are active.",
+                mixin("gameplay.client.MixinRenderVectorStructureWater"),
+                mixin("gameplay.client.MixinBlockMangroveRootWaterloggedPass")));
         features.add(Feature.of("assets.iconFilenames", "assets",
                 "Coconut shell and solidified glass use the icon files already present in "
                         + "TFC+ 0.89.1 without shipping textures.",

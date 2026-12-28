@@ -176,6 +176,8 @@
     "gameplay.client.MixinPlayerRenderHandlerMatrix",
     "gameplay.client.MixinBlockSluiceWater",
     "gameplay.client.MixinTFC_CoreRenderSluice",
+    "gameplay.client.MixinRenderVectorStructureWater",
+    "gameplay.client.MixinBlockMangroveRootWaterloggedPass",
     "assets.client.MixinItemTerraIcons",
     "assets.client.MixinItemLeatherScrapCanvas"
   ],

@@ -565,6 +565,11 @@ public class MixinWiringTest {
                 "woodSupportH", "getIcon", "colorMultiplier", "16777215"));
         REQUIRED.put("gameplay.client.MixinTFC_CoreRenderSluice", Arrays.asList(
                 "TFC_CoreRender", "renderSluice", "SluiceWaterRenderer.render"));
+        REQUIRED.put("gameplay.client.MixinRenderVectorStructureWater", Arrays.asList(
+                "RenderVectorStructure", "renderBlockLiquid", "WaterMaterialCompat.begin",
+                "WaterMaterialCompat.end", "TFCBlocks.saltWater", "remap = true"));
+        REQUIRED.put("gameplay.client.MixinBlockMangroveRootWaterloggedPass", Arrays.asList(
+                "BlockMangroveRootWaterlogged", "getRenderBlockPass", "return 1"));
     }
 
     /** Handler subclasses are not Mixins, so they are pinned separately. */
@@ -3262,6 +3267,45 @@ public class MixinWiringTest {
         int clientEnd = json.indexOf(']', clientStart);
         for (String name : Arrays.asList("gameplay.client.MixinBlockSluiceWater",
                 "gameplay.client.MixinTFC_CoreRenderSluice")) {
+            Assert.assertFalse(name + " must not load on the server",
+                    commonEnd > commonStart
+                            && json.substring(commonStart, commonEnd).contains(name));
+            Assert.assertTrue(name + " is missing from the client list",
+                    clientEnd > clientStart
+                            && json.substring(clientStart, clientEnd).contains(name));
+        }
+    }
+
+    @Test
+    public void mangroveRootWaterFeatureIsWired() throws Exception {
+        assertFeatureMixins("gameplay.mangroveRootWater",
+                "gameplay.client.MixinRenderVectorStructureWater",
+                "gameplay.client.MixinBlockMangroveRootWaterloggedPass");
+        Feature feature = ToggleRegistry.byKey("gameplay.mangroveRootWater");
+        Assert.assertEquals("gameplay", feature.category());
+        Assert.assertTrue(feature.description().toLowerCase().contains("mangrove"));
+        Assert.assertTrue(feature.description().toLowerCase().contains("water"));
+
+        String render = readMixin("gameplay/client/MixinRenderVectorStructureWater");
+        Assert.assertTrue(render.contains("@Redirect"));
+        Assert.assertTrue(render.contains("renderBlockLiquid"));
+        Assert.assertTrue(render.contains("WaterMaterialCompat.begin"));
+        Assert.assertTrue(render.contains("WaterMaterialCompat.end"));
+        Assert.assertTrue(render.contains("TFCBlocks.saltWater"));
+
+        String pass = readMixin("gameplay/client/MixinBlockMangroveRootWaterloggedPass");
+        Assert.assertTrue(pass.contains("extends BlockMangroveRoot"));
+        Assert.assertTrue(pass.contains("getRenderBlockPass"));
+        Assert.assertTrue(pass.contains("return 1"));
+
+        String json = new String(Files.readAllBytes(Paths.get("src/main/resources/mixins.tfcpfix.json")),
+                StandardCharsets.UTF_8);
+        int commonStart = json.indexOf("\"mixins\"");
+        int commonEnd = json.indexOf(']', commonStart);
+        int clientStart = json.indexOf("\"client\"");
+        int clientEnd = json.indexOf(']', clientStart);
+        for (String name : Arrays.asList("gameplay.client.MixinRenderVectorStructureWater",
+                "gameplay.client.MixinBlockMangroveRootWaterloggedPass")) {
             Assert.assertFalse(name + " must not load on the server",
                     commonEnd > commonStart
                             && json.substring(commonStart, commonEnd).contains(name));

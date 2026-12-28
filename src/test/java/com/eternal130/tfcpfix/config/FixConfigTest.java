@@ -133,8 +133,11 @@ public class FixConfigTest {
                 "com.eternal130.tfcpfix.mixin.gameplay.client.MixinBlockSluiceWater"));
         Assert.assertTrue(FixConfig.isMixinEnabled(
                 "com.eternal130.tfcpfix.mixin.gameplay.client.MixinTFC_CoreRenderSluice"));
+        Assert.assertTrue(FixConfig.isFeatureEnabled("gameplay.mangroveRootWater"));
         Assert.assertTrue(FixConfig.isMixinEnabled(
                 "com.eternal130.tfcpfix.mixin.gameplay.client.MixinBlockMangroveRootWaterloggedPass"));
+        Assert.assertTrue(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderVectorStructureWater"));
 
         write("gameplay.sluiceWater=false\n");
         FixConfig.load(dir);
@@ -145,6 +148,15 @@ public class FixConfigTest {
         Assert.assertTrue(FixConfig.isMixinEnabled(
                 "com.eternal130.tfcpfix.mixin.gameplay.client.MixinBlockMangroveRootWaterloggedPass"));
         Assert.assertFalse(FixConfig.isFeatureEnabled("gameplay.sluiceWater"));
+        Assert.assertTrue(FixConfig.isFeatureEnabled("gameplay.mangroveRootWater"));
+
+        write("gameplay.mangroveRootWater=false\n");
+        FixConfig.load(dir);
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinBlockMangroveRootWaterloggedPass"));
+        Assert.assertFalse(FixConfig.isMixinEnabled(
+                "com.eternal130.tfcpfix.mixin.gameplay.client.MixinRenderVectorStructureWater"));
+        Assert.assertTrue(FixConfig.isFeatureEnabled("gameplay.sluiceWater"));
     }
 
     @Test
